@@ -124,3 +124,37 @@
 **Питання до специфікації:** два, у `docs/coding-convention.md` §7.5 (доповнення глосарію термінами з §7.4; співвідношення «Етап тренування» / «Тренувальний блок») — відкладено рішенням людини 30.11.2026.
 
 **Повний діалог:** не збережено агентом
+
+## Етап 6. ЛР-6, етап 3, крок 4: doc-коментарі публічного API — 30.11.2026
+**Модель:** Claude Opus 5.5 (claude-opus-5-5), Claude Code у VS Code
+**Запити:**
+1. Перевірити наявність і якість `///` для публічних модулів, класів і функцій `src/lib/`, `src/bin/` (без `*.g.dart`): призначення, параметри, результат, винятки (`DomainError` і коди), обмеження. Контрольний список — `public_member_api_docs` у копії (scratchpad), `analysis_options.yaml` не змінювати. Не коментувати поля, конструктори без логіки, значення enum, очевидні гетери; не переписувати коментарі, що вже відповідають вимогам.
+2. Змінювати лише рядки коментарів; `tests/` не чіпати.
+3. Після змін — `dart analyze --fatal-infos`, `dart format` (перевірка) у `src/`, повний запуск тестів з JSON-звітом і скриптове порівняння з `control-lab6-after-lints-20261130.jsonl`; `public_member_api_docs` «до» і «після»; докази — `logs/app/control-lab6-docs-*`.
+4. Скриптом перевірити, що diff `src/` містить лише коментарі.
+5. Створити `docs/doc-tags.md`.
+
+**Пропозиція агента та дії:**
+- Копія `src/` у scratchpad; у її `analysis_options.yaml` додано `public_member_api_docs`; реальний файл не змінювався.
+- «До» (HEAD `ce168ae`): 449 зауважень; класифікація скриптом `classify_api_docs.py` за джерелами HEAD — поля 246, конструктори 64, значення enum 55, методи 43, функції 29, типи 12.
+- Додано doc-коментарі (22 файли, +273 −6, лише рядки `///`): 12 класів; 29 функцій (JSON-перетворення, `addDays`, `buildRouter`); 43 методи (порти репозиторіїв і системних залежностей, `ResponseEncoder`, `BodyReader`, `LogSink.close`); 3 конструктори з логікою (`BodyReader`, `SystemRandomSource`, `RandomIdGenerator`). Наявні коментарі методів сервісів (`operationId`, вимоги) не переписано, а доповнено абзацом «Throws [DomainError] …» з кодами, перевіреними за кодом методів.
+- Виправлено 3 наявні неточні коментарі: `plan_generator.dart` («3,000 s» — українська десяткова нотація, англійською читається як 3000 с; тепер «[searchLimit] (3 s)»); `exercise_json.dart` і `plan_json.dart` (декодування кидає також `TypeError`, не лише `FormatException`).
+- Під час перевірки агент виправив власне неточне формулювання для `buildRouter`: `DomainError` обробляє обгортка `operation` усередині роутера, а не окремий middleware; невідомий маршрут отримує стандартну відповідь 404 від `Router`. Посилання `[DomainError]` у `routes.dart` замінено на `` `DomainError` `` (ціль не імпортована).
+- «Після»: 362 зауваження — поля 246 (разом із тривіальними гетерами `TextColumn get …`, `isInMemoryDatabase`, `WireEnum.wire`, `VariantFields.mode` і константами `LogNames`, `Constraint`, `AppConfig`), конструктори без логіки 61 (лише `this.`/`super.`-параметри), значення enum 55. За умовою вони не потребують опису: призначення полів і значень задано doc-коментарем класу / enum, назвою й схемою контракту. Закрито 87 = 12 + 29 + 43 + 3.
+- Перевірки (`logs/app/`):
+  - `control-lab6-docs-comment-only-diff-20261130.log`: 22 файли, +273 −6, non_comment=0 → ONLY_COMMENTS (скрипт `check_comment_only_diff.py`, `git diff -U0 -- src/`); `tests/` і `spec/` без змін;
+  - `control-lab6-docs-analyze-src-20261130.log`: No issues found, код 0;
+  - `control-lab6-docs-format-src-20261130.log`: 38 файлів, 0 змін, код 0;
+  - `control-lab6-docs-tests-20261130.jsonl`: 346 тестів, код 0, `All tests passed!`;
+  - `control-lab6-docs-compare-20261130.log`: 346 `success` → 346 `success`, IDENTICAL (скрипт `compare_reports.py` етапу 2);
+  - `control-lab6-docs-api-docs-{before,after}-20261130.log` (вивід `dart analyze` копії) і `control-lab6-docs-api-docs-classified-20261130.log` (класифікація й перелік решти 362);
+  - `control-lab6-docs-constructs-20261130.log`: підрахунок конструкцій документації для `docs/doc-tags.md`.
+- Створено `docs/doc-tags.md` (статус «Чернетка»): 10 використаних конструкцій, 4 приклади з коду, перелік відсутніх конструкцій. `dart doc` не запускався — розв'язання посилань інструментом позначено «не перевірено».
+- Код, `tests/`, `spec/`, `analysis_options.yaml` не змінено.
+- Коміт 1 `9d93c1d docs: [agent] doc comments for public API` (22 файли `src/`, +273 −6). Коміт 2 `docs: [agent] doc tags and doc comments control run`: `docs/doc-tags.md`, докази `logs/app/control-lab6-docs-*`, цей журнал.
+
+**Аналіз логу:** `control-lab6-docs-tests-20261130.log` — 2886 рядків, 2576 INFO, 141 WARNING, 4 ERROR (`storage: write failed` для `completedTraining.insert`, `trainingPlan.insert`, `.update`, `.delete` — очікувані тести збою запису); значення збігаються з `control-lab6-after-lints-20261130.log` (2886 / 2576 / 141 / 4), нових помилок немає.
+
+**Питання до специфікації:** нових немає.
+
+**Повний діалог:** не збережено агентом
