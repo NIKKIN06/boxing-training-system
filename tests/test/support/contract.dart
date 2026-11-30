@@ -231,8 +231,9 @@ final class ApiClient {
       RegExp(r'\{(\w+)\}'),
       (m) {
         final value = path[m[1]];
-        if (value == null)
+        if (value == null) {
           fail('$operationId: path parameter ${m[1]} is missing');
+        }
         return Uri.encodeComponent(value);
       },
     );
