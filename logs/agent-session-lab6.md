@@ -71,8 +71,27 @@
 - Повний запуск `dart test`: 346 тестів, код 0 → `logs/app/control-lab6-after-lints-20261130.jsonl`. Перші докази запуску, що передував правці, перезаписано повторним запуском.
 - Порівняння скриптом `compare_reports.py` з `control-lab6-after-format-20261130.jsonl`: 346 `success` → 346 `success`, розбіжностей у назвах і статусах немає → IDENTICAL (`logs/app/control-lab6-compare-lints-20261130.log`).
 - Коміт 9d94dae `refactor: [agent] enable package:lints recommended rules`: 7 файлів, +24 −1.
+- Коміт 8ad5922 `docs: [agent] lints control run`: докази запуску після `lints` і журнал.
 
 **Аналіз логу:** `control-lab6-after-lints-20261130.log` — 2886 рядків, 4 ERROR (`storage: write failed` для `completedTraining.insert`, `trainingPlan.insert`, `.update`, `.delete`; очікувані тести збою запису), 141 WARNING (відхилення валідації в негативних тестах) — ті самі значення, що в запусках до lints.
+
+**Питання до специфікації:** нових немає.
+
+**Повний діалог:** не збережено агентом
+
+## Етап 4. Завершення етапу 1 ЛР-6: `docs/coding-convention.md` — 30.11.2026
+**Модель:** Claude Sonnet 5.5 (claude-sonnet-5-5), Claude Code у VS Code
+**Запити:**
+1. Коміт 3 `docs: [agent] coding convention and lint results`: `docs/coding-convention.md` (конвенція й посилання, інструменти, набір правил, результати «до» і «після», короткий підсумок експерименту з 11 правил без таблиці по 70, рішення людини — варіант A, виправлені імена файлів), логи «до» (analyze і format), не більше одного логу експерименту; журнал — у тому самому коміті.
+
+**Пропозиція агента та дії:**
+- Документ переписано з чернетки: розділи «Набір правил», «Результати до», «Підсумок експерименту», «Результати після»; імена файлів — `control-lab6-*`, старих `lab6-*` немає (`grep`).
+- Спрацювало 11 правил поза `recommended` (`one_member_abstracts` застаріле, не рахується): `public_member_api_docs` 449, `lines_longer_than_80_chars` 53 / 305 (до форматування), `prefer_expression_function_bodies` 17, `avoid_catches_without_on_clauses` 4, `avoid_catching_errors` 1, `omit_local_variable_types` 1 / 2, `comment_references` 10, `avoid_redundant_argument_values` 5, `always_put_required_named_parameters_first` 2, `use_setters_to_change_properties` 1, `prefer_constructors_over_static_methods` 1.
+- Закомічено на етапі 1 ЛР-6 (5 комітів): `ff6e529` форматування 38 файлів; `98ec3ae` докази форматування; `9d94dae` `package:lints` 6.1.0 і правка `contract.dart`; `8ad5922` докази після `lints`; коміт 3 — документ, логи «до», лог експерименту `src/` і цей журнал.
+- Лишилося нестейдженим і не видаленим (`logs/app/`): `control-lab6-experiment-effective-dart-rules-tests-20261130.log`, `control-lab6-experiment-lints-recommended-{src,tests}-20261130.log`, консольні логи запусків `control-lab6-tests-{before,after}-format-20261130.log`. Рішення про них — за людиною.
+- Не зроблено (наступні етапи): глосарій, doc-коментарі, перелік для `public_member_api_docs`; `spec/` не змінювався.
+
+**Аналіз логу:** нових запусків системи й тестів на цьому етапі не було; використано результати запусків етапу 3.
 
 **Питання до специфікації:** нових немає.
 
