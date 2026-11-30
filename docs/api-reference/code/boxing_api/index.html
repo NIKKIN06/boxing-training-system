@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="boxing_api library API docs, for the Dart programming language.">
+  <title>boxing_api library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">boxing_api</a></li>
+    <li class="self-crumb">boxing_api.dart</li>
+  </ol>
+  <div class="self-name">boxing_api</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar=""
+    data-below-sidebar="boxing_api&#47;boxing_api-library-sidebar.html">
+  
+    <div>
+      
+
+      <h1>
+        <span class="kind-library">boxing_api</span>
+        library 
+ 
+
+      </h1>
+    </div>
+
+    
+<section class="desc markdown">
+  <p>Local REST API of the boxing training system (spec/openapi.yaml; ADD-002 D-28).</p>
+</section>
+
+
+    <section class="summary offset-anchor" id="classes">
+      <h2>Classes</h2>
+      <dl>
+          <dt id="Analytics">
+  <span class="name "><a href="../boxing_api/Analytics-class.html">Analytics</a></span> 
+
+</dt>
+<dd>
+  Analytics for a period (schema <code>Analytics</code>).
+</dd>
+
+          <dt id="AnalyticsPeriod">
+  <span class="name "><a href="../boxing_api/AnalyticsPeriod-class.html">AnalyticsPeriod</a></span> 
+
+</dt>
+<dd>
+  Analytics period, both bounds inclusive (schema <code>AnalyticsPeriod</code>).
+</dd>
+
+          <dt id="AnalyticsService">
+  <span class="name "><a href="../boxing_api/AnalyticsService-class.html">AnalyticsService</a></span> 
+
+</dt>
+<dd>
+  Analytics (REQ-F-015, REQ-F-016; ADD-002 D-35).
+</dd>
+
+          <dt id="App">
+  <span class="name "><a href="../boxing_api/App-class.html">App</a></span> 
+
+</dt>
+<dd>
+  Composed application: an HTTP handler and its resources.
+</dd>
+
+          <dt id="AppConfig">
+  <span class="name "><a href="../boxing_api/AppConfig-class.html">AppConfig</a></span> 
+
+</dt>
+<dd>
+  Settings of one server run: port, database, catalog and log file.
+</dd>
+
+          <dt id="CatalogData">
+  <span class="name "><a href="../boxing_api/CatalogData-class.html">CatalogData</a></span> 
+
+</dt>
+<dd>
+  Versioned supplied data: dictionaries and initial exercises (SRS §4.4).
+</dd>
+
+          <dt id="CatalogService">
+  <span class="name "><a href="../boxing_api/CatalogService-class.html">CatalogService</a></span> 
+
+</dt>
+<dd>
+  Catalog of exercises and shared dictionaries (REQ-F-001…REQ-F-004).
+</dd>
+
+          <dt id="Clock">
+  <span class="name "><a href="../boxing_api/Clock-class.html">Clock</a></span> 
+
+</dt>
+<dd>
+  Source of the current time (BDD-040: the search clock is substituted).
+</dd>
+
+          <dt id="CompletedTraining">
+  <span class="name "><a href="../boxing_api/CompletedTraining-class.html">CompletedTraining</a></span> 
+
+</dt>
+<dd>
+  Completed training (SRS §4.3.5; schema <code>CompletedTraining</code>).
+</dd>
+
+          <dt id="CompletedTrainingService">
+  <span class="name "><a href="../boxing_api/CompletedTrainingService-class.html">CompletedTrainingService</a></span> 
+
+</dt>
+<dd>
+  Completed trainings and history (REQ-F-013, REQ-F-014; REQ-NF-003).
+</dd>
+
+          <dt id="CompletedTrainingSummary">
+  <span class="name "><a href="../boxing_api/CompletedTrainingSummary-class.html">CompletedTrainingSummary</a></span> 
+
+</dt>
+<dd>
+  History list entry (schema <code>CompletedTrainingListItem</code>).
+</dd>
+
+          <dt id="Constraint">
+  <span class="name "><a href="../boxing_api/Constraint-class.html">Constraint</a></span> 
+
+</dt>
+<dd>
+  Values of <code>ErrorDetail.constraint</code>.
+</dd>
+
+          <dt id="CurrentSession">
+  <span class="name "><a href="../boxing_api/CurrentSession-class.html">CurrentSession</a></span> 
+
+</dt>
+<dd>
+  Current session, kept in memory only (stage 1, decision 4; schema <code>CurrentSession</code>).
+</dd>
+
+          <dt id="CurrentSessionService">
+  <span class="name "><a href="../boxing_api/CurrentSessionService-class.html">CurrentSessionService</a></span> 
+
+</dt>
+<dd>
+  Current session (REQ-F-012, REQ-F-013; D-17, D-18, D-19).
+</dd>
+
+          <dt id="DailyCount">
+  <span class="name "><a href="../boxing_api/DailyCount-class.html">DailyCount</a></span> 
+
+</dt>
+<dd>
+  Trainings per day (schema <code>DailyCount</code>).
+</dd>
+
+          <dt id="Dictionary">
+  <span class="name "><a href="../boxing_api/Dictionary-class.html">Dictionary</a></span> 
+
+</dt>
+<dd>
+  Shared local dictionary (schema <code>Dictionary</code>).
+</dd>
+
+          <dt id="DictionaryValue">
+  <span class="name "><a href="../boxing_api/DictionaryValue-class.html">DictionaryValue</a></span> 
+
+</dt>
+<dd>
+  Dictionary value (schema <code>DictionaryValue</code>).
+</dd>
+
+          <dt id="DurationTolerance">
+  <span class="name "><a href="../boxing_api/DurationTolerance-class.html">DurationTolerance</a></span> 
+
+</dt>
+<dd>
+  ±10 % bounds of D in seconds, inclusive (SRS §5.6; schema <code>DurationTolerance</code>).
+</dd>
+
+          <dt id="ErrorDetail">
+  <span class="name "><a href="../boxing_api/ErrorDetail-class.html">ErrorDetail</a></span> 
+
+</dt>
+<dd>
+  Violated rule of one field (schema <code>ErrorDetail</code>).
+</dd>
+
+          <dt id="ExecutedPlan">
+  <span class="name "><a href="../boxing_api/ExecutedPlan-class.html">ExecutedPlan</a></span> 
+
+</dt>
+<dd>
+  Executed plan — refined composition and actual parameters (D-19; schema <code>ExecutedPlan</code>).
+</dd>
+
+          <dt id="Exercise">
+  <span class="name "><a href="../boxing_api/Exercise-class.html">Exercise</a></span> 
+
+</dt>
+<dd>
+  Catalog exercise (schema <code>Exercise</code>).
+</dd>
+
+          <dt id="ExerciseFilter">
+  <span class="name "><a href="../boxing_api/ExerciseFilter-class.html">ExerciseFilter</a></span> 
+
+</dt>
+<dd>
+  Query filters of <code>listExercises</code> (REQ-F-003, D-09). An empty list means
+that the filter is not set.
+</dd>
+
+          <dt id="ExerciseFrequency">
+  <span class="name "><a href="../boxing_api/ExerciseFrequency-class.html">ExerciseFrequency</a></span> 
+
+</dt>
+<dd>
+  Exercise usage frequency (schema <code>ExerciseFrequency</code>).
+</dd>
+
+          <dt id="ExerciseInput">
+  <span class="name "><a href="../boxing_api/ExerciseInput-class.html">ExerciseInput</a></span> 
+
+</dt>
+<dd>
+  Body of creating or fully replacing a custom exercise (schema <code>ExerciseInput</code>).
+</dd>
+
+          <dt id="ExerciseSummary">
+  <span class="name "><a href="../boxing_api/ExerciseSummary-class.html">ExerciseSummary</a></span> 
+
+</dt>
+<dd>
+  Catalog list entry (schema <code>ExerciseListItem</code>).
+</dd>
+
+          <dt id="GenerationParameters">
+  <span class="name "><a href="../boxing_api/GenerationParameters-class.html">GenerationParameters</a></span> 
+
+</dt>
+<dd>
+  Five generation parameters of REQ-F-005 (ADD-002 D-31; schema <code>GenerationParameters</code>).
+</dd>
+
+          <dt id="IdGenerator">
+  <span class="name "><a href="../boxing_api/IdGenerator-class.html">IdGenerator</a></span> 
+
+</dt>
+<dd>
+  Generator of new entity identifiers.
+</dd>
+
+          <dt id="ImpossibilityReason">
+  <span class="name "><a href="../boxing_api/ImpossibilityReason-class.html">ImpossibilityReason</a></span> 
+
+</dt>
+<dd>
+  Reason of a proven impossibility (schema <code>ImpossibilityReason</code>).
+</dd>
+
+          <dt id="LocalDate">
+  <span class="name "><a href="../boxing_api/LocalDate-class.html">LocalDate</a></span> 
+
+</dt>
+<dd>
+  Calendar date without time (schemas with <code>format: date</code>).
+</dd>
+
+          <dt id="LogNames">
+  <span class="name "><a href="../boxing_api/LogNames-class.html">LogNames</a></span> 
+
+</dt>
+<dd>
+  Logger names used by the components.
+</dd>
+
+          <dt id="LogSink">
+  <span class="name "><a href="../boxing_api/LogSink-class.html">LogSink</a></span> 
+
+</dt>
+<dd>
+  A subscription to the root logger that can be detached.
+</dd>
+
+          <dt id="OpenPlan">
+  <span class="name "><a href="../boxing_api/OpenPlan-class.html">OpenPlan</a></span> 
+
+</dt>
+<dd>
+  Open plan — working copy kept in memory only (ADD-002 D-29, D-30; schema <code>OpenPlan</code>).
+</dd>
+
+          <dt id="OpenPlanService">
+  <span class="name "><a href="../boxing_api/OpenPlanService-class.html">OpenPlanService</a></span> 
+
+</dt>
+<dd>
+  Open plan editing (REQ-F-010, REQ-F-011; ADD-002 D-30, D-32).
+</dd>
+
+          <dt id="ParameterRange">
+  <span class="name "><a href="../boxing_api/ParameterRange-class.html">ParameterRange</a></span> 
+
+</dt>
+<dd>
+  Min / max / recommended value of one variable parameter (SRS §5.3, D-08;
+schemas <code>CountRange</code>, <code>IntervalRange</code>, <code>RestRange</code>).
+</dd>
+
+          <dt id="ParametersInput">
+  <span class="name "><a href="../boxing_api/ParametersInput-class.html">ParametersInput</a></span> 
+
+</dt>
+<dd>
+  Parameters in a request body (schemas <code>PlanItemParametersInput</code>,
+<code>ExecutedPlanItemParametersInput</code>); only fields of the variant mode apply.
+</dd>
+
+          <dt id="PlanContent">
+  <span class="name "><a href="../boxing_api/PlanContent-class.html">PlanContent</a></span> 
+
+</dt>
+<dd>
+  Common plan content (schema <code>Plan</code>).
+</dd>
+
+          <dt id="PlanGenerationService">
+  <span class="name "><a href="../boxing_api/PlanGenerationService-class.html">PlanGenerationService</a></span> 
+
+</dt>
+<dd>
+  Plan generation (REQ-F-005…REQ-F-009).
+</dd>
+
+          <dt id="PlanItem">
+  <span class="name "><a href="../boxing_api/PlanItem-class.html">PlanItem</a></span> 
+
+</dt>
+<dd>
+  Plan item with copies of the exercise name and variant (SRS §4.5; schema <code>PlanItem</code>).
+</dd>
+
+          <dt id="PlanItemCreate">
+  <span class="name "><a href="../boxing_api/PlanItemCreate-class.html">PlanItemCreate</a></span> 
+
+</dt>
+<dd>
+  Body of <code>addOpenPlanItem</code> (schema <code>PlanItemCreateRequest</code>).
+</dd>
+
+          <dt id="PlanItemParameters">
+  <span class="name "><a href="../boxing_api/PlanItemParameters-class.html">PlanItemParameters</a></span> 
+
+</dt>
+<dd>
+  Parameters of a plan item (schema <code>PlanItemParameters</code>).
+</dd>
+
+          <dt id="PlanItemPatch">
+  <span class="name "><a href="../boxing_api/PlanItemPatch-class.html">PlanItemPatch</a></span> 
+
+</dt>
+<dd>
+  Body of <code>updateOpenPlanItem</code> (schema <code>PlanItemPatchRequest</code>).
+</dd>
+
+          <dt id="PlanItemReplace">
+  <span class="name "><a href="../boxing_api/PlanItemReplace-class.html">PlanItemReplace</a></span> 
+
+</dt>
+<dd>
+  Body of <code>replaceOpenPlanItem</code> (schema <code>PlanItemReplaceRequest</code>).
+</dd>
+
+          <dt id="PlanStage">
+  <span class="name "><a href="../boxing_api/PlanStage-class.html">PlanStage</a></span> 
+
+</dt>
+<dd>
+  One stage with ordered items (schema <code>PlanStage</code>).
+</dd>
+
+          <dt id="PlanWarning">
+  <span class="name "><a href="../boxing_api/PlanWarning-class.html">PlanWarning</a></span> 
+
+</dt>
+<dd>
+  Non-blocking warning (AC-F-010; schema <code>PlanWarning</code>).
+</dd>
+
+          <dt id="RandomSource">
+  <span class="name "><a href="../boxing_api/RandomSource-class.html">RandomSource</a></span> 
+
+</dt>
+<dd>
+  Source of randomness for plan generation.
+</dd>
+
+          <dt id="RepetitionsParameters">
+  <span class="name "><a href="../boxing_api/RepetitionsParameters-class.html">RepetitionsParameters</a></span> 
+
+</dt>
+<dd>
+  Repetitions-mode parameters (schema <code>RepetitionsParameters</code>).
+</dd>
+
+          <dt id="RepetitionsVariantFields">
+  <span class="name "><a href="../boxing_api/RepetitionsVariantFields-class.html">RepetitionsVariantFields</a></span> 
+
+</dt>
+<dd>
+  Variant fields in the repetitions mode (schema <code>RepetitionsVariantFields</code>).
+</dd>
+
+          <dt id="SavedPlan">
+  <span class="name "><a href="../boxing_api/SavedPlan-class.html">SavedPlan</a></span> 
+
+</dt>
+<dd>
+  Saved plan (D-16; schema <code>SavedPlan</code>).
+</dd>
+
+          <dt id="SavedPlanSummary">
+  <span class="name "><a href="../boxing_api/SavedPlanSummary-class.html">SavedPlanSummary</a></span> 
+
+</dt>
+<dd>
+  Saved plans list entry (schema <code>TrainingPlanListItem</code>).
+</dd>
+
+          <dt id="TargetDuration">
+  <span class="name "><a href="../boxing_api/TargetDuration-class.html">TargetDuration</a></span> 
+
+</dt>
+<dd>
+  Target duration in hours and minutes (SRS §5.5; schema <code>TargetDuration</code>).
+</dd>
+
+          <dt id="TimeParameters">
+  <span class="name "><a href="../boxing_api/TimeParameters-class.html">TimeParameters</a></span> 
+
+</dt>
+<dd>
+  Time-mode parameters (schema <code>TimeParameters</code>).
+</dd>
+
+          <dt id="TimeVariantFields">
+  <span class="name "><a href="../boxing_api/TimeVariantFields-class.html">TimeVariantFields</a></span> 
+
+</dt>
+<dd>
+  Variant fields in the time mode (schema <code>TimeVariantFields</code>).
+</dd>
+
+          <dt id="TrainingPlanService">
+  <span class="name "><a href="../boxing_api/TrainingPlanService-class.html">TrainingPlanService</a></span> 
+
+</dt>
+<dd>
+  Saved plans (REQ-F-011; D-16).
+</dd>
+
+          <dt id="Variant">
+  <span class="name "><a href="../boxing_api/Variant-class.html">Variant</a></span> 
+
+</dt>
+<dd>
+  Stored execution variant with an id stable within its exercise (schema <code>Variant</code>).
+</dd>
+
+          <dt id="VariantFields">
+  <span class="name "><a href="../boxing_api/VariantFields-class.html">VariantFields</a></span> 
+
+</dt>
+<dd>
+  Mode-specific fields of an execution variant.
+</dd>
+
+          <dt id="VariantInput">
+  <span class="name "><a href="../boxing_api/VariantInput-class.html">VariantInput</a></span> 
+
+</dt>
+<dd>
+  Variant in a create / update request; without <a href="../boxing_api/VariantInput/id.html">id</a> it is a new variant (schema <code>VariantInput</code>).
+</dd>
+
+          <dt id="WireEnum">
+  <span class="name "><a href="../boxing_api/WireEnum-class.html">WireEnum</a></span> 
+
+</dt>
+<dd>
+  A value with a wire representation of the contract.
+</dd>
+
+      </dl>
+    </section>
+
+    <section class="summary offset-anchor" id="enums">
+      <h2>Enums</h2>
+      <dl>
+          <dt id="DictionaryName">
+  <span class="name "><a href="../boxing_api/DictionaryName.html">DictionaryName</a></span> 
+
+</dt>
+<dd>
+  Shared dictionary name (SRS §4.4; schema <code>DictionaryName</code>).
+</dd>
+
+          <dt id="EntityKind">
+  <span class="name "><a href="../boxing_api/EntityKind.html">EntityKind</a></span> 
+
+</dt>
+<dd>
+  Kind of a generated identifier.
+</dd>
+
+          <dt id="ErrorCode">
+  <span class="name "><a href="../boxing_api/ErrorCode.html">ErrorCode</a></span> 
+
+</dt>
+<dd>
+  Machine error code (schema <code>Error.code</code>). Only codes from the contract
+(lab 5, human decision 7 of stage 1).
+</dd>
+
+          <dt id="ExecutionMode">
+  <span class="name "><a href="../boxing_api/ExecutionMode.html">ExecutionMode</a></span> 
+
+</dt>
+<dd>
+  Execution mode of a variant (SRS §4.3.2; schema <code>Mode</code>).
+</dd>
+
+          <dt id="ExerciseType">
+  <span class="name "><a href="../boxing_api/ExerciseType.html">ExerciseType</a></span> 
+
+</dt>
+<dd>
+  Exercise type (SRS §3; schema <code>ExerciseType</code>).
+</dd>
+
+          <dt id="ImpossibilityReasonCode">
+  <span class="name "><a href="../boxing_api/ImpossibilityReasonCode.html">ImpossibilityReasonCode</a></span> 
+
+</dt>
+<dd>
+  Reason of a proven generation impossibility (schema <code>ImpossibilityReason.code</code>).
+</dd>
+
+          <dt id="LoadCharacter">
+  <span class="name "><a href="../boxing_api/LoadCharacter.html">LoadCharacter</a></span> 
+
+</dt>
+<dd>
+  Load character, one value per exercise (SRS §3, ADD-002 D-34; schema <code>LoadCharacter</code>).
+</dd>
+
+          <dt id="Origin">
+  <span class="name "><a href="../boxing_api/Origin.html">Origin</a></span> 
+
+</dt>
+<dd>
+  Exercise origin (SRS §4.3.1; schema <code>Origin</code>).
+</dd>
+
+          <dt id="PlanWarningCode">
+  <span class="name "><a href="../boxing_api/PlanWarningCode.html">PlanWarningCode</a></span> 
+
+</dt>
+<dd>
+  Non-blocking plan warning code (AC-F-010; schema <code>PlanWarning.code</code>).
+</dd>
+
+          <dt id="Stage">
+  <span class="name "><a href="../boxing_api/Stage.html">Stage</a></span> 
+
+</dt>
+<dd>
+  Training stage; fixed order warm-up, main, cool-down (SRS §3, §5.2; schema <code>Stage</code>).
+</dd>
+
+          <dt id="WarningAttribute">
+  <span class="name "><a href="../boxing_api/WarningAttribute.html">WarningAttribute</a></span> 
+
+</dt>
+<dd>
+  Generation parameter that a plan item does not match (schema <code>PlanWarning.attribute</code>).
+</dd>
+
+      </dl>
+    </section>
+
+
+
+
+    <section class="summary offset-anchor" id="constants">
+      <h2>Constants</h2>
+      <dl class="properties">
+          <dt id="minCountValue" class="constant">
+    <span class="name "><a href="../boxing_api/minCountValue-constant.html">minCountValue</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  SRS §5.3, D-08: the smallest value of rounds, intervals, sets,
+repetitions and <code>e</code>.
+  
+
+</dd>
+
+          <dt id="minRestSeconds" class="constant">
+    <span class="name "><a href="../boxing_api/minRestSeconds-constant.html">minRestSeconds</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  SRS §5.3: the smallest rest between rounds or sets.
+  
+
+</dd>
+
+          <dt id="operationIds" class="constant">
+    <span class="name "><a href="../boxing_api/operationIds-constant.html">operationIds</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  operationIds in the order of spec/openapi.yaml.
+  
+
+</dd>
+
+      </dl>
+    </section>
+
+
+    <section class="summary offset-anchor" id="functions">
+      <h2>Functions</h2>
+      <dl class="callables">
+          <dt id="buildApp" class="callable">
+  <span class="name"><a href="../boxing_api/buildApp.html">buildApp</a></span><span class="signature">(<wbr><span class="parameter" id="buildApp-param-config"><span class="type-annotation"><a href="../boxing_api/AppConfig-class.html">AppConfig</a></span> <span class="parameter-name">config</span>, {</span><span class="parameter" id="buildApp-param-clock"><span class="type-annotation"><a href="../boxing_api/Clock-class.html">Clock</a>?</span> <span class="parameter-name">clock</span>, </span><span class="parameter" id="buildApp-param-random"><span class="type-annotation"><a href="../boxing_api/RandomSource-class.html">RandomSource</a>?</span> <span class="parameter-name">random</span>, </span><span class="parameter" id="buildApp-param-ids"><span class="type-annotation"><a href="../boxing_api/IdGenerator-class.html">IdGenerator</a>?</span> <span class="parameter-name">ids</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../boxing_api/App-class.html">App</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Builds the application. Tests pass their own <code>clock</code>, <code>random</code> and <code>ids</code>
+and their own <code>catalogPath</code> (T-57, human decision 4) through this function.
+  
+
+</dd>
+
+          <dt id="formatRecord" class="callable">
+  <span class="name"><a href="../boxing_api/formatRecord.html">formatRecord</a></span><span class="signature">(<wbr><span class="parameter" id="formatRecord-param-record"><span class="type-annotation"><a href="https://pub.dev/documentation/logging/1.3.0/logging/LogRecord-class.html">LogRecord</a></span> <span class="parameter-name">record</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  One record as one or more lines: timestamp, level, logger, message,
+then the error and the stack trace when present.
+  
+
+</dd>
+
+          <dt id="fromWire" class="callable">
+  <span class="name"><a href="../boxing_api/fromWire.html">fromWire</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T extends <a href="../boxing_api/WireEnum-class.html">WireEnum</a></span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="fromWire-param-values"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.0/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">values</span>, </span><span class="parameter" id="fromWire-param-wire"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span> <span class="parameter-name">wire</span></span>)
+    <span class="returntype parameter">&#8594; T?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  The value of <code>values</code> whose wire representation is <code>wire</code>, or <code>null</code>.
+  
+
+</dd>
+
+          <dt id="levelName" class="callable">
+  <span class="name"><a href="../boxing_api/levelName.html">levelName</a></span><span class="signature">(<wbr><span class="parameter" id="levelName-param-level"><span class="type-annotation"><a href="https://pub.dev/documentation/logging/1.3.0/logging/Level-class.html">Level</a></span> <span class="parameter-name">level</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Level names used in log files: INFO / WARNING / ERROR (lab 5 rules).
+  
+
+</dd>
+
+          <dt id="localDateOf" class="callable">
+  <span class="name"><a href="../boxing_api/localDateOf.html">localDateOf</a></span><span class="signature">(<wbr><span class="parameter" id="localDateOf-param-localTime"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.0/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">localTime</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../boxing_api/LocalDate-class.html">LocalDate</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The local calendar date of <code>localTime</code>.
+  
+
+</dd>
+
+          <dt id="recomputePlan" class="callable">
+  <span class="name"><a href="../boxing_api/recomputePlan.html">recomputePlan</a></span><span class="signature">(<wbr><span class="parameter" id="recomputePlan-param-base"><span class="type-annotation"><a href="../boxing_api/PlanContent-class.html">PlanContent</a></span> <span class="parameter-name">base</span>, </span><span class="parameter" id="recomputePlan-param-lists"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.0/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.dart.dev/stable/3.14.0/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../boxing_api/PlanItem-class.html">PlanItem</a></span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">lists</span>, </span><span class="parameter" id="recomputePlan-param-exercises"><span class="type-annotation">ExerciseRepository</span> <span class="parameter-name">exercises</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.dart.dev/stable/3.14.0/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../boxing_api/PlanContent-class.html">PlanContent</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  T-41, AC-F-010: after a change — stages in the fixed order, positions
+0…n−1, the total by §5.4 and the warnings of <code>planWarnings</code> against the
+current catalog.
+  
+
+</dd>
+
+          <dt id="safeErrorDescription" class="callable">
+  <span class="name"><a href="../boxing_api/safeErrorDescription.html">safeErrorDescription</a></span><span class="signature">(<wbr><span class="parameter" id="safeErrorDescription-param-error"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.0/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">error</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Description of an exception for an ERROR record (REQ-NF-004; stage 1,
+decision 3): the type and, for SQLite, the result code and its
+explanation — never the text of the exception, which may contain field
+contents (the text of <a href="https://pub.dev/documentation/sqlite3/3.8.0/sqlite3/SqliteException-class.html">SqliteException</a> includes the SQL statement and
+its parameters; finding of group 3). With <code>NativeDatabase.createInBackground</code>
+the SQLite error arrives wrapped in <code>DriftRemoteException</code>, so only its
+type is logged. The stack trace is logged separately.
+  
+
+</dd>
+
+      </dl>
+    </section>
+
+
+    <section class="summary offset-anchor" id="exceptions">
+      <h2>Exceptions / Errors</h2>
+      <dl>
+          <dt id="DomainError">
+  <span class="name "><a href="../boxing_api/DomainError-class.html">DomainError</a></span> 
+
+</dt>
+<dd>
+  Error raised by services and mapped by the HTTP layer to a contract response.
+</dd>
+
+      </dl>
+    </section>
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">boxing_api</a></li>
+    <li class="self-crumb">boxing_api.dart</li>
+</ol>
+
+    <h5><span class="package-name">boxing_api</span> <span class="package-kind">package</span></h5>
+    <ol>
+      <li class="section-title">Libraries</li>
+      <li><a href="../boxing_api/">boxing_api</a></li>
+</ol>
+
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+    <h5>boxing_api library</h5>
+  </div><!--/sidebar-offcanvas-right-->
+</main>
+<footer>
+  <span class="no-break">
+    boxing_api
+      0.1.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+
