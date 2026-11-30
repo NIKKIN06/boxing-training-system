@@ -6,6 +6,7 @@ import 'dart:math';
 
 import '../ports/system_ports.dart';
 
+/// [Clock] of the device: [DateTime.now] in local time.
 final class SystemClock implements Clock {
   const SystemClock();
 
@@ -13,7 +14,10 @@ final class SystemClock implements Clock {
   DateTime now() => DateTime.now();
 }
 
+/// [RandomSource] over [Random]; not cryptographically secure.
 final class SystemRandomSource implements RandomSource {
+  /// Uses [random] when given (a seeded source), otherwise an unseeded
+  /// [Random].
   SystemRandomSource([Random? random]) : _random = random ?? Random();
 
   final Random _random;
@@ -24,7 +28,10 @@ final class SystemRandomSource implements RandomSource {
 
 /// `<prefix>-<32 hex digits>` from a secure random source, without extra
 /// packages (T-57, human decision 3: custom exercises use `custom-`).
+///
+/// Uniqueness is probabilistic (128 random bits); collisions are not checked.
 final class RandomIdGenerator implements IdGenerator {
+  /// Uses [random] when given, otherwise [Random.secure].
   RandomIdGenerator([Random? random]) : _random = random ?? Random.secure();
 
   final Random _random;

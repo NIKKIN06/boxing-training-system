@@ -32,6 +32,9 @@ final class OpenPlanService {
   /// operationId `openSavedPlan`: a working copy of the saved plan with its
   /// name, stages, warnings and `sourcePlanId` (D-16, ADD-002 D-30); items
   /// with deprecated exercises stay (D-06).
+  ///
+  /// Each call creates a new open plan; their number is not limited (D-30).
+  /// Throws [DomainError] PLAN_NOT_FOUND for an unknown [sourcePlanId].
   Future<OpenPlan> openSavedPlan(String sourcePlanId) async {
     final saved = await trainingPlans.findById(sourcePlanId);
     if (saved == null) throw const DomainError(ErrorCode.planNotFound);
@@ -57,6 +60,8 @@ final class OpenPlanService {
   /// the default name on saving (D-16); a generated plan may get a name
   /// before the first save (ADD-002 D-32). `modifiedAt` of a saved plan is
   /// not changed (REV-009).
+  ///
+  /// Throws [DomainError] NOT_FOUND for an unknown [openPlanId].
   Future<OpenPlan> renameOpenPlan(String openPlanId, String name) async {
     final open = _open(openPlanId);
     final plan = OpenPlan(
@@ -73,6 +78,11 @@ final class OpenPlanService {
   /// exercise's stages; without a position — at the end of the stage; the
   /// same variant may be added again (D-15); not a deprecated exercise (D-06).
   /// Returns the plan and the id of the new item.
+  ///
+  /// Throws [DomainError] NOT_FOUND (open plan), EXERCISE_NOT_FOUND,
+  /// EXERCISE_DEPRECATED, VARIANT_NOT_FOUND, or VALIDATION_FAILED (parameters
+  /// outside the variant limits or a position past the end of the stage).
+  /// On any error the open plan does not change.
   Future<(OpenPlan, String)> addOpenPlanItem(
     String openPlanId,
     PlanItemCreate request,
@@ -111,6 +121,9 @@ final class OpenPlanService {
 
   /// operationId `replaceOpenPlanItem` (AC-F-010): the item keeps its id,
   /// stage and position; any non-deprecated exercise may be chosen.
+  ///
+  /// Throws [DomainError] NOT_FOUND (open plan or item), EXERCISE_NOT_FOUND,
+  /// EXERCISE_DEPRECATED, VARIANT_NOT_FOUND or VALIDATION_FAILED.
   Future<OpenPlan> replaceOpenPlanItem(
     String openPlanId,
     String itemId,
@@ -147,6 +160,10 @@ final class OpenPlanService {
   /// editable (D-08); order within a stage and moving to any stage; the order
   /// of the stages and other items' parameters do not change. Moving to
   /// another stage without a position puts the item at its end.
+  ///
+  /// Throws [DomainError] NOT_FOUND (open plan or item) or VALIDATION_FAILED
+  /// (all parameter and position details together); the plan then does not
+  /// change.
   Future<OpenPlan> updateOpenPlanItem(
     String openPlanId,
     String itemId,
@@ -194,6 +211,8 @@ final class OpenPlanService {
 
   /// operationId `deleteOpenPlanItem`: emptying a stage gives STAGE_EMPTY;
   /// an entirely empty open plan is allowed but cannot be saved (BDD-033).
+  ///
+  /// Throws [DomainError] NOT_FOUND (open plan or item).
   Future<OpenPlan> deleteOpenPlanItem(String openPlanId, String itemId) async {
     final open = _open(openPlanId);
     final lists = stageWorkingLists(open.content.stages);

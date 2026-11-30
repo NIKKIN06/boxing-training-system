@@ -15,6 +15,11 @@ import 'storage_write.dart';
 
 final Logger _log = Logger(LogNames.catalog);
 
+/// Catalog of exercises and shared dictionaries (REQ-F-001…REQ-F-004).
+///
+/// [initialize] must complete before any other method: until then the
+/// dictionaries are empty. Only custom exercises are created and changed
+/// (D-05); initial exercises are read-only.
 final class CatalogService {
   CatalogService({
     required this.exercises,
@@ -33,6 +38,9 @@ final class CatalogService {
   /// (BDD-001, AC-F-001, AC-NF-001; D-06). The catalog is installed only when
   /// its version differs from the installed one, so a repeated start of the
   /// same version writes nothing and adds no duplicates.
+  ///
+  /// Errors of [CatalogSource.load] (an unreadable or malformed resource) and
+  /// of the storage are not converted: start-up fails.
   Future<void> initialize() async {
     final data = await catalogSource.load();
     _dictionaries = {for (final d in data.dictionaries) d.name: d};
@@ -58,6 +66,10 @@ final class CatalogService {
 
   /// operationId `listExercises` (REQ-F-001, REQ-F-003; AC-F-003, D-06, D-09,
   /// D-34; ADD-003 D-36…D-39). The search value is not logged (ADD-003 D-40).
+  ///
+  /// Returns summaries of the non-deprecated exercises that match [filter].
+  /// Throws [DomainError] UNKNOWN_DICTIONARY_VALUE when a filter value is not
+  /// in the shared dictionaries (details per field).
   Future<List<ExerciseSummary>> listExercises(ExerciseFilter filter) async {
     _checkDictionaryValues(filter);
     final search = filter.nameContains?.toLowerCase();
@@ -79,6 +91,10 @@ final class CatalogService {
   }
 
   /// operationId `createExercise` (REQ-F-002, REQ-F-004; AC-F-002, D-05, D-07, D-08).
+  ///
+  /// Returns the stored custom exercise; it and each variant get new ids.
+  /// Throws [DomainError] VALIDATION_FAILED (with details) or
+  /// STORAGE_WRITE_FAILED (nothing is stored).
   Future<Exercise> createExercise(ExerciseInput input) async {
     _validate(input);
     final exercise = _build(
@@ -97,6 +113,8 @@ final class CatalogService {
   }
 
   /// operationId `getExercise` (REQ-F-002, REQ-F-004; D-06: deprecated too).
+  ///
+  /// Throws [DomainError] NOT_FOUND for an unknown [exerciseId].
   Future<Exercise> getExercise(String exerciseId) async {
     final exercise = await exercises.findById(exerciseId);
     if (exercise == null) throw const DomainError(ErrorCode.notFound);
@@ -105,6 +123,12 @@ final class CatalogService {
 
   /// operationId `updateExercise`: full atomic replacement of a custom
   /// exercise (REQ-F-002; AC-F-002, D-05, ADD-002 D-33).
+  ///
+  /// A variant passed with one of its stored ids keeps the id; other variants
+  /// get new ids; stored variants missing from [input] are removed.
+  /// Throws [DomainError] NOT_FOUND, INITIAL_EXERCISE_READ_ONLY,
+  /// VALIDATION_FAILED (with details) or STORAGE_WRITE_FAILED (the stored
+  /// exercise stays unchanged).
   Future<Exercise> updateExercise(
     String exerciseId,
     ExerciseInput input,
@@ -143,6 +167,9 @@ final class CatalogService {
   }
 
   /// operationId `getDictionary` (REQ-F-003, REQ-F-005; SRS §4.4).
+  ///
+  /// Throws [DomainError] NOT_FOUND when the supplied catalog has no
+  /// dictionary [name].
   Future<Dictionary> getDictionary(DictionaryName name) async {
     final dictionary = _dictionaries[name];
     if (dictionary == null) throw const DomainError(ErrorCode.notFound);

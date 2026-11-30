@@ -66,6 +66,13 @@ const List<String> operationIds = [
   'getAnalytics',
 ];
 
+/// The router of all operations of spec/openapi.yaml over the services [s].
+///
+/// Each handler decodes the request with [decode], calls one service method
+/// and encodes the success with [encode]. Every handler is wrapped by
+/// [operation], which maps a `DomainError` or any other exception to the
+/// contract response. A request that matches no route gets the default 404
+/// of [Router] without an `Error` body.
 Router buildRouter(
   Services s, {
   RequestDecoder decode = const RequestDecoder(),

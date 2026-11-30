@@ -39,6 +39,10 @@ final class TrainingPlanService {
   /// the composition comes from the open plan; warnings do not block saving
   /// (BDD-014); an empty plan is not saved (BDD-033). Success is reported
   /// only after the write; then the open plan is linked to the new plan.
+  ///
+  /// Throws [DomainError] OPEN_PLAN_NOT_FOUND, OPEN_PLAN_ALREADY_SAVED (the
+  /// open plan already has a `sourcePlanId`), PLAN_EMPTY or
+  /// STORAGE_WRITE_FAILED (nothing is saved, the open plan is not linked).
   Future<SavedPlan> saveNewTrainingPlan(String openPlanId) async {
     final open = _openForSave(openPlanId);
     if (open.sourcePlanId != null) {
@@ -59,6 +63,8 @@ final class TrainingPlanService {
 
   /// operationId `getTrainingPlan`: the stored copy, not rewritten by catalog
   /// changes (AC-F-011, SRS §4.5).
+  ///
+  /// Throws [DomainError] NOT_FOUND for an unknown [planId].
   Future<SavedPlan> getTrainingPlan(String planId) async {
     final plan = await trainingPlans.findById(planId);
     if (plan == null) throw const DomainError(ErrorCode.notFound);
@@ -67,6 +73,10 @@ final class TrainingPlanService {
 
   /// operationId `overwriteTrainingPlan` (D-16, REV-009): the open plan must
   /// come from [planId]; an empty name gets the default name of this save.
+  ///
+  /// Throws [DomainError] OPEN_PLAN_NOT_FOUND, NOT_FOUND (unknown [planId]),
+  /// OPEN_PLAN_SOURCE_MISMATCH, PLAN_EMPTY or STORAGE_WRITE_FAILED (the
+  /// stored plan stays unchanged).
   Future<SavedPlan> overwriteTrainingPlan(
     String planId,
     String openPlanId,
@@ -92,6 +102,8 @@ final class TrainingPlanService {
 
   /// operationId `deleteTrainingPlan`: the history and the current session
   /// keep their own copies (SRS §4.5).
+  ///
+  /// Throws [DomainError] NOT_FOUND or STORAGE_WRITE_FAILED (the plan stays).
   Future<void> deleteTrainingPlan(String planId) async {
     final plan = await trainingPlans.findById(planId);
     if (plan == null) throw const DomainError(ErrorCode.notFound);

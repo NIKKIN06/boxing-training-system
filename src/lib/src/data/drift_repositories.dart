@@ -46,6 +46,7 @@ Future<T> _write<T>(String operation, Future<T> Function() body) async {
 /// Key of the installed catalog version in `catalog_meta`.
 const String catalogVersionKey = 'catalogVersion';
 
+/// [ExerciseRepository] over the `exercises` and `catalog_meta` tables.
 final class DriftExerciseRepository implements ExerciseRepository {
   DriftExerciseRepository(this.db);
 
@@ -177,6 +178,8 @@ final class DriftExerciseRepository implements ExerciseRepository {
   });
 }
 
+/// [TrainingPlanRepository] over the `training_plans` table; generation
+/// parameters, stages and warnings are stored as JSON copies (SRS §4.5).
 final class DriftTrainingPlanRepository implements TrainingPlanRepository {
   DriftTrainingPlanRepository(this.db);
 
@@ -259,6 +262,8 @@ final class DriftTrainingPlanRepository implements TrainingPlanRepository {
   }
 }
 
+/// [CompletedTrainingRepository] over the `completed_trainings` table; the
+/// executed plan is stored as a JSON copy (SRS §4.5).
 final class DriftCompletedTrainingRepository
     implements CompletedTrainingRepository {
   DriftCompletedTrainingRepository(this.db);

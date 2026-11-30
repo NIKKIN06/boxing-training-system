@@ -5,6 +5,10 @@
 /// Relative default paths assume the process is started from `src/`.
 library;
 
+/// Settings of one server run: port, database, catalog and log file.
+///
+/// The host is always [host]. With `--db=:memory:` ([inMemoryDatabase]) data
+/// is not kept after the process stops.
 final class AppConfig {
   const AppConfig({
     required this.catalogPath,
@@ -16,6 +20,10 @@ final class AppConfig {
 
   /// Parses `--port=`, `--db=`, `--catalog=`, `--log-dir=`, `--log-file=`.
   /// Throws [FormatException] on an unknown option or an invalid port.
+  ///
+  /// An option not given keeps its default; a later repeat of an option wins.
+  /// Without `--log-file` the name is [defaultLogFileName] of [startedAt]
+  /// (default: now).
   factory AppConfig.fromArgs(List<String> args, {DateTime? startedAt}) {
     var port = defaultPort;
     var databasePath = defaultDatabasePath;

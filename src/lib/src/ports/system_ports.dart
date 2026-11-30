@@ -4,6 +4,8 @@ library;
 
 /// Source of the current time (BDD-040: the search clock is substituted).
 abstract interface class Clock {
+  /// The current moment in local time; the local date of the device is
+  /// derived from it (D-21).
   DateTime now();
 }
 
@@ -28,5 +30,7 @@ enum EntityKind {
 
 /// Generator of new entity identifiers.
 abstract interface class IdGenerator {
+  /// A new identifier for an entity of [kind]. Callers do not check it for
+  /// collisions, so an implementation must not repeat an issued identifier.
   String newId(EntityKind kind);
 }

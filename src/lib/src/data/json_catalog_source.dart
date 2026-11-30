@@ -11,6 +11,7 @@ import '../domain/enums.dart';
 import '../domain/exercise_json.dart';
 import '../ports/repositories.dart';
 
+/// [CatalogSource] that reads the JSON file at [path] on every [load].
 final class JsonFileCatalogSource implements CatalogSource {
   JsonFileCatalogSource(this.path);
 

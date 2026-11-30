@@ -6,6 +6,8 @@ import '../domain/plan.dart';
 import '../domain/training.dart';
 import '../ports/repositories.dart';
 
+/// Open plans in a map by id; plans are never removed while the process
+/// runs (closing an open plan is not provided, D-30).
 final class InMemoryOpenPlanStore implements OpenPlanStore {
   final Map<String, OpenPlan> _plans = {};
 
