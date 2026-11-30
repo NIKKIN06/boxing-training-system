@@ -37,7 +37,11 @@ Set<String> calledOperationIds() {
   final files = Directory('test')
       .listSync(recursive: true)
       .whereType<File>()
-      .where((f) => f.path.endsWith('_test.dart') && !f.path.contains('operation_coverage'));
+      .where(
+        (f) =>
+            f.path.endsWith('_test.dart') &&
+            !f.path.contains('operation_coverage'),
+      );
   for (final file in files) {
     for (final m in pattern.allMatches(file.readAsStringSync())) {
       called.add(m[1]!);
@@ -53,36 +57,49 @@ void main() {
   test('AC-NF-006 REQ-NF-006 all operationIds: every operation of '
       'spec/openapi.yaml is called by at least one test', () {
     expect(contract.operations, hasLength(27));
-    final missing = contract.operations.keys.toSet().difference(calledOperationIds());
+    final missing = contract.operations.keys.toSet().difference(
+      calledOperationIds(),
+    );
     expect(missing, isEmpty, reason: 'operations without a test: $missing');
   });
 
-  test('AC-NF-006 docs/api/scenarios.md: every operationId has a POS scenario', () {
-    expect(scenarios.keys.toSet(), contract.operations.keys.toSet());
-  });
+  test(
+    'AC-NF-006 docs/api/scenarios.md: every operationId has a POS scenario',
+    () {
+      expect(scenarios.keys.toSet(), contract.operations.keys.toSet());
+    },
+  );
 
-  group('AC-NF-006 every operation answers with a declared status, never 501', () {
-    late TestApp app;
+  group(
+    'AC-NF-006 every operation answers with a declared status, never 501',
+    () {
+      late TestApp app;
 
-    setUp(() async => app = await TestApp.start());
+      setUp(() async => app = await TestApp.start());
 
-    for (final op in contract.operations.values) {
-      test('${scenarios[op.operationId] ?? 'POS-?'} ${op.operationId}: '
-          '${op.method} ${op.pathTemplate} → declared status, not 501', () async {
-        final path = <String, String>{
-          for (final m in RegExp(r'\{(\w+)\}').allMatches(op.pathTemplate))
-            m[1]!: m[1] == 'dictionaryName' ? 'training-levels' : 'coverage-${m[1]}',
-        };
-        final res = await app.api.send(
-          op.operationId,
-          path: path,
-          body: _exampleBody(contract, op),
+      for (final op in contract.operations.values) {
+        test(
+          '${scenarios[op.operationId] ?? 'POS-?'} ${op.operationId}: '
+          '${op.method} ${op.pathTemplate} → declared status, not 501',
+          () async {
+            final path = <String, String>{
+              for (final m in RegExp(r'\{(\w+)\}').allMatches(op.pathTemplate))
+                m[1]!: m[1] == 'dictionaryName'
+                    ? 'training-levels'
+                    : 'coverage-${m[1]}',
+            };
+            final res = await app.api.send(
+              op.operationId,
+              path: path,
+              body: _exampleBody(contract, op),
+            );
+            expect(res.status, isNot(501));
+            expect(op.declaredStatuses, contains(res.status));
+          },
         );
-        expect(res.status, isNot(501));
-        expect(op.declaredStatuses, contains(res.status));
-      });
-    }
-  });
+      }
+    },
+  );
 }
 
 /// First example of the request body of [op], or [noBody].

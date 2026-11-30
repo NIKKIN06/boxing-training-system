@@ -69,7 +69,9 @@ List<PlanStage> stagesFromJson(Object? raw) => [
   for (final s in (raw! as List<Object?>).cast<JsonMap>())
     PlanStage(
       stage: enumFromJson(Stage.values, s['stage']),
-      items: [for (final i in s['items']! as List<Object?>) planItemFromJson(i)],
+      items: [
+        for (final i in s['items']! as List<Object?>) planItemFromJson(i),
+      ],
     ),
 ];
 

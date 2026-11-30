@@ -25,7 +25,8 @@ final class JsonFileCatalogSource implements CatalogSource {
       throw FormatException('Catalog must be a JSON object', path);
     }
     final exercises = [
-      for (final e in decoded['exercises']! as List<Object?>) exerciseFromJson(e),
+      for (final e in decoded['exercises']! as List<Object?>)
+        exerciseFromJson(e),
     ];
     for (final e in exercises) {
       if (e.origin != Origin.initial) {

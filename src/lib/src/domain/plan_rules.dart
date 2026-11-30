@@ -19,8 +19,7 @@ int itemDurationSeconds(PlanItemParameters p) => switch (p) {
 /// SRS §5.4: the plan total is the sum of item durations.
 int planDurationSeconds(Iterable<PlanStage> stages) => stages.fold(
   0,
-  (sum, s) =>
-      s.items.fold(sum, (acc, i) => acc + i.estimatedDurationSeconds),
+  (sum, s) => s.items.fold(sum, (acc, i) => acc + i.estimatedDurationSeconds),
 );
 
 const int secondsPerHour = 3600;
@@ -87,12 +86,7 @@ List<ErrorDetail> validateGenerationParameters(GenerationParameters p) {
 /// T-38, SRS §5.1 rules 1–6: the variant [v] of [e] may be selected
 /// automatically for [stage]. An empty list of available equipment allows
 /// only variants without equipment.
-bool isEligible(
-  Exercise e,
-  Variant v,
-  Stage stage,
-  GenerationParameters p,
-) =>
+bool isEligible(Exercise e, Variant v, Stage stage, GenerationParameters p) =>
     e.allowedStages.contains(stage) &&
     e.allowedLevels.contains(p.level) &&
     e.allowedIntensities.contains(p.intensity) &&
@@ -144,7 +138,8 @@ List<PlanWarning> planWarnings({
   for (final s in stages)
     if (s.items.isEmpty)
       PlanWarning(code: PlanWarningCode.stageEmpty, stage: s.stage),
-  if (totalSeconds < tolerance.minSeconds || totalSeconds > tolerance.maxSeconds)
+  if (totalSeconds < tolerance.minSeconds ||
+      totalSeconds > tolerance.maxSeconds)
     const PlanWarning(code: PlanWarningCode.durationOutOfTolerance),
 ];
 
@@ -175,7 +170,13 @@ List<PlanWarning> planWarnings({
     }
   }
 
-  int? value(String field, int? given, int? old, int minimum, ParameterRange r) {
+  int? value(
+    String field,
+    int? given,
+    int? old,
+    int minimum,
+    ParameterRange r,
+  ) {
     final x = given ?? old;
     final path = 'parameters.$field';
     if (x == null) {

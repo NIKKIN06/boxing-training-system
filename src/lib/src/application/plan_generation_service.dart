@@ -120,6 +120,9 @@ final class PlanGenerationService {
 
   /// `CODE` or `CODE:stage` per reason, comma-separated.
   static String _reasonsForLog(DomainError error) => error.reasons
-      .map((r) => r.stage == null ? r.code.wire : '${r.code.wire}:${r.stage!.wire}')
+      .map(
+        (r) =>
+            r.stage == null ? r.code.wire : '${r.code.wire}:${r.stage!.wire}',
+      )
       .join(',');
 }

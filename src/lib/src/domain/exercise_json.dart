@@ -131,13 +131,16 @@ Exercise exerciseFromJson(Object? raw) {
     origin: enumFromJson(Origin.values, m['origin']),
     type: enumFromJson(ExerciseType.values, m['type']),
     allowedStages: [
-      for (final s in _strings(m['allowedStages'])) enumFromJson(Stage.values, s),
+      for (final s in _strings(m['allowedStages']))
+        enumFromJson(Stage.values, s),
     ],
     allowedLevels: _strings(m['allowedLevels']),
     allowedIntensities: _strings(m['allowedIntensities']),
     emphases: _strings(m['emphases']),
     loadCharacter: enumFromJson(LoadCharacter.values, m['loadCharacter']),
-    variants: [for (final v in m['variants']! as List<Object?>) variantFromJson(v)],
+    variants: [
+      for (final v in m['variants']! as List<Object?>) variantFromJson(v),
+    ],
     videoUrl: m['videoUrl'] as String?,
     videoAuthorName: m['videoAuthorName'] as String?,
     authorPageUrl: m['authorPageUrl'] as String?,

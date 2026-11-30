@@ -33,6 +33,9 @@ void main() {
     expect(card['deprecated'], isTrue);
     final list = await app.api.send('listExercises');
     expectStatus(list, 200);
-    expect(list.body['items'].asJsonList.map((e) => e['id']), isNot(contains('ex-1')));
+    expect(
+      list.body['items'].asJsonList.map((e) => e['id']),
+      isNot(contains('ex-1')),
+    );
   });
 }

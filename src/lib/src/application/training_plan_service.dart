@@ -67,7 +67,10 @@ final class TrainingPlanService {
 
   /// operationId `overwriteTrainingPlan` (D-16, REV-009): the open plan must
   /// come from [planId]; an empty name gets the default name of this save.
-  Future<SavedPlan> overwriteTrainingPlan(String planId, String openPlanId) async {
+  Future<SavedPlan> overwriteTrainingPlan(
+    String planId,
+    String openPlanId,
+  ) async {
     final open = _openForSave(openPlanId);
     final existing = await trainingPlans.findById(planId);
     if (existing == null) throw const DomainError(ErrorCode.notFound);

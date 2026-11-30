@@ -130,7 +130,9 @@ final class PlanGenerator {
   ) {
     final minVolume = Stage.values.fold(
       0,
-      (sum, s) => sum + perStage[s]!.map((c) => options[c]!.minDuration).reduce(math.min),
+      (sum, s) =>
+          sum +
+          perStage[s]!.map((c) => options[c]!.minDuration).reduce(math.min),
     );
     if (minVolume > upper) {
       throw const DomainError(
@@ -295,7 +297,8 @@ List<_Range> _sum(List<_Range> a, List<_Range> b, int cap) {
   final out = <_Range>[
     for (final x in a)
       for (final y in b)
-        if (x.lo + y.lo <= cap) (lo: x.lo + y.lo, hi: math.min(x.hi + y.hi, cap)),
+        if (x.lo + y.lo <= cap)
+          (lo: x.lo + y.lo, hi: math.min(x.hi + y.hi, cap)),
   ];
   return _merge(out);
 }
@@ -406,7 +409,9 @@ final class _Options {
             for (final r in _rests(n, f.restSeconds)) {
               offer(
                 TimeParameters(rounds: n, intervalSeconds: t, restSeconds: r),
-                _gap(n, f.rounds) + _gap(t, f.intervalSeconds) + _gap(r, f.restSeconds),
+                _gap(n, f.rounds) +
+                    _gap(t, f.intervalSeconds) +
+                    _gap(r, f.restSeconds),
               );
             }
           }
@@ -422,7 +427,9 @@ final class _Options {
                   restSeconds: r,
                   repetitionTimeSeconds: f.repetitionTimeSeconds,
                 ),
-                _gap(n, f.sets) + _gap(p, f.repetitions) + _gap(r, f.restSeconds),
+                _gap(n, f.sets) +
+                    _gap(p, f.repetitions) +
+                    _gap(r, f.restSeconds),
               );
             }
           }

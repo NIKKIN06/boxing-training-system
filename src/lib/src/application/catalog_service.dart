@@ -65,7 +65,12 @@ final class CatalogService {
     final items = [
       for (final e in all)
         if (!e.deprecated && _matches(e, filter) && _matchesName(e, search))
-          ExerciseSummary(id: e.id, name: e.name, type: e.type, origin: e.origin),
+          ExerciseSummary(
+            id: e.id,
+            name: e.name,
+            type: e.type,
+            origin: e.origin,
+          ),
     ];
     _log.info(
       'exercises listed count=${items.length} search=${search != null}',
@@ -100,7 +105,10 @@ final class CatalogService {
 
   /// operationId `updateExercise`: full atomic replacement of a custom
   /// exercise (REQ-F-002; AC-F-002, D-05, ADD-002 D-33).
-  Future<Exercise> updateExercise(String exerciseId, ExerciseInput input) async {
+  Future<Exercise> updateExercise(
+    String exerciseId,
+    ExerciseInput input,
+  ) async {
     final stored = await exercises.findById(exerciseId);
     if (stored == null) throw const DomainError(ErrorCode.notFound);
     if (stored.origin == Origin.initial) {
@@ -119,7 +127,9 @@ final class CatalogService {
       if (id != null && storedIds.contains(id) && kept.add(id)) {
         variants.add(Variant(id: id, fields: v.fields));
       } else {
-        variants.add(Variant(id: ids.newId(EntityKind.variant), fields: v.fields));
+        variants.add(
+          Variant(id: ids.newId(EntityKind.variant), fields: v.fields),
+        );
       }
     }
     final exercise = _build(id: stored.id, input: input, variants: variants);

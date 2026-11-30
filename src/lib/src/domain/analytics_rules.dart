@@ -40,7 +40,10 @@ AnalyticsPeriod resolvePeriod(LocalDate? from, LocalDate? to, LocalDate today) {
           // No identifier for a missing `from` in the contract: schema keyword.
           const ErrorDetail(field: 'from', constraint: Constraint.required)
         else
-          const ErrorDetail(field: 'to', constraint: Constraint.requiredWithFrom),
+          const ErrorDetail(
+            field: 'to',
+            constraint: Constraint.requiredWithFrom,
+          ),
       ],
     );
   }

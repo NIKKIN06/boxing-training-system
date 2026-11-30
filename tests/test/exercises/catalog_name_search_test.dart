@@ -53,7 +53,10 @@ void main() {
     return res.body['items'].asJsonList.map((e) => e['id'].asString).toSet();
   }
 
-  Future<void> expectItems(Map<String, Object> query, Set<String> expected) async {
+  Future<void> expectItems(
+    Map<String, Object> query,
+    Set<String> expected,
+  ) async {
     expect(await search(query), expected, reason: '$itemsReason query $query');
   }
 
@@ -127,17 +130,23 @@ void main() {
     }
   });
 
-  group('T-69 listExercises nameContains: name only, initial and custom (D-36)', () {
-    test('D-36 AC-F-003 listExercises: «опис виконання» (only in descriptions) '
-        '→ 200 and items []', () async {
-      await expectItems({'nameContains': 'опис виконання'}, {});
-    });
+  group(
+    'T-69 listExercises nameContains: name only, initial and custom (D-36)',
+    () {
+      test(
+        'D-36 AC-F-003 listExercises: «опис виконання» (only in descriptions) '
+        '→ 200 and items []',
+        () async {
+          await expectItems({'nameContains': 'опис виконання'}, {});
+        },
+      );
 
-    test('D-36 AC-F-003 createExercise listExercises: «серія» finds only the '
-        'custom exercise B', () async {
-      await expectItems({'nameContains': 'серія'}, {b});
-    });
-  });
+      test('D-36 AC-F-003 createExercise listExercises: «серія» finds only the '
+          'custom exercise B', () async {
+        await expectItems({'nameContains': 'серія'}, {b});
+      });
+    },
+  );
 
   group('T-69 listExercises nameContains: spaces (D-37, D-38)', () {
     test('D-37 AC-F-003 listExercises: «прямий удар» (one inner space) finds '
@@ -157,24 +166,36 @@ void main() {
   });
 
   group('T-69 listExercises nameContains: «AND» with filters (D-39)', () {
-    test('D-39 D-09 AC-F-003 listExercises: «удар» AND stage main → only A', () async {
-      await expectItems({'nameContains': 'удар', 'stage': 'main'}, {'ex-6'});
-    });
+    test(
+      'D-39 D-09 AC-F-003 listExercises: «удар» AND stage main → only A',
+      () async {
+        await expectItems({'nameContains': 'удар', 'stage': 'main'}, {'ex-6'});
+      },
+    );
 
-    test('D-39 D-09 AC-F-003 listExercises: «прямий» AND type combination → 200 '
-        'and items []', () async {
-      await expectItems({'nameContains': 'прямий', 'type': 'combination'}, {});
-    });
+    test(
+      'D-39 D-09 AC-F-003 listExercises: «прямий» AND type combination → 200 '
+      'and items []',
+      () async {
+        await expectItems({
+          'nameContains': 'прямий',
+          'type': 'combination',
+        }, {});
+      },
+    );
 
-    test('NEG-35 D-39 AC-F-003 listExercises: «удар» with level level-unknown → '
-        '422 UNKNOWN_DICTIONARY_VALUE (the search does not cancel the check of '
-        'other filters)', () async {
-      final res = await app.api.send(
-        'listExercises',
-        query: {'nameContains': 'удар', 'level': 'level-unknown'},
-      );
-      expectError(res, 422, 'UNKNOWN_DICTIONARY_VALUE');
-      expectDetail(res, 'level', constraint: 'DICTIONARY_VALUE');
-    });
+    test(
+      'NEG-35 D-39 AC-F-003 listExercises: «удар» with level level-unknown → '
+      '422 UNKNOWN_DICTIONARY_VALUE (the search does not cancel the check of '
+      'other filters)',
+      () async {
+        final res = await app.api.send(
+          'listExercises',
+          query: {'nameContains': 'удар', 'level': 'level-unknown'},
+        );
+        expectError(res, 422, 'UNKNOWN_DICTIONARY_VALUE');
+        expectDetail(res, 'level', constraint: 'DICTIONARY_VALUE');
+      },
+    );
   });
 }

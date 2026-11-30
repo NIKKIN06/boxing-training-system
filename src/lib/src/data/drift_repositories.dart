@@ -138,24 +138,25 @@ final class DriftExerciseRepository implements ExerciseRepository {
     });
   });
 
-  static ExercisesCompanion _toCompanion(Exercise e) =>
-      ExercisesCompanion.insert(
-        id: e.id,
-        name: e.name,
-        description: e.description,
-        origin: e.origin.wire,
-        type: e.type.wire,
-        allowedStagesJson: jsonEncode([for (final s in e.allowedStages) s.wire]),
-        allowedLevelsJson: jsonEncode(e.allowedLevels),
-        allowedIntensitiesJson: jsonEncode(e.allowedIntensities),
-        emphasesJson: jsonEncode(e.emphases),
-        loadCharacter: e.loadCharacter.wire,
-        variantsJson: jsonEncode([for (final v in e.variants) variantToJson(v)]),
-        videoUrl: Value(e.videoUrl),
-        videoAuthorName: Value(e.videoAuthorName),
-        authorPageUrl: Value(e.authorPageUrl),
-        deprecated: e.deprecated,
-      );
+  static ExercisesCompanion _toCompanion(
+    Exercise e,
+  ) => ExercisesCompanion.insert(
+    id: e.id,
+    name: e.name,
+    description: e.description,
+    origin: e.origin.wire,
+    type: e.type.wire,
+    allowedStagesJson: jsonEncode([for (final s in e.allowedStages) s.wire]),
+    allowedLevelsJson: jsonEncode(e.allowedLevels),
+    allowedIntensitiesJson: jsonEncode(e.allowedIntensities),
+    emphasesJson: jsonEncode(e.emphases),
+    loadCharacter: e.loadCharacter.wire,
+    variantsJson: jsonEncode([for (final v in e.variants) variantToJson(v)]),
+    videoUrl: Value(e.videoUrl),
+    videoAuthorName: Value(e.videoAuthorName),
+    authorPageUrl: Value(e.authorPageUrl),
+    deprecated: e.deprecated,
+  );
 
   static Exercise _fromRow(ExerciseRow row) => exerciseFromJson({
     'id': row.id,

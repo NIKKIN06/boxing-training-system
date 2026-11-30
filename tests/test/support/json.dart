@@ -34,7 +34,8 @@ List<Json> stageItems(Json planLike, String stage) => planLike['stages']
 
 /// All items of a plan or an executed plan in stage order.
 List<Json> allItems(Json planLike) => [
-  for (final stage in planLike['stages'].asJsonList) ...stage['items'].asJsonList,
+  for (final stage in planLike['stages'].asJsonList)
+    ...stage['items'].asJsonList,
 ];
 
 /// The item with [itemId].
@@ -80,7 +81,8 @@ List<Json> stagesWithoutIds(Json planLike) => [
     {
       'stage': stage['stage'],
       'items': [
-        for (final item in stage['items'].asJsonList) Map.of(item)..remove('id'),
+        for (final item in stage['items'].asJsonList)
+          Map.of(item)..remove('id'),
       ],
     },
 ];

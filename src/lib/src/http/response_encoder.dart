@@ -76,7 +76,8 @@ final class ResponseEncoder {
     location: '/training-plans/${Uri.encodeComponent(plan.id)}',
   );
 
-  Response savedPlan(SavedPlan plan) => jsonResponse(200, savedPlanToJson(plan));
+  Response savedPlan(SavedPlan plan) =>
+      jsonResponse(200, savedPlanToJson(plan));
 
   /// `Location: /current-session` (stage 7, decision on question 9).
   Response currentSessionCreated(CurrentSession session) => jsonResponse(
