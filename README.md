@@ -78,7 +78,7 @@ dart test
 
 - `spec/openapi.yaml` — довідник REST API (OpenAPI, версія 1.1.0);
 - `docs/api-reference/code/` — довідник коду, згенерований `dart doc` з бібліотеки `boxing_api` (відкривати `index.html`);
-- `docs/user-guide.md` — посібник користувача (буде створено на наступному етапі);
+- [`docs/user-guide.md`](docs/user-guide.md) — посібник користувача: основні сценарії роботи з API;
 - `spec/` — SRS (`srs.md`) і адендуми (`addenda/`), сценарії приймання (`acceptance.feature`), матриця простежуваності (`traceability.md`).
 
 ## Структура
