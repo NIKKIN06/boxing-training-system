@@ -1,0 +1,643 @@
+### src types
+src/lib/src/application/catalog_service.dart:18	class	CatalogService
+src/lib/src/application/open_plan_service.dart:19	class	OpenPlanService
+src/lib/src/application/plan_generation_service.dart:18	class	PlanGenerationService
+src/lib/src/application/plan_generator.dart:37	class	Candidate
+src/lib/src/application/plan_generator.dart:48	typedef	GeneratedItem
+src/lib/src/application/plan_generator.dart:55	class	GenerationResult
+src/lib/src/application/plan_generator.dart:62	class	PlanGenerator
+src/lib/src/application/training_plan_service.dart:18	class	TrainingPlanService
+src/lib/src/application/training_services.dart:23	class	CurrentSessionService
+src/lib/src/application/training_services.dart:138	class	CompletedTrainingService
+src/lib/src/application/training_services.dart:193	class	AnalyticsService
+src/lib/src/composition_root.dart:31	class	App
+src/lib/src/config/app_config.dart:8	class	AppConfig
+src/lib/src/data/database.dart:15	class	Exercises
+src/lib/src/data/database.dart:52	class	CatalogMeta
+src/lib/src/data/database.dart:62	class	TrainingPlans
+src/lib/src/data/database.dart:86	class	CompletedTrainings
+src/lib/src/data/database.dart:104	class	AppDatabase
+src/lib/src/data/drift_repositories.dart:49	class	DriftExerciseRepository
+src/lib/src/data/drift_repositories.dart:180	class	DriftTrainingPlanRepository
+src/lib/src/data/drift_repositories.dart:262	class	DriftCompletedTrainingRepository
+src/lib/src/data/json_catalog_source.dart:14	class	JsonFileCatalogSource
+src/lib/src/data/memory_stores.dart:9	class	InMemoryOpenPlanStore
+src/lib/src/data/memory_stores.dart:20	class	InMemoryCurrentSessionStore
+src/lib/src/data/system_ports.dart:9	class	SystemClock
+src/lib/src/data/system_ports.dart:16	class	SystemRandomSource
+src/lib/src/data/system_ports.dart:27	class	RandomIdGenerator
+src/lib/src/domain/catalog.dart:8	class	DictionaryValue
+src/lib/src/domain/catalog.dart:16	class	Dictionary
+src/lib/src/domain/catalog.dart:24	class	CatalogData
+src/lib/src/domain/domain_error.dart:14	class	Constraint
+src/lib/src/domain/domain_error.dart:47	class	ErrorDetail
+src/lib/src/domain/domain_error.dart:55	class	ImpossibilityReason
+src/lib/src/domain/domain_error.dart:63	class	DomainError
+src/lib/src/domain/enums.dart:6	class	WireEnum
+src/lib/src/domain/enums.dart:19	enum	Stage
+src/lib/src/domain/enums.dart:30	enum	ExerciseType
+src/lib/src/domain/enums.dart:41	enum	Origin
+src/lib/src/domain/enums.dart:51	enum	LoadCharacter
+src/lib/src/domain/enums.dart:62	enum	ExecutionMode
+src/lib/src/domain/enums.dart:72	enum	DictionaryName
+src/lib/src/domain/enums.dart:86	enum	ErrorCode
+src/lib/src/domain/enums.dart:115	enum	PlanWarningCode
+src/lib/src/domain/enums.dart:127	enum	WarningAttribute
+src/lib/src/domain/enums.dart:139	enum	ImpossibilityReasonCode
+src/lib/src/domain/exercise.dart:8	class	ParameterRange
+src/lib/src/domain/exercise.dart:28	class	VariantFields
+src/lib/src/domain/exercise.dart:41	class	TimeVariantFields
+src/lib/src/domain/exercise.dart:59	class	RepetitionsVariantFields
+src/lib/src/domain/exercise.dart:81	class	Variant
+src/lib/src/domain/exercise.dart:89	class	VariantInput
+src/lib/src/domain/exercise.dart:97	class	Exercise
+src/lib/src/domain/exercise.dart:136	class	ExerciseInput
+src/lib/src/domain/exercise.dart:167	class	ExerciseSummary
+src/lib/src/domain/exercise.dart:183	class	ExerciseFilter
+src/lib/src/domain/exercise_json.dart:13	typedef	JsonMap
+src/lib/src/domain/plan.dart:8	class	TargetDuration
+src/lib/src/domain/plan.dart:16	class	GenerationParameters
+src/lib/src/domain/plan.dart:33	class	PlanItemParameters
+src/lib/src/domain/plan.dart:40	class	TimeParameters
+src/lib/src/domain/plan.dart:52	class	RepetitionsParameters
+src/lib/src/domain/plan.dart:69	class	ParametersInput
+src/lib/src/domain/plan.dart:86	class	PlanItem
+src/lib/src/domain/plan.dart:127	class	PlanStage
+src/lib/src/domain/plan.dart:135	class	PlanWarning
+src/lib/src/domain/plan.dart:150	class	DurationTolerance
+src/lib/src/domain/plan.dart:158	class	PlanContent
+src/lib/src/domain/plan.dart:198	class	OpenPlan
+src/lib/src/domain/plan.dart:213	class	SavedPlan
+src/lib/src/domain/plan.dart:228	class	SavedPlanSummary
+src/lib/src/domain/plan.dart:241	class	PlanItemCreate
+src/lib/src/domain/plan.dart:258	class	PlanItemReplace
+src/lib/src/domain/plan.dart:271	class	PlanItemPatch
+src/lib/src/domain/training.dart:7	class	LocalDate
+src/lib/src/domain/training.dart:20	class	ExecutedPlan
+src/lib/src/domain/training.dart:27	class	CurrentSession
+src/lib/src/domain/training.dart:40	class	CompletedTraining
+src/lib/src/domain/training.dart:57	class	CompletedTrainingSummary
+src/lib/src/domain/training.dart:65	class	AnalyticsPeriod
+src/lib/src/domain/training.dart:73	class	DailyCount
+src/lib/src/domain/training.dart:81	class	ExerciseFrequency
+src/lib/src/domain/training.dart:94	class	Analytics
+src/lib/src/http/body_reader.dart:18	class	BodyReader
+src/lib/src/http/request_decoder.dart:20	class	RequestDecoder
+src/lib/src/http/response_encoder.dart:18	class	ResponseEncoder
+src/lib/src/http/routes.dart:18	class	Services
+src/lib/src/logging/app_logging.dart:17	class	LogNames
+src/lib/src/logging/app_logging.dart:74	class	LogSink
+src/lib/src/ports/repositories.dart:12	class	StorageWriteException
+src/lib/src/ports/repositories.dart:23	class	CatalogSource
+src/lib/src/ports/repositories.dart:31	class	ExerciseRepository
+src/lib/src/ports/repositories.dart:48	class	TrainingPlanRepository
+src/lib/src/ports/repositories.dart:57	class	CompletedTrainingRepository
+src/lib/src/ports/repositories.dart:68	class	OpenPlanStore
+src/lib/src/ports/repositories.dart:74	class	CurrentSessionStore
+src/lib/src/ports/system_ports.dart:6	class	Clock
+src/lib/src/ports/system_ports.dart:11	class	RandomSource
+src/lib/src/ports/system_ports.dart:17	enum	EntityKind
+src/lib/src/ports/system_ports.dart:30	class	IdGenerator
+### src public methods (indent<=2)
+src/.dart_tool/build/entrypoint/build.dart:25	main
+src/bin/server.dart:17	main
+src/bin/server.dart:35	closeSinks
+src/bin/server.dart:41	abort
+src/lib/src/application/catalog_service.dart:36	initialize
+src/lib/src/application/catalog_service.dart:61	listExercises
+src/lib/src/application/catalog_service.dart:82	createExercise
+src/lib/src/application/catalog_service.dart:100	getExercise
+src/lib/src/application/catalog_service.dart:108	updateExercise
+src/lib/src/application/catalog_service.dart:146	getDictionary
+src/lib/src/application/open_plan_service.dart:35	openSavedPlan
+src/lib/src/application/open_plan_service.dart:50	getOpenPlan
+src/lib/src/application/open_plan_service.dart:60	renameOpenPlan
+src/lib/src/application/open_plan_service.dart:76	addOpenPlanItem
+src/lib/src/application/open_plan_service.dart:114	replaceOpenPlanItem
+src/lib/src/application/open_plan_service.dart:150	updateOpenPlanItem
+src/lib/src/application/open_plan_service.dart:197	deleteOpenPlanItem
+src/lib/src/application/open_plan_service.dart:267	recomputePlan
+src/lib/src/application/plan_generation_service.dart:36	generatePlan
+src/lib/src/application/plan_generator.dart:70	generate
+src/lib/src/application/plan_generator.dart:374	recommendedDuration
+src/lib/src/application/plan_generator.dart:391	parametersFor
+src/lib/src/application/training_plan_service.dart:32	listTrainingPlans
+src/lib/src/application/training_plan_service.dart:42	saveNewTrainingPlan
+src/lib/src/application/training_plan_service.dart:62	getTrainingPlan
+src/lib/src/application/training_plan_service.dart:70	overwriteTrainingPlan
+src/lib/src/application/training_plan_service.dart:95	deleteTrainingPlan
+src/lib/src/application/training_services.dart:38	startCurrentSession
+src/lib/src/application/training_services.dart:63	getCurrentSession
+src/lib/src/application/training_services.dart:67	abortCurrentSession
+src/lib/src/application/training_services.dart:76	updateExecutedPlanItem
+src/lib/src/application/training_services.dart:104	deleteExecutedPlanItem
+src/lib/src/application/training_services.dart:153	completeTraining
+src/lib/src/application/training_services.dart:177	listCompletedTrainings
+src/lib/src/application/training_services.dart:185	getCompletedTraining
+src/lib/src/application/training_services.dart:201	getAnalytics
+src/lib/src/composition_root.dart:42	initialized
+src/lib/src/composition_root.dart:45	close
+src/lib/src/composition_root.dart:67	buildApp
+src/lib/src/config/app_config.dart:73	defaultLogFileName
+src/lib/src/config/app_config.dart:85	isInMemoryDatabase
+src/lib/src/data/database.dart:16	id
+src/lib/src/data/database.dart:17	name
+src/lib/src/data/database.dart:18	description
+src/lib/src/data/database.dart:21	origin
+src/lib/src/data/database.dart:24	type
+src/lib/src/data/database.dart:27	allowedStagesJson
+src/lib/src/data/database.dart:30	allowedLevelsJson
+src/lib/src/data/database.dart:31	allowedIntensitiesJson
+src/lib/src/data/database.dart:32	emphasesJson
+src/lib/src/data/database.dart:35	loadCharacter
+src/lib/src/data/database.dart:38	variantsJson
+src/lib/src/data/database.dart:39	videoUrl
+src/lib/src/data/database.dart:40	videoAuthorName
+src/lib/src/data/database.dart:41	authorPageUrl
+src/lib/src/data/database.dart:44	deprecated
+src/lib/src/data/database.dart:47	primaryKey
+src/lib/src/data/database.dart:53	key
+src/lib/src/data/database.dart:54	value
+src/lib/src/data/database.dart:57	primaryKey
+src/lib/src/data/database.dart:63	id
+src/lib/src/data/database.dart:64	name
+src/lib/src/data/database.dart:67	modifiedAt
+src/lib/src/data/database.dart:70	generationParametersJson
+src/lib/src/data/database.dart:73	stagesJson
+src/lib/src/data/database.dart:78	warningsJson
+src/lib/src/data/database.dart:81	primaryKey
+src/lib/src/data/database.dart:87	id
+src/lib/src/data/database.dart:88	startedAt
+src/lib/src/data/database.dart:91	localStartDate
+src/lib/src/data/database.dart:94	executedPlanJson
+src/lib/src/data/database.dart:95	note
+src/lib/src/data/database.dart:98	primaryKey
+src/lib/src/data/database.dart:108	schemaVersion
+src/lib/src/data/drift_repositories.dart:55	findAll
+src/lib/src/data/drift_repositories.dart:61	findById
+src/lib/src/data/drift_repositories.dart:69	insert
+src/lib/src/data/drift_repositories.dart:75	update
+src/lib/src/data/drift_repositories.dart:85	installedCatalogVersion
+src/lib/src/data/drift_repositories.dart:93	installCatalog
+src/lib/src/data/drift_repositories.dart:188	findAllSummaries
+src/lib/src/data/drift_repositories.dart:198	findById
+src/lib/src/data/drift_repositories.dart:206	insert
+src/lib/src/data/drift_repositories.dart:212	update
+src/lib/src/data/drift_repositories.dart:223	delete
+src/lib/src/data/drift_repositories.dart:270	findAllSummaries
+src/lib/src/data/drift_repositories.dart:279	findById
+src/lib/src/data/drift_repositories.dart:298	findByLocalStartDate
+src/lib/src/data/drift_repositories.dart:315	insert
+src/lib/src/data/json_catalog_source.dart:22	load
+src/lib/src/data/memory_stores.dart:13	findById
+src/lib/src/data/memory_stores.dart:16	put
+src/lib/src/data/memory_stores.dart:24	get
+src/lib/src/data/memory_stores.dart:27	set
+src/lib/src/data/system_ports.dart:13	now
+src/lib/src/data/system_ports.dart:22	nextInt
+src/lib/src/data/system_ports.dart:46	newId
+src/lib/src/domain/analytics_rules.dart:10	compareDates
+src/lib/src/domain/analytics_rules.dart:16	addDays
+src/lib/src/domain/analytics_rules.dart:28	resolvePeriod
+src/lib/src/domain/analytics_rules.dart:70	computeAnalytics
+src/lib/src/domain/analytics_rules.dart:75	key
+src/lib/src/domain/domain_error.dart:77	toString
+src/lib/src/domain/exercise.dart:55	mode
+src/lib/src/domain/exercise.dart:77	mode
+src/lib/src/domain/exercise_json.dart:15	rangeToJson
+src/lib/src/domain/exercise_json.dart:21	variantFieldsToJson
+src/lib/src/domain/exercise_json.dart:40	variantToJson
+src/lib/src/domain/exercise_json.dart:45	exerciseToJson
+src/lib/src/domain/exercise_json.dart:63	dictionaryToJson
+src/lib/src/domain/exercise_json.dart:97	variantFieldsFromJson
+src/lib/src/domain/exercise_json.dart:120	variantFromJson
+src/lib/src/domain/exercise_json.dart:125	exerciseFromJson
+src/lib/src/domain/exercise_json.dart:151	dictionaryFromJson
+src/lib/src/domain/exercise_validation.dart:10	validateExerciseInput
+src/lib/src/domain/exercise_validation.dart:12	add
+src/lib/src/domain/plan.dart:108	copyWith
+src/lib/src/domain/plan.dart:180	copyWith
+src/lib/src/domain/plan_json.dart:12	dateTimeToJson
+src/lib/src/domain/plan_json.dart:14	savedPlanToJson
+src/lib/src/domain/plan_json.dart:20	generationParametersFromJson
+src/lib/src/domain/plan_json.dart:37	itemParametersFromJson
+src/lib/src/domain/plan_json.dart:54	planItemFromJson
+src/lib/src/domain/plan_json.dart:68	stagesFromJson
+src/lib/src/domain/plan_json.dart:78	warningsFromJson
+src/lib/src/domain/plan_json.dart:90	generationParametersToJson
+src/lib/src/domain/plan_json.dart:101	itemParametersToJson
+src/lib/src/domain/plan_json.dart:115	planItemToJson
+src/lib/src/domain/plan_json.dart:126	planWarningToJson
+src/lib/src/domain/plan_json.dart:133	planContentToJson
+src/lib/src/domain/plan_json.dart:148	stagesToJson
+src/lib/src/domain/plan_json.dart:156	warningsToJson
+src/lib/src/domain/plan_json.dart:160	openPlanToJson
+src/lib/src/domain/plan_rules.dart:11	itemDurationSeconds
+src/lib/src/domain/plan_rules.dart:20	planDurationSeconds
+src/lib/src/domain/plan_rules.dart:37	targetDurationSeconds
+src/lib/src/domain/plan_rules.dart:42	durationTolerance
+src/lib/src/domain/plan_rules.dart:49	validateGenerationParameters
+src/lib/src/domain/plan_rules.dart:89	isEligible
+src/lib/src/domain/plan_rules.dart:102	filterMismatches
+src/lib/src/domain/plan_rules.dart:122	planWarnings
+src/lib/src/domain/plan_rules.dart:162	foreign
+src/lib/src/domain/plan_rules.dart:258	itemCount
+src/lib/src/domain/plan_rules.dart:263	stageWorkingLists
+src/lib/src/domain/plan_rules.dart:280	renumberStages
+src/lib/src/domain/plan_rules.dart:293	defaultPlanName
+src/lib/src/domain/plan_rules.dart:294	two
+src/lib/src/domain/training.dart:16	localDateOf
+src/lib/src/domain/training_json.dart:12	localDateToJson
+src/lib/src/domain/training_json.dart:17	localDateFromJson
+src/lib/src/domain/training_json.dart:27	executedPlanToJson
+src/lib/src/domain/training_json.dart:31	executedPlanFromJson
+src/lib/src/domain/training_json.dart:34	currentSessionToJson
+src/lib/src/domain/training_json.dart:40	completedTrainingToJson
+src/lib/src/http/body_reader.dart:52	throwIfInvalid
+src/lib/src/http/body_reader.dart:64	string
+src/lib/src/http/body_reader.dart:96	atLeast
+src/lib/src/http/body_reader.dart:100	issue
+src/lib/src/http/body_reader.dart:120	range
+src/lib/src/http/body_reader.dart:151	stringItem
+src/lib/src/http/error_mapping.dart:15	errorStatus
+src/lib/src/http/error_mapping.dart:40	errorBody
+src/lib/src/http/middleware.dart:30	operation
+src/lib/src/http/middleware.dart:64	requestLogging
+src/lib/src/http/request_decoder.dart:25	exerciseFilter
+src/lib/src/http/request_decoder.dart:99	exerciseInput
+src/lib/src/http/request_decoder.dart:232	dictionaryName
+src/lib/src/http/request_decoder.dart:240	generationParameters
+src/lib/src/http/request_decoder.dart:275	sourcePlanId
+src/lib/src/http/request_decoder.dart:278	planName
+src/lib/src/http/request_decoder.dart:281	openPlanId
+src/lib/src/http/request_decoder.dart:297	planItemCreate
+src/lib/src/http/request_decoder.dart:329	planItemReplace
+src/lib/src/http/request_decoder.dart:354	planItemPatch
+src/lib/src/http/request_decoder.dart:407	executedItemParameters
+src/lib/src/http/request_decoder.dart:421	trainingNote
+src/lib/src/http/response_encoder.dart:21	exerciseList
+src/lib/src/http/response_encoder.dart:33	exerciseCreated
+src/lib/src/http/response_encoder.dart:39	exercise
+src/lib/src/http/response_encoder.dart:42	dictionary
+src/lib/src/http/response_encoder.dart:45	openPlanCreated
+src/lib/src/http/response_encoder.dart:52	openPlanItemCreated
+src/lib/src/http/response_encoder.dart:60	openPlan
+src/lib/src/http/response_encoder.dart:62	trainingPlanList
+src/lib/src/http/response_encoder.dart:73	savedPlanCreated
+src/lib/src/http/response_encoder.dart:79	savedPlan
+src/lib/src/http/response_encoder.dart:83	currentSessionCreated
+src/lib/src/http/response_encoder.dart:89	currentSession
+src/lib/src/http/response_encoder.dart:92	completedTrainingCreated
+src/lib/src/http/response_encoder.dart:98	completedTraining
+src/lib/src/http/response_encoder.dart:101	completedTrainingList
+src/lib/src/http/response_encoder.dart:109	analytics
+src/lib/src/http/response_encoder.dart:130	noContent
+src/lib/src/http/response_encoder.dart:137	jsonResponse
+src/lib/src/http/routes.dart:69	buildRouter
+src/lib/src/http/routes.dart:92	route
+src/lib/src/http/routes.dart:101	p
+src/lib/src/http/routes.dart:104	catalog
+src/lib/src/http/routes.dart:130	plans
+src/lib/src/http/routes.dart:206	trainingPlans
+src/lib/src/http/routes.dart:238	currentSession
+src/lib/src/http/routes.dart:277	completedTrainings
+src/lib/src/logging/app_logging.dart:34	safeErrorDescription
+src/lib/src/logging/app_logging.dart:42	levelName
+src/lib/src/logging/app_logging.dart:50	formatRecord
+src/lib/src/logging/app_logging.dart:111	close
+src/lib/src/ports/repositories.dart:19	toString
+src/lib/src/ports/repositories.dart:24	load
+src/lib/src/ports/repositories.dart:32	findAll
+src/lib/src/ports/repositories.dart:33	findById
+src/lib/src/ports/repositories.dart:34	insert
+src/lib/src/ports/repositories.dart:35	update
+src/lib/src/ports/repositories.dart:38	installedCatalogVersion
+src/lib/src/ports/repositories.dart:44	installCatalog
+src/lib/src/ports/repositories.dart:49	findAllSummaries
+src/lib/src/ports/repositories.dart:50	findById
+src/lib/src/ports/repositories.dart:51	insert
+src/lib/src/ports/repositories.dart:52	update
+src/lib/src/ports/repositories.dart:53	delete
+src/lib/src/ports/repositories.dart:58	findAllSummaries
+src/lib/src/ports/repositories.dart:59	findById
+src/lib/src/ports/repositories.dart:60	findByLocalStartDate
+src/lib/src/ports/repositories.dart:64	insert
+src/lib/src/ports/repositories.dart:69	findById
+src/lib/src/ports/repositories.dart:70	put
+src/lib/src/ports/repositories.dart:75	get
+src/lib/src/ports/repositories.dart:76	set
+src/lib/src/ports/system_ports.dart:7	now
+src/lib/src/ports/system_ports.dart:13	nextInt
+src/lib/src/ports/system_ports.dart:31	newId
+### loggers
+### openapi properties per schema
+Stage	
+ExerciseType	
+Origin	
+LoadCharacter	
+Mode	
+DictionaryName	
+CountRange	min, max, recommended
+IntervalRange	min, max, recommended
+RestRange	min, max, recommended
+TimeVariantFields	executionMeans, equipment, mode, rounds, intervalSeconds, restSeconds
+RepetitionsVariantFields	executionMeans, equipment, mode, sets, repetitions, restSeconds, repetitionTimeSeconds
+TimeVariant	id
+RepetitionsVariant	id
+Variant	
+TimeVariantInput	id
+RepetitionsVariantInput	id
+VariantInput	
+Exercise	id, name, description, origin, type, allowedStages, allowedLevels, allowedIntensities, emphases, loadCharacter, variants, videoUrl, videoAuthorName, authorPageUrl, deprecated
+ExerciseInput	name, description, type, allowedStages, allowedLevels, allowedIntensities, emphases, loadCharacter, variants, videoUrl, videoAuthorName, authorPageUrl
+ExerciseListItem	id, name, type, origin
+ExerciseList	items
+DictionaryValue	id, name
+Dictionary	dictionary, values
+TargetDuration	hours, minutes
+GenerationParameters	targetDuration, level, emphasis, availableEquipment, intensity
+TimeParameters	rounds, intervalSeconds, restSeconds
+RepetitionsParameters	sets, repetitions, restSeconds, repetitionTimeSeconds
+PlanItemParameters	
+PlanItemParametersInput	rounds, intervalSeconds, sets, repetitions, restSeconds
+ExecutedPlanItemParametersInput	rounds, intervalSeconds, sets, repetitions, restSeconds
+PlanItem	id, exerciseId, exerciseName, variant, stage, position, parameters, estimatedDurationSeconds
+PlanStage	stage, items
+PlanWarning	code, stage, itemId, attribute
+DurationTolerance	minSeconds, maxSeconds
+Plan	name, generationParameters, targetDurationSeconds, durationTolerance, stages, estimatedDurationSeconds, warnings
+OpenPlan	id, sourcePlanId
+SavedPlan	id, modifiedAt, name
+TrainingPlanListItem	id, name, modifiedAt
+TrainingPlanList	items
+ExecutedPlan	stages
+CurrentSession	startedAt, localStartDate, executedPlan
+CompletedTraining	id, startedAt, localStartDate, executedPlan, note
+CompletedTrainingListItem	id, startedAt
+CompletedTrainingList	items
+AnalyticsPeriod	from, to
+DailyCount	date, count
+ExerciseFrequency	exerciseId, exerciseName, trainingCount
+Analytics	period, completedTrainingCount, dailyCounts, exerciseFrequencies
+PlanGenerationRequest	
+OpenSavedPlanRequest	sourcePlanId
+OpenPlanPatchRequest	name
+PlanItemCreateRequest	exerciseId, variantId, stage, position, parameters
+PlanItemReplaceRequest	exerciseId, variantId, parameters
+PlanItemPatchRequest	parameters, stage, position
+SavePlanRequest	openPlanId
+StartSessionRequest	openPlanId
+ExecutedPlanItemPatchRequest	parameters
+CompleteTrainingRequest	note
+ErrorDetail	field, constraint
+ImpossibilityReason	code, stage
+Error	code, details, reasons, limitSeconds
+BadRequest	
+NotFound	
+NoCurrentSession	
+SessionOrItemNotFound	
+StorageWriteFailed	
+UnknownDictionaryValue	
+ExerciseValidationFailed	
+InitialExerciseReadOnly	
+PlanGenerationUnprocessable	
+GenerationFailed	
+GenerationSearchLimitReached	
+SavedPlanNotFound	
+PlanItemUnprocessable	
+PlanItemPatchInvalid	
+OpenPlanAlreadySaved	
+OpenPlanSourceMismatch	
+OpenPlanUnprocessable	
+SessionAlreadyActive	
+ExecutedPlanItemInvalid	
+NoCurrentSessionConflict	
+ExecutedPlanEmpty	
+AnalyticsPeriodInvalid	
+ExerciseInitialShadow	
+ExerciseInitialBag	
+ExerciseInitialPushUps	
+ExerciseInitialStretch	
+ExerciseCustomRope	
+ExerciseCustomRopeUpdated	
+ExerciseDeprecated	
+ExerciseListCatalog	
+ExerciseListEmpty	
+ExerciseInputCustomWithoutVideo	
+ExerciseInputRopeUpdated	
+DictionaryTrainingLevels	
+PlanGenerationRequest1h30	
+OpenPlanGenerated	
+OpenPlanRenamed	
+OpenPlanFromSaved	
+OpenPlanItemAdded	
+OpenPlanItemReplaced	
+OpenPlanItemEdited	
+OpenPlanItemRemoved	
+OpenSavedPlanRequestPlan1	
+OpenPlanPatchRequestRename	
+OpenPlanPatchRequestEmpty	
+PlanItemCreateRequestShadowCoolDown	
+PlanItemReplaceRequestRope	
+PlanItemPatchRequestRounds	
+PlanItemPatchRequestMove	
+SavePlanRequestOpen1	
+SavePlanRequestOpen2	
+SavedPlanPlan1	
+SavedPlanPlan1Overwritten	
+TrainingPlanListTwo	
+TrainingPlanListEmpty	
+StartSessionRequestOpen1	
+CurrentSessionStarted	
+ExecutedPlanItemPatchRequestSets	
+CurrentSessionItemUpdated	
+CurrentSessionItemRemoved	
+CompleteTrainingRequestWithNote	
+CompleteTrainingRequestWithoutNote	
+CompletedTrainingWithNote	
+CompletedTrainingWithoutNote	
+CompletedTrainingListTwo	
+CompletedTrainingListEmpty	
+AnalyticsJune2026	
+AnalyticsNoData	
+ErrorBadRequest	
+ErrorNotFound	
+ErrorNoCurrentSession	
+ErrorStorageWriteFailed	
+ErrorUnknownDictionaryValue	
+ErrorExerciseValidation	
+ErrorInitialExerciseReadOnly	
+ErrorGenerationValidation	
+ErrorGenerationImpossibleNoCandidates	
+ErrorGenerationImpossibleMaxVolume	
+ErrorGenerationImpossibleMinVolume	
+ErrorGenerationFailed	
+ErrorGenerationSearchLimit	
+ErrorPlanNotFound	
+ErrorExerciseNotFound	
+ErrorVariantNotFound	
+ErrorExerciseDeprecated	
+ErrorItemOutOfRange	
+ErrorItemRepetitionTime	
+ErrorOpenPlanAlreadySaved	
+ErrorOpenPlanSourceMismatch	
+ErrorOpenPlanNotFound	
+ErrorPlanEmpty	
+ErrorSessionAlreadyActive	
+ErrorExecutedItemValidation	
+ErrorExecutedPlanEmpty	
+ErrorInvalidPeriodFromAfterTo	
+ErrorInvalidPeriodOnlyOne	
+ErrorEndDateInFuture	
+### tests: group/test names keywords & imported src names
+AC	21
+ADD	7
+AND	2
+API	6
+Adds	1
+All	1
+ApiClient	3
+ApiResponse	3
+App	1
+AppConfig	1
+Application	1
+Asserts	4
+BDD	20
+Body	1
+CON	1
+Calls	1
+Catalog	1
+CatalogData	7
+Clock	1
+Completes	1
+Composes	1
+Contract	2
+ContractOperation	2
+Coverage	1
+Cyrillic	1
+DD	2
+Data	1
+DateTime	8
+Declared	1
+Decoded	1
+Default	1
+Derived	1
+Directory	2
+Duration	6
+Each	1
+Enum	1
+Error	1
+Every	3
+Exercise	1
+ExerciseInputCustomWithoutVideo	1
+Expected	3
+FakeClock	2
+File	3
+First	2
+Fixed	2
+Flows	1
+FormatException	1
+Function	1
+Future	11
+GATE	3
+GET	1
+GO	1
+Generation	1
+Given	1
+HTTPS	2
+Handler	1
+Here	1
+ID	1
+In	1
+It	1
+Items	2
+Iterable	1
+JSON	6
+Json	14
+JsonAccess	1
+JsonSchema	1
+July	1
+June	1
+Largest	1
+Leading	1
+List	8
+Loads	1
+Location	4
+LogSink	1
+MINIMUM	3
+MM	2
+Map	11
+Marker	1
+Method	1
+Moves	1
+NEG	12
+NF	8
+NFC	1
+NFD	1
+Names	1
+No	1
+Not	1
+Number	1
+OR	1
+OS	1
+Object	11
+One	1
+OpenAPI	1
+POS	12
+POST	2
+Parameters	1
+Passed	1
+Path	1
+Plan	2
+PlanItem	1
+Platform	1
+Position	1
+Process	1
+Properties	1
+Property	1
+REQ	16
+REV	2
+Random	1
+RandomSource	1
+Raw	1
+Readiness	5
+Reason	1
+RegExp	2
+Request	1
+Restart	2
+Reusable	1
+SPEC	2
+SQLite	1
+SRS	18
+Schema	1
+SchemaVersion	1
+SeededRandom	2
+Sends	1
+Set	5
+Sets	2
+Source	1
+Sources	17
+Stage	1
+Stages	1
+Starts	1
+Stops	1
+String	16
+Substituted	1
+Supplied	2
+TEST	12
+TG	4
+Test	1
+TestApp	19
+The	9
+Tickets	1
+Typed	1
+URI	1
+UTC	1
+Uri	8
+Value	1
+Variant	1
+Warning	1
+Warnings	2
+Whether	1
+Words	1
+YYYY	2
