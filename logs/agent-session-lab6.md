@@ -53,3 +53,27 @@
 - у виводі тестів обох запусків — `All tests passed!`, нових помилок через форматування немає.
 
 **Питання до специфікації:** нових немає.
+
+**Повний діалог:** не збережено агентом
+
+## Етап 3. Підключення `package:lints` — 30.11.2026
+**Модель:** Claude Sonnet 5.5 (claude-sonnet-5-5), Claude Code у VS Code
+**Запити:**
+1. Коміти етапу 2 створено: `ff6e529 refactor: [agent] apply dart format`, `98ec3ae docs: [agent] format control run`.
+2. Крок c: `lints: 6.1.0` у `dev_dependencies` обох `pubspec.yaml`, `include: package:lints/recommended.yaml` в обох `analysis_options.yaml`, `dart pub get`, `dart analyze --fatal-infos`, повний запуск тестів з JSON-звітом (`control-lab6-after-lints-20261130.*`) і порівняння з `control-lab6-after-format-20261130.jsonl`; тести, код і `spec/` не змінювати.
+3. Після зупинки на зауваженні — дозвіл на рівно одну правку `tests/test/support/contract.dart` (дужки в `if`); коміт правки разом з lints, не окремо.
+
+**Пропозиція агента та дії:**
+- Змінено `src/` і `tests/`: `pubspec.yaml` (+`lints: 6.1.0`, без `^`), `analysis_options.yaml` (+`include`); `dart pub get` змінив лише `pubspec.lock` (+8 рядків у кожному, `lints` 6.1.0, `direct dev`).
+- Перший `dart analyze --fatal-infos`: `src/` — 0 зауважень; `tests/` — 1 зауваження, код 1: `test/support/contract.dart:235`, `curly_braces_in_flow_control_structures`. Зауваження виникло через переформатування (ff6e529), яке перенесло оператор `if` на окремий рядок, і не було видно в експерименті до форматування. Агент зупинився й повідомив людину; тести було запущено лише для інформації (346 `success`).
+- Після дозволу людини додано фігурні дужки в цей `if` (умова й виклик `fail(...)` без змін; diff `tests/test/` — +2 −1 в одному файлі).
+- Повторні перевірки: `dart analyze --fatal-infos` — No issues found в `src/` і `tests/`; `dart format --output=none --set-exit-if-changed .` — 0 змін в обох; нових зауважень немає.
+- Повний запуск `dart test`: 346 тестів, код 0 → `logs/app/control-lab6-after-lints-20261130.jsonl`. Перші докази запуску, що передував правці, перезаписано повторним запуском.
+- Порівняння скриптом `compare_reports.py` з `control-lab6-after-format-20261130.jsonl`: 346 `success` → 346 `success`, розбіжностей у назвах і статусах немає → IDENTICAL (`logs/app/control-lab6-compare-lints-20261130.log`).
+- Коміт 9d94dae `refactor: [agent] enable package:lints recommended rules`: 7 файлів, +24 −1.
+
+**Аналіз логу:** `control-lab6-after-lints-20261130.log` — 2886 рядків, 4 ERROR (`storage: write failed` для `completedTraining.insert`, `trainingPlan.insert`, `.update`, `.delete`; очікувані тести збою запису), 141 WARNING (відхилення валідації в негативних тестах) — ті самі значення, що в запусках до lints.
+
+**Питання до специфікації:** нових немає.
+
+**Повний діалог:** не збережено агентом
