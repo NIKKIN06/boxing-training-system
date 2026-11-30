@@ -1,6 +1,6 @@
 # Теги й конструкції документації Dart у проєкті
 
-**Статус:** Чернетка (ЛР-6, етап 3, крок 4)
+**Статус:** Актуальний на 30.11.2026 (створено на ЛР-6, етап 3, крок 4; посилання перевірено `dart doc` на ЛР-6, етап 4, крок 5)
 **Дата створення:** 30.11.2026
 **Підготував:** кодинговий агент (Claude Code)
 **Обсяг:** `src/lib/` і `src/bin/`, без згенерованого `*.g.dart` (37 файлів)
@@ -110,5 +110,6 @@ final class RandomIdGenerator implements IdGenerator {
 
 ## 4. Обмеження
 
-- `dart doc` на цьому етапі не запускався, тому розв'язання посилань `[ім'я]` інструментом **не перевірено**. Для посилань, доданих на кроці 4, імпорт цілі перевірено `grep`. Там, де ціль не імпортована (`DomainError` у `http/routes.dart`), замість посилання використано `` `DomainError` ``.
+- Розв'язання посилань `[ім'я]` перевірено командою `dart doc --output ../docs/api-reference/code` у `src/` (30.11.2026, Dart SDK 3.14.0): `Found 0 warnings and 0 errors`, код виходу 0, нерозв'язаних посилань немає; вивід — `logs/app/control-lab6-dartdoc-20261130.log`. `dart doc` документує й перевіряє лише публічну бібліотеку `boxing_api` (`src/lib/boxing_api.dart`): 16 файлів `src/lib/src/`, які вона експортує (з `http/routes.dart` — лише `operationIds`), і лише публічні елементи.
+- Поза перевіркою `dart doc` (посилання в них **не перевірено** інструментом; для посилань, доданих на кроці 4 етапу 3, імпорт цілі перевірено `grep`): `src/bin/server.dart`; 19 неекспортованих файлів `src/lib/src/` — `application/plan_generator.dart`, `application/storage_write.dart`, `data/` (5 файлів), `domain/analytics_rules.dart`, `exercise_json.dart`, `exercise_validation.dart`, `plan_json.dart`, `plan_rules.dart`, `training_json.dart`, `http/` (крім `routes.dart`, 5 файлів), `ports/repositories.dart`; решта `http/routes.dart`; приватні елементи. Приклади 2.1, 2.3 і 2.4 належать до цих файлів. Там, де ціль не імпортована (`DomainError` у `http/routes.dart`), замість посилання використано `` `DomainError` ``.
 - Правило лінтера `comment_references`, яке перевіряє посилання, не ввімкнено (рішення людини, етап 1 ЛР-6).
