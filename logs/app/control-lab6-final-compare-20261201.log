@@ -1,0 +1,8 @@
+baseline logs/app/control-lab6-docs-tests-20261130.jsonl: 346 tests
+current  logs/app/control-lab6-final-tests-20261201.jsonl: 346 tests
+baseline statuses: {'success': 346}
+current  statuses: {'success': 346}
+only in baseline: 0
+only in current: 0
+status differences: 0
+RESULT: IDENTICAL
