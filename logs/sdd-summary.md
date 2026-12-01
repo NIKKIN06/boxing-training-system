@@ -2,7 +2,7 @@
 
 | Поле | Значення |
 |---|---|
-| Статус | Чернетка (матеріал для людини; комітить людина) |
+| Статус | Актуальний на 01.12.2026 |
 | Дата підготовки | 01.12.2026 (`date`) |
 | Гілка, HEAD | `docs/lab6`, `ce6a165` (`git log -1`) |
 | Еталон | SRS v1.2 (`spec/srs.md`), `spec/acceptance.feature` (BDD-001…053), `spec/openapi.yaml` 1.1.0, ADD-001…ADD-003, `spec/traceability.md` |
@@ -25,7 +25,7 @@
 | | | SPEC-ADDENDUM-GATE (ADD-003) | `logs/spec-addendum-gate.md` | GO | 14.11.2026 |
 | | | TEST-GATE T-69 (ADD-003) | `logs/test-gate.md` (розділ «TEST-GATE T-69 (ADD-003)») | GO | 14.11.2026 |
 | | | Підсумкова контрольна точка ЛР-5 | `logs/final-gate-lab5.md` | GO | 14.11.2026 |
-| ЛР-6 | Coding Convention `docs/coding-convention.md` (Effective Dart, `dart format`, `package:lints` 6.1.0); doc-коментарі й `docs/doc-tags.md`; довідник `docs/api-reference/` (`dart doc`); `README.md`, `docs/user-guide.md`; верифікація документації `docs/doc-verification.md`; колонка «Документація» в `spec/traceability.md` і аудит `docs/traceability-audit.md`; фінальна верифікація `docs/final-verification.md`; валідація `docs/validation-lab6.md` | FINAL-GATE | `logs/final-gate.md` | Не прийнято (чернетка; рішення дає людина) | — |
+| ЛР-6 | Coding Convention `docs/coding-convention.md` (Effective Dart, `dart format`, `package:lints` 6.1.0); doc-коментарі й `docs/doc-tags.md`; довідник `docs/api-reference/` (`dart doc`); `README.md`, `docs/user-guide.md`; верифікація документації `docs/doc-verification.md`; колонка «Документація» в `spec/traceability.md` і аудит `docs/traceability-audit.md`; фінальна верифікація `docs/final-verification.md`; валідація `docs/validation-lab6.md` | FINAL-GATE | `logs/final-gate.md` | GO для версії REST API, з обмеженням за критерієм 4 — `logs/final-gate.md`, 01.12.2026 | 01.12.2026 |
 
 ## 2. Адендуми
 
