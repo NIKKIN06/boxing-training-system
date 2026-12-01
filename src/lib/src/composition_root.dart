@@ -92,12 +92,11 @@ App buildApp(
   unawaited(
     initialized.then<void>(
       (_) {},
-      onError: (Object error, StackTrace stackTrace) =>
-          log.severe(
-            'catalog initialization failed',
-            safeErrorDescription(error),
-            stackTrace,
-          ),
+      onError: (Object error, StackTrace stackTrace) => log.severe(
+        'catalog initialization failed',
+        safeErrorDescription(error),
+        stackTrace,
+      ),
     ),
   );
 

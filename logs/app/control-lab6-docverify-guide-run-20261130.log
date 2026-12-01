@@ -1,0 +1,636 @@
+# Step 10: user-guide.md commands on a clean DB (clone of HEAD cb14f6b, server default config, log api-guide.log)
+##### 1.4 dictionaries
+
+$ http://127.0.0.1:8080/dictionaries/training-levels
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"dictionary":"training-levels","values":[{"id":"level-beginner","name":"[TEST] Початковий"},{"id":"level-intermediate","name":"[TEST] Середній"},{"id":"level-advanced","name":"[TEST] Високий"}]}
+##### SCENARIO 1
+
+$ http://127.0.0.1:8080/exercises
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"items":[{"id":"ex-1","name":"[TEST] Бій з тінню","type":"simple","origin":"initial"},{"id":"ex-2","name":"[TEST] Комбінації на мішку","type":"combination","origin":"initial"},{"id":"ex-3","name":"[TEST] Віджимання","type":"simple","origin":"initial"},{"id":"ex-4","name":"[TEST] Розтяжка","type":"simple","origin":"initial"},{"id":"ex-6","name":"[TEST] Прямий удар","type":"single-punch","origin":"initial"},{"id":"ex-7","name":"[TEST] Робота в парах","type":"combination","origin":"initial"},{"id":"ex-8","name":"[TEST] Розминка в русі","type":"simple","origin":"initial"}]}
+
+$ -G http://127.0.0.1:8080/exercises --data-urlencode stage=warm-up --data-urlencode level=level-beginner
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"items":[{"id":"ex-1","name":"[TEST] Бій з тінню","type":"simple","origin":"initial"},{"id":"ex-3","name":"[TEST] Віджимання","type":"simple","origin":"initial"},{"id":"ex-8","name":"[TEST] Розминка в русі","type":"simple","origin":"initial"}]}
+-- error: level-unknown
+
+$ -G http://127.0.0.1:8080/exercises --data-urlencode level=level-unknown
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"UNKNOWN_DICTIONARY_VALUE","details":[{"field":"level","constraint":"DICTIONARY_VALUE"}]}
+##### SCENARIO 2
+
+$ -G http://127.0.0.1:8080/exercises --data-urlencode nameContains=удар
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"items":[{"id":"ex-6","name":"[TEST] Прямий удар","type":"single-punch","origin":"initial"}]}
+
+$ -G http://127.0.0.1:8080/exercises --data-urlencode nameContains=удар --data-urlencode type=single-punch
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"items":[{"id":"ex-6","name":"[TEST] Прямий удар","type":"single-punch","origin":"initial"}]}
+-- UPPERCASE with spaces
+
+$ -G http://127.0.0.1:8080/exercises --data-urlencode nameContains= УДАР 
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"items":[{"id":"ex-6","name":"[TEST] Прямий удар","type":"single-punch","origin":"initial"}]}
+-- only spaces
+
+$ -G http://127.0.0.1:8080/exercises --data-urlencode nameContains=   
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"items":[{"id":"ex-1","name":"[TEST] Бій з тінню","type":"simple","origin":"initial"},{"id":"ex-2","name":"[TEST] Комбінації на мішку","type":"combination","origin":"initial"},{"id":"ex-3","name":"[TEST] Віджимання","type":"simple","origin":"initial"},{"id":"ex-4","name":"[TEST] Розтяжка","type":"simple","origin":"initial"},{"id":"ex-6","name":"[TEST] Прямий удар","type":"single-punch","origin":"initial"},{"id":"ex-7","name":"[TEST] Робота в парах","type":"combination","origin":"initial"},{"id":"ex-8","name":"[TEST] Розминка в русі","type":"simple","origin":"initial"}]}
+##### SCENARIO 3
+
+$ -X POST http://127.0.0.1:8080/exercises -H Content-Type: application/json -d {"name":"Стрибки на скакалці","description":"Розминка зі скакалкою.","type":"simple","allowedStages":["warm-up"],"allowedLevels":["level-beginner"],"allowedIntensities":["intensity-medium"],"emphases":["emphasis-technique"],"loadCharacter":"general-physical","variants":[{"executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}}]}
+STATUS: HTTP/1.1 201 Created
+HDR: location: /exercises/custom-04cfdd8198c5d19388e8d49fca79695e
+HDR: content-type: application/json; charset=utf-8
+{"id":"custom-04cfdd8198c5d19388e8d49fca79695e","name":"Стрибки на скакалці","description":"Розминка зі скакалкою.","origin":"custom","type":"simple","allowedStages":["warm-up"],"allowedLevels":["level-beginner"],"allowedIntensities":["intensity-medium"],"emphases":["emphasis-technique"],"loadCharacter":"general-physical","variants":[{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}}],"videoUrl":null,"videoAuthorName":null,"authorPageUrl":null,"deprecated":false}
+
+##### SCENARIO 3 (continued): ids from the createExercise response
+[saved EX_ID=custom-04cfdd8198c5d19388e8d49fca79695e]
+[saved VAR_ID=var-356015a4f45cc4caaa64f81d32462a05]
+
+$ http://127.0.0.1:8080/exercises/custom-04cfdd8198c5d19388e8d49fca79695e
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"id":"custom-04cfdd8198c5d19388e8d49fca79695e","name":"Стрибки на скакалці","description":"Розминка зі скакалкою.","origin":"custom","type":"simple","allowedStages":["warm-up"],"allowedLevels":["level-beginner"],"allowedIntensities":["intensity-medium"],"emphases":["emphasis-technique"],"loadCharacter":"general-physical","variants":[{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}}],"videoUrl":null,"videoAuthorName":null,"authorPageUrl":null,"deprecated":false}
+-- errors
+
+$ -X POST http://127.0.0.1:8080/exercises -H Content-Type: application/json -d {"name":"","description":"x","type":"simple","allowedStages":["warm-up"],"allowedLevels":["level-beginner"],"allowedIntensities":["intensity-medium"],"emphases":["emphasis-technique"],"loadCharacter":"general-physical","variants":[{"executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}}]}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"VALIDATION_FAILED","details":[{"field":"name","constraint":"MIN_LENGTH"}]}
+
+$ -X POST http://127.0.0.1:8080/exercises -H Content-Type: application/json -d {bad json
+STATUS: HTTP/1.1 400 Bad Request
+HDR: content-type: application/json; charset=utf-8
+{"code":"BAD_REQUEST","details":[{"field":"body","constraint":"INVALID_JSON"}]}
+
+$ http://127.0.0.1:8080/exercises/no-such-id
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NOT_FOUND"}
+-- updateExercise on an initial exercise (ex-1)
+
+$ -X PUT http://127.0.0.1:8080/exercises/ex-1 -H Content-Type: application/json -d {"name":"x","description":"x","type":"simple","allowedStages":["warm-up"],"allowedLevels":["level-beginner"],"allowedIntensities":["intensity-medium"],"emphases":["emphasis-technique"],"loadCharacter":"general-physical","variants":[{"executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}}]}
+STATUS: HTTP/1.1 403 Forbidden
+HDR: content-type: application/json; charset=utf-8
+{"code":"INITIAL_EXERCISE_READ_ONLY"}
+-- custom exercise findable by nameContains (guide scenario 2)
+
+$ -G http://127.0.0.1:8080/exercises --data-urlencode nameContains=скакал
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"items":[{"id":"custom-04cfdd8198c5d19388e8d49fca79695e","name":"Стрибки на скакалці","type":"simple","origin":"custom"}]}
+##### SCENARIO 4
+
+$ -X POST http://127.0.0.1:8080/plan-generations -H Content-Type: application/json -d {"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"}
+STATUS: HTTP/1.1 201 Created
+HDR: location: /open-plans/open-b1de50bc22ed83de4a3c8af590b8003f
+HDR: content-type: application/json; charset=utf-8
+{"id":"open-b1de50bc22ed83de4a3c8af590b8003f","sourcePlanId":null,"name":null,"generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":300,"recommended":180},"restSeconds":{"min":30,"max":120,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":300,"restSeconds":120},"estimatedDurationSeconds":1980}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}],"estimatedDurationSeconds":3240,"warnings":[]}
+
+##### SCENARIO 4 (continued)
+[saved OPEN_ID=open-b1de50bc22ed83de4a3c8af590b8003f]
+
+$ http://127.0.0.1:8080/open-plans/open-b1de50bc22ed83de4a3c8af590b8003f
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"id":"open-b1de50bc22ed83de4a3c8af590b8003f","sourcePlanId":null,"name":null,"generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":300,"recommended":180},"restSeconds":{"min":30,"max":120,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":300,"restSeconds":120},"estimatedDurationSeconds":1980}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}],"estimatedDurationSeconds":3240,"warnings":[]}
+-- errors
+
+$ -X POST http://127.0.0.1:8080/plan-generations -H Content-Type: application/json -d {"targetDuration":{"hours":0,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"VALIDATION_FAILED","details":[{"field":"targetDuration","constraint":"TOTAL_GREATER_THAN_ZERO"}]}
+
+$ -X POST http://127.0.0.1:8080/plan-generations -H Content-Type: application/json -d {bad
+STATUS: HTTP/1.1 400 Bad Request
+HDR: content-type: application/json; charset=utf-8
+{"code":"BAD_REQUEST","details":[{"field":"body","constraint":"INVALID_JSON"}]}
+-- attempt at impossible plan: 1 minute target
+
+$ -X POST http://127.0.0.1:8080/plan-generations -H Content-Type: application/json -d {"targetDuration":{"hours":0,"minutes":1},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"PLAN_GENERATION_IMPOSSIBLE","reasons":[{"code":"MIN_VOLUME_ABOVE_UPPER_BOUND"}]}
+##### SCENARIO 5
+
+$ -X POST http://127.0.0.1:8080/open-plans/open-b1de50bc22ed83de4a3c8af590b8003f/items -H Content-Type: application/json -d {"exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","variantId":"var-356015a4f45cc4caaa64f81d32462a05","stage":"warm-up","parameters":{"rounds":2,"intervalSeconds":120,"restSeconds":60}}
+STATUS: HTTP/1.1 201 Created
+HDR: location: /open-plans/open-b1de50bc22ed83de4a3c8af590b8003f/items/item-43e394760302af3d7864b3bea0d39df1
+HDR: content-type: application/json; charset=utf-8
+{"id":"open-b1de50bc22ed83de4a3c8af590b8003f","sourcePlanId":null,"name":null,"generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":300,"recommended":180},"restSeconds":{"min":30,"max":120,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":300,"restSeconds":120},"estimatedDurationSeconds":1980},{"id":"item-43e394760302af3d7864b3bea0d39df1","exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","variant":{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}},"stage":"warm-up","position":1,"parameters":{"rounds":2,"intervalSeconds":120,"restSeconds":60},"estimatedDurationSeconds":300}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}],"estimatedDurationSeconds":3540,"warnings":[{"code":"FILTER_MISMATCH","itemId":"item-43e394760302af3d7864b3bea0d39df1","attribute":"availableEquipment"}]}
+
+##### SCENARIO 5 (continued)
+[saved ITEM_ID=item-43e394760302af3d7864b3bea0d39df1]
+-- summary of plan after add (jq): estimatedDurationSeconds, warnings, order of warm-up
+{"est":3540,"warnings":[{"code":"FILTER_MISMATCH","itemId":"item-43e394760302af3d7864b3bea0d39df1","attribute":"availableEquipment"}],"warmup":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","position":0,"est":1980},{"id":"item-43e394760302af3d7864b3bea0d39df1","position":1,"est":300}]}
+
+$ -X PATCH http://127.0.0.1:8080/open-plans/open-b1de50bc22ed83de4a3c8af590b8003f/items/item-43e394760302af3d7864b3bea0d39df1 -H Content-Type: application/json -d {"parameters":{"rounds":4}}
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"id":"open-b1de50bc22ed83de4a3c8af590b8003f","sourcePlanId":null,"name":null,"generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":300,"recommended":180},"restSeconds":{"min":30,"max":120,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":300,"restSeconds":120},"estimatedDurationSeconds":1980},{"id":"item-43e394760302af3d7864b3bea0d39df1","exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","variant":{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}},"stage":"warm-up","position":1,"parameters":{"rounds":4,"intervalSeconds":120,"restSeconds":60},"estimatedDurationSeconds":660}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}],"estimatedDurationSeconds":3900,"warnings":[{"code":"FILTER_MISMATCH","itemId":"item-43e394760302af3d7864b3bea0d39df1","attribute":"availableEquipment"}]}
+-- summary after patch (jq)
+{"est":3900,"warnings":[{"code":"FILTER_MISMATCH","itemId":"item-43e394760302af3d7864b3bea0d39df1","attribute":"availableEquipment"}],"warmup":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","position":0,"rounds":5,"est":1980},{"id":"item-43e394760302af3d7864b3bea0d39df1","position":1,"rounds":4,"est":660}],"main":[330]}
+-- errors
+
+$ -X PATCH http://127.0.0.1:8080/open-plans/open-b1de50bc22ed83de4a3c8af590b8003f/items/item-43e394760302af3d7864b3bea0d39df1 -H Content-Type: application/json -d {"parameters":{"rounds":9}}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"VALIDATION_FAILED","details":[{"field":"parameters.rounds","constraint":"WITHIN_VARIANT_RANGE"}]}
+
+$ -X PATCH http://127.0.0.1:8080/open-plans/open-b1de50bc22ed83de4a3c8af590b8003f/items/item-43e394760302af3d7864b3bea0d39df1 -H Content-Type: application/json -d {bad
+STATUS: HTTP/1.1 400 Bad Request
+HDR: content-type: application/json; charset=utf-8
+{"code":"BAD_REQUEST","details":[{"field":"body","constraint":"INVALID_JSON"}]}
+
+$ http://127.0.0.1:8080/open-plans/open-nope
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NOT_FOUND"}
+
+$ -X PATCH http://127.0.0.1:8080/open-plans/open-b1de50bc22ed83de4a3c8af590b8003f/items/item-nope -H Content-Type: application/json -d {"parameters":{"rounds":4}}
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NOT_FOUND"}
+
+$ -X POST http://127.0.0.1:8080/open-plans/open-b1de50bc22ed83de4a3c8af590b8003f/items -H Content-Type: application/json -d {"exerciseId":"ex-nope","variantId":"var-1","stage":"warm-up","parameters":{"rounds":2,"intervalSeconds":120,"restSeconds":60}}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"EXERCISE_NOT_FOUND"}
+
+$ -X POST http://127.0.0.1:8080/open-plans/open-b1de50bc22ed83de4a3c8af590b8003f/items -H Content-Type: application/json -d {"exerciseId":"ex-1","variantId":"var-356015a4f45cc4caaa64f81d32462a05","stage":"warm-up","parameters":{"rounds":2,"intervalSeconds":120,"restSeconds":60}}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"VARIANT_NOT_FOUND"}
+
+$ -X POST http://127.0.0.1:8080/open-plans/open-b1de50bc22ed83de4a3c8af590b8003f/items -H Content-Type: application/json -d {"exerciseId":"ex-9","variantId":"var-1","stage":"warm-up","parameters":{"rounds":2,"intervalSeconds":120,"restSeconds":60}}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"EXERCISE_DEPRECATED"}
+
+##### SCENARIO 6
+-- list before saving (guide: empty -> {"items":[]})
+
+$ http://127.0.0.1:8080/training-plans
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"items":[]}
+
+$ -X PATCH http://127.0.0.1:8080/open-plans/open-b1de50bc22ed83de4a3c8af590b8003f -H Content-Type: application/json -d {"name":"Мій план на годину"}
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"id":"open-b1de50bc22ed83de4a3c8af590b8003f","sourcePlanId":null,"name":"Мій план на годину","generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":300,"recommended":180},"restSeconds":{"min":30,"max":120,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":300,"restSeconds":120},"estimatedDurationSeconds":1980},{"id":"item-43e394760302af3d7864b3bea0d39df1","exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","variant":{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}},"stage":"warm-up","position":1,"parameters":{"rounds":4,"intervalSeconds":120,"restSeconds":60},"estimatedDurationSeconds":660}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}],"estimatedDurationSeconds":3900,"warnings":[{"code":"FILTER_MISMATCH","itemId":"item-43e394760302af3d7864b3bea0d39df1","attribute":"availableEquipment"}]}
+-- save
+
+$ -X POST http://127.0.0.1:8080/training-plans -H Content-Type: application/json -d {"openPlanId":"open-b1de50bc22ed83de4a3c8af590b8003f"}
+STATUS: HTTP/1.1 201 Created
+HDR: location: /training-plans/plan-cb06cbf5110a956647401997622b36b0
+HDR: content-type: application/json; charset=utf-8
+{"id":"plan-cb06cbf5110a956647401997622b36b0","modifiedAt":"2026-11-30T20:24:58.715761Z","name":"Мій план на годину","generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":300,"recommended":180},"restSeconds":{"min":30,"max":120,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":300,"restSeconds":120},"estimatedDurationSeconds":1980},{"id":"item-43e394760302af3d7864b3bea0d39df1","exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","variant":{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}},"stage":"warm-up","position":1,"parameters":{"rounds":4,"intervalSeconds":120,"restSeconds":60},"estimatedDurationSeconds":660}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}],"estimatedDurationSeconds":3900,"warnings":[{"code":"FILTER_MISMATCH","itemId":"item-43e394760302af3d7864b3bea0d39df1","attribute":"availableEquipment"}]}
+
+##### SCENARIO 6 (continued)
+[saved PLAN_ID=plan-cb06cbf5110a956647401997622b36b0]
+
+$ http://127.0.0.1:8080/training-plans
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"items":[{"id":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину","modifiedAt":"2026-11-30T20:24:58.715761Z"}]}
+-- getTrainingPlan (jq summary)
+ HTTP 200
+{"id":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину","modifiedAt":"2026-11-30T20:24:58.715761Z","hasParams":true,"items":["item-79b0a897aa08a0a689bca2bcb835e3f6","item-43e394760302af3d7864b3bea0d39df1","item-4c006dad017946fed45f29a2b653e5ce","item-f90b527569a7ac0fc2ee87c36069b076"],"warnings":[{"code":"FILTER_MISMATCH","itemId":"item-43e394760302af3d7864b3bea0d39df1","attribute":"availableEquipment"}]}
+-- openSavedPlan
+
+$ -X POST http://127.0.0.1:8080/open-plans -H Content-Type: application/json -d {"sourcePlanId":"plan-cb06cbf5110a956647401997622b36b0"}
+STATUS: HTTP/1.1 201 Created
+HDR: location: /open-plans/open-9dd644e3c5698d5923656298c831db82
+HDR: content-type: application/json; charset=utf-8
+{"id":"open-9dd644e3c5698d5923656298c831db82","sourcePlanId":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину","generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":300,"recommended":180},"restSeconds":{"min":30,"max":120,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":300,"restSeconds":120},"estimatedDurationSeconds":1980},{"id":"item-43e394760302af3d7864b3bea0d39df1","exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","variant":{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}},"stage":"warm-up","position":1,"parameters":{"rounds":4,"intervalSeconds":120,"restSeconds":60},"estimatedDurationSeconds":660}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}],"estimatedDurationSeconds":3900,"warnings":[{"code":"FILTER_MISMATCH","itemId":"item-43e394760302af3d7864b3bea0d39df1","attribute":"availableEquipment"}]}
+
+##### SCENARIO 6 (continued 2)
+[saved OPEN2_ID=open-9dd644e3c5698d5923656298c831db82]
+-- items of OPEN2 vs saved plan (jq)
+{"id":"open-9dd644e3c5698d5923656298c831db82","sourcePlanId":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину","items":["item-79b0a897aa08a0a689bca2bcb835e3f6","item-43e394760302af3d7864b3bea0d39df1","item-4c006dad017946fed45f29a2b653e5ce","item-f90b527569a7ac0fc2ee87c36069b076"]}
+-- errors: save again an already saved open plan (OPEN_ID), and OPEN2 (linked to saved)
+
+$ -X POST http://127.0.0.1:8080/training-plans -H Content-Type: application/json -d {"openPlanId":"open-b1de50bc22ed83de4a3c8af590b8003f"}
+STATUS: HTTP/1.1 409 Conflict
+HDR: content-type: application/json; charset=utf-8
+{"code":"OPEN_PLAN_ALREADY_SAVED"}
+
+$ -X POST http://127.0.0.1:8080/training-plans -H Content-Type: application/json -d {"openPlanId":"open-9dd644e3c5698d5923656298c831db82"}
+STATUS: HTTP/1.1 409 Conflict
+HDR: content-type: application/json; charset=utf-8
+{"code":"OPEN_PLAN_ALREADY_SAVED"}
+
+$ -X POST http://127.0.0.1:8080/training-plans -H Content-Type: application/json -d {"openPlanId":"open-nope"}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"OPEN_PLAN_NOT_FOUND"}
+
+$ -X POST http://127.0.0.1:8080/open-plans -H Content-Type: application/json -d {"sourcePlanId":"plan-nope"}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"PLAN_NOT_FOUND"}
+
+$ http://127.0.0.1:8080/training-plans/plan-nope
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NOT_FOUND"}
+
+$ -X PATCH http://127.0.0.1:8080/open-plans/open-nope -H Content-Type: application/json -d {"name":"x"}
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NOT_FOUND"}
+##### overwriteTrainingPlan: rename OPEN2, then PUT
+
+$ -X PATCH http://127.0.0.1:8080/open-plans/open-9dd644e3c5698d5923656298c831db82 -H Content-Type: application/json -d {"name":"Мій план на годину (ред.)"}
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"id":"open-9dd644e3c5698d5923656298c831db82","sourcePlanId":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину (ред.)","generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":300,"recommended":180},"restSeconds":{"min":30,"max":120,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":300,"restSeconds":120},"estimatedDurationSeconds":1980},{"id":"item-43e394760302af3d7864b3bea0d39df1","exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","variant":{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}},"stage":"warm-up","position":1,"parameters":{"rounds":4,"intervalSeconds":120,"restSeconds":60},"estimatedDurationSeconds":660}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}],"estimatedDurationSeconds":3900,"warnings":[{"code":"FILTER_MISMATCH","itemId":"item-43e394760302af3d7864b3bea0d39df1","attribute":"availableEquipment"}]}
+
+##### SCENARIO 6 (continued 3): overwriteTrainingPlan
+
+$ -X PUT http://127.0.0.1:8080/training-plans/plan-cb06cbf5110a956647401997622b36b0 -H Content-Type: application/json -d {"openPlanId":"open-9dd644e3c5698d5923656298c831db82"}
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"id":"plan-cb06cbf5110a956647401997622b36b0","modifiedAt":"2026-11-30T20:25:23.361533Z","name":"Мій план на годину (ред.)","generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":300,"recommended":180},"restSeconds":{"min":30,"max":120,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":300,"restSeconds":120},"estimatedDurationSeconds":1980},{"id":"item-43e394760302af3d7864b3bea0d39df1","exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","variant":{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}},"stage":"warm-up","position":1,"parameters":{"rounds":4,"intervalSeconds":120,"restSeconds":60},"estimatedDurationSeconds":660}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}],"estimatedDurationSeconds":3900,"warnings":[{"code":"FILTER_MISMATCH","itemId":"item-43e394760302af3d7864b3bea0d39df1","attribute":"availableEquipment"}]}
+-- list after overwrite (jq)
+{"items":[{"id":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину (ред.)","modifiedAt":"2026-11-30T20:25:23.361533Z"}]}
+-- second plan: generate, save WITHOUT name (default name), keep id
+open plan 2nd: open-195b3aff262efa32a6a32943ee04cdea
+
+$ -X POST http://127.0.0.1:8080/training-plans -H Content-Type: application/json -d {"openPlanId":"open-195b3aff262efa32a6a32943ee04cdea"}
+STATUS: HTTP/1.1 201 Created
+HDR: location: /training-plans/plan-d09d53c22709ebd913ecadadf668d45d
+HDR: content-type: application/json; charset=utf-8
+{"id":"plan-d09d53c22709ebd913ecadadf668d45d","modifiedAt":"2026-11-30T20:25:23.432262Z","name":"План від 30.11.2026 22:25","generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[{"id":"item-cfd4e5fffa223458e5013ec6f00fd43f","exerciseId":"ex-8","exerciseName":"[TEST] Розминка в русі","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":180,"restSeconds":90},"estimatedDurationSeconds":1260}]},{"stage":"main","items":[{"id":"item-37c4e89b75f59708c2aa363c4f8da9c3","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":20,"restSeconds":60,"repetitionTimeSeconds":3},"estimatedDurationSeconds":540}]},{"stage":"cool-down","items":[{"id":"item-de828eca84ee2db0d905fac885b5ac0a","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":3,"intervalSeconds":460,"restSeconds":30},"estimatedDurationSeconds":1440}]}],"estimatedDurationSeconds":3240,"warnings":[]}
+
+##### SCENARIO 6 (continued 4): overwrite errors, deleteTrainingPlan, PLAN_EMPTY
+[saved PLAN2_ID=plan-d09d53c22709ebd913ecadadf668d45d]
+-- PUT with an open plan from another saved plan (OPEN2 -> PLAN2): OPEN_PLAN_SOURCE_MISMATCH
+
+$ -X PUT http://127.0.0.1:8080/training-plans/plan-d09d53c22709ebd913ecadadf668d45d -H Content-Type: application/json -d {"openPlanId":"open-9dd644e3c5698d5923656298c831db82"}
+STATUS: HTTP/1.1 409 Conflict
+HDR: content-type: application/json; charset=utf-8
+{"code":"OPEN_PLAN_SOURCE_MISMATCH"}
+-- PUT to non-existing plan
+
+$ -X PUT http://127.0.0.1:8080/training-plans/plan-nope -H Content-Type: application/json -d {"openPlanId":"open-9dd644e3c5698d5923656298c831db82"}
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NOT_FOUND"}
+-- PUT with non-existing open plan
+
+$ -X PUT http://127.0.0.1:8080/training-plans/plan-cb06cbf5110a956647401997622b36b0 -H Content-Type: application/json -d {"openPlanId":"open-nope"}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"OPEN_PLAN_NOT_FOUND"}
+-- deleteTrainingPlan PLAN2
+
+$ -X DELETE http://127.0.0.1:8080/training-plans/plan-d09d53c22709ebd913ecadadf668d45d
+STATUS: HTTP/1.1 204 No Content
+HDR: content-type: text/plain; charset=utf-8
+
+$ http://127.0.0.1:8080/training-plans/plan-d09d53c22709ebd913ecadadf668d45d
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NOT_FOUND"}
+
+$ -X DELETE http://127.0.0.1:8080/training-plans/plan-d09d53c22709ebd913ecadadf668d45d
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NOT_FOUND"}
+{"items":[{"id":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину (ред.)","modifiedAt":"2026-11-30T20:25:23.361533Z"}]}
+-- PLAN_EMPTY: OPEN3 from PLAN_ID, delete all items (deleteOpenPlanItem), then PUT / start session
+OPEN3=open-96966b76ac9c145464c3cb463ca59f68
+
+$ -X DELETE http://127.0.0.1:8080/open-plans/open-96966b76ac9c145464c3cb463ca59f68/items/item-79b0a897aa08a0a689bca2bcb835e3f6
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"id":"open-96966b76ac9c145464c3cb463ca59f68","sourcePlanId":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину (ред.)","generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[{"id":"item-43e394760302af3d7864b3bea0d39df1","exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","variant":{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":4,"intervalSeconds":120,"restSeconds":60},"estimatedDurationSeconds":660}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}],"estimatedDurationSeconds":1920,"warnings":[{"code":"FILTER_MISMATCH","itemId":"item-43e394760302af3d7864b3bea0d39df1","attribute":"availableEquipment"},{"code":"DURATION_OUT_OF_TOLERANCE"}]}
+
+$ -X DELETE http://127.0.0.1:8080/open-plans/open-96966b76ac9c145464c3cb463ca59f68/items/item-43e394760302af3d7864b3bea0d39df1
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"id":"open-96966b76ac9c145464c3cb463ca59f68","sourcePlanId":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину (ред.)","generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}],"estimatedDurationSeconds":1260,"warnings":[{"code":"STAGE_EMPTY","stage":"warm-up"},{"code":"DURATION_OUT_OF_TOLERANCE"}]}
+
+$ -X DELETE http://127.0.0.1:8080/open-plans/open-96966b76ac9c145464c3cb463ca59f68/items/item-4c006dad017946fed45f29a2b653e5ce
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"id":"open-96966b76ac9c145464c3cb463ca59f68","sourcePlanId":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину (ред.)","generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[]},{"stage":"main","items":[]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}],"estimatedDurationSeconds":930,"warnings":[{"code":"STAGE_EMPTY","stage":"warm-up"},{"code":"STAGE_EMPTY","stage":"main"},{"code":"DURATION_OUT_OF_TOLERANCE"}]}
+
+$ -X DELETE http://127.0.0.1:8080/open-plans/open-96966b76ac9c145464c3cb463ca59f68/items/item-f90b527569a7ac0fc2ee87c36069b076
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"id":"open-96966b76ac9c145464c3cb463ca59f68","sourcePlanId":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину (ред.)","generationParameters":{"targetDuration":{"hours":1,"minutes":0},"level":"level-beginner","emphasis":"emphasis-technique","availableEquipment":["equipment-bag"],"intensity":"intensity-medium"},"targetDurationSeconds":3600,"durationTolerance":{"minSeconds":3240,"maxSeconds":3960},"stages":[{"stage":"warm-up","items":[]},{"stage":"main","items":[]},{"stage":"cool-down","items":[]}],"estimatedDurationSeconds":0,"warnings":[{"code":"STAGE_EMPTY","stage":"warm-up"},{"code":"STAGE_EMPTY","stage":"main"},{"code":"STAGE_EMPTY","stage":"cool-down"},{"code":"DURATION_OUT_OF_TOLERANCE"}]}
+{"est":0,"warnings":["STAGE_EMPTY","STAGE_EMPTY","STAGE_EMPTY","DURATION_OUT_OF_TOLERANCE"],"items":[{"stage":"warm-up","n":0},{"stage":"main","n":0},{"stage":"cool-down","n":0}]}
+
+$ -X PUT http://127.0.0.1:8080/training-plans/plan-cb06cbf5110a956647401997622b36b0 -H Content-Type: application/json -d {"openPlanId":"open-96966b76ac9c145464c3cb463ca59f68"}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"PLAN_EMPTY"}
+
+$ -X POST http://127.0.0.1:8080/current-session -H Content-Type: application/json -d {"openPlanId":"open-96966b76ac9c145464c3cb463ca59f68"}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"PLAN_EMPTY"}
+
+$ -X POST http://127.0.0.1:8080/current-session -H Content-Type: application/json -d {"openPlanId":"open-nope"}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"OPEN_PLAN_NOT_FOUND"}
+
+##### SCENARIO 7
+-- before start: getCurrentSession
+
+$ http://127.0.0.1:8080/current-session
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NO_CURRENT_SESSION"}
+
+$ -X POST http://127.0.0.1:8080/current-session -H Content-Type: application/json -d {"openPlanId":"open-9dd644e3c5698d5923656298c831db82"}
+STATUS: HTTP/1.1 201 Created
+HDR: location: /current-session
+HDR: content-type: application/json; charset=utf-8
+{"startedAt":"2026-11-30T20:25:44.160904Z","localStartDate":"2026-11-30","executedPlan":{"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":300,"recommended":180},"restSeconds":{"min":30,"max":120,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":300,"restSeconds":120},"estimatedDurationSeconds":1980},{"id":"item-43e394760302af3d7864b3bea0d39df1","exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","variant":{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}},"stage":"warm-up","position":1,"parameters":{"rounds":4,"intervalSeconds":120,"restSeconds":60},"estimatedDurationSeconds":660}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}]}}
+{"startedAt":"2026-11-30T20:25:44.160904Z","localStartDate":"2026-11-30","sourceOpen":null,"keys":["executedPlan","localStartDate","startedAt"],"items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseName":"[TEST] Бій з тінню","rounds":5},{"id":"item-43e394760302af3d7864b3bea0d39df1","exerciseName":"Стрибки на скакалці","rounds":4},{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseName":"[TEST] Віджимання","rounds":null},{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseName":"[TEST] Розтяжка","rounds":2}]}
+-- local date now: 2026-11-30
+-- second start: SESSION_ALREADY_ACTIVE
+
+$ -X POST http://127.0.0.1:8080/current-session -H Content-Type: application/json -d {"openPlanId":"open-9dd644e3c5698d5923656298c831db82"}
+STATUS: HTTP/1.1 409 Conflict
+HDR: content-type: application/json; charset=utf-8
+{"code":"SESSION_ALREADY_ACTIVE"}
+-- getCurrentSession (status only)
+200
+-- saved plan unchanged after session start (jq)
+{"name":"Мій план на годину (ред.)","modifiedAt":"2026-11-30T20:25:23.361533Z"}
+
+##### SCENARIO 8 (part A: abortCurrentSession)
+[saved EXEC_ITEM_ID=item-43e394760302af3d7864b3bea0d39df1]
+-- errors on updateExecutedPlanItem
+
+$ -X PATCH http://127.0.0.1:8080/current-session/executed-plan/items/item-43e394760302af3d7864b3bea0d39df1 -H Content-Type: application/json -d {"parameters":{"rounds":0}}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"VALIDATION_FAILED","details":[{"field":"parameters.rounds","constraint":"MINIMUM"}]}
+
+$ -X PATCH http://127.0.0.1:8080/current-session/executed-plan/items/item-nope -H Content-Type: application/json -d {"parameters":{"rounds":3}}
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NOT_FOUND"}
+-- update: 6 rounds (> variant max 5, D-19)
+
+$ -X PATCH http://127.0.0.1:8080/current-session/executed-plan/items/item-43e394760302af3d7864b3bea0d39df1 -H Content-Type: application/json -d {"parameters":{"rounds":6}}
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"startedAt":"2026-11-30T20:25:44.160904Z","localStartDate":"2026-11-30","executedPlan":{"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":300,"recommended":180},"restSeconds":{"min":30,"max":120,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":300,"restSeconds":120},"estimatedDurationSeconds":1980},{"id":"item-43e394760302af3d7864b3bea0d39df1","exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","variant":{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}},"stage":"warm-up","position":1,"parameters":{"rounds":6,"intervalSeconds":120,"restSeconds":60},"estimatedDurationSeconds":1020}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}]}}
+-- saved plan and open plan unchanged (rounds of the item)
+[4]
+[4]
+-- abort: DELETE /current-session
+
+$ -X DELETE http://127.0.0.1:8080/current-session -w 
+%{http_code}
+
+STATUS: HTTP/1.1 204 No Content
+HDR: content-type: text/plain; charset=utf-8
+
+204
+
+$ http://127.0.0.1:8080/current-session
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NO_CURRENT_SESSION"}
+
+$ -X DELETE http://127.0.0.1:8080/current-session
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NO_CURRENT_SESSION"}
+-- history and analytics after abort
+
+$ http://127.0.0.1:8080/completed-trainings
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"items":[]}
+{"completedTrainingCount":0,"period":{"from":"2026-11-01","to":"2026-11-30"}}
+-- completeTraining without a session: 409
+
+$ -X POST http://127.0.0.1:8080/completed-trainings -H Content-Type: application/json -d {"note":"x"}
+STATUS: HTTP/1.1 409 Conflict
+HDR: content-type: application/json; charset=utf-8
+{"code":"NO_CURRENT_SESSION"}
+
+$ -X PATCH http://127.0.0.1:8080/current-session/executed-plan/items/item-43e394760302af3d7864b3bea0d39df1 -H Content-Type: application/json -d {"parameters":{"rounds":3}}
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NO_CURRENT_SESSION"}
+
+##### SCENARIO 8 (part B: completeTraining)
+
+$ -X POST http://127.0.0.1:8080/current-session -H Content-Type: application/json -d {"openPlanId":"open-9dd644e3c5698d5923656298c831db82"} -o /dev/null
+-- (new session started; item ids are the same as in the open plan)
+
+$ -X PATCH http://127.0.0.1:8080/current-session/executed-plan/items/item-43e394760302af3d7864b3bea0d39df1 -H Content-Type: application/json -d {"parameters":{"rounds":6}} -o /dev/null
+[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","rounds":5},{"id":"item-43e394760302af3d7864b3bea0d39df1","rounds":6},{"id":"item-4c006dad017946fed45f29a2b653e5ce","rounds":null},{"id":"item-f90b527569a7ac0fc2ee87c36069b076","rounds":2}]
+-- deleteExecutedPlanItem (Розтяжка item-f90b...)
+
+$ -X DELETE http://127.0.0.1:8080/current-session/executed-plan/items/item-f90b527569a7ac0fc2ee87c36069b076 -o /dev/null
+
+$ -X DELETE http://127.0.0.1:8080/current-session/executed-plan/items/item-f90b527569a7ac0fc2ee87c36069b076
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NOT_FOUND"}
+-- complete with note
+
+$ -X POST http://127.0.0.1:8080/completed-trainings -H Content-Type: application/json -w 
+%{http_code}
+ -d {"note":"Було важко, але зробив усе."}
+STATUS: HTTP/1.1 201 Created
+HDR: location: /completed-trainings/training-2907449284c9be2987940d6fecd0d990
+HDR: content-type: application/json; charset=utf-8
+{"id":"training-2907449284c9be2987940d6fecd0d990","startedAt":"2026-11-30T20:26:02.093715Z","localStartDate":"2026-11-30","executedPlan":{"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":300,"recommended":180},"restSeconds":{"min":30,"max":120,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":300,"restSeconds":120},"estimatedDurationSeconds":1980},{"id":"item-43e394760302af3d7864b3bea0d39df1","exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","variant":{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}},"stage":"warm-up","position":1,"parameters":{"rounds":6,"intervalSeconds":120,"restSeconds":60},"estimatedDurationSeconds":1020}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[]}]},"note":"Було важко, але зробив усе."}
+201
+
+[saved TRAINING_ID=training-2907449284c9be2987940d6fecd0d990]
+-- repeat completeTraining: 409; session gone
+
+$ -X POST http://127.0.0.1:8080/completed-trainings -H Content-Type: application/json -d {"note":"dup"}
+STATUS: HTTP/1.1 409 Conflict
+HDR: content-type: application/json; charset=utf-8
+{"code":"NO_CURRENT_SESSION"}
+
+$ http://127.0.0.1:8080/current-session
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NO_CURRENT_SESSION"}
+-- completed training summary (jq)
+{"id":"training-2907449284c9be2987940d6fecd0d990","note":"Було важко, але зробив усе.","startedAt":"2026-11-30T20:26:02.093715Z","localStartDate":"2026-11-30","items":[{"n":"[TEST] Бій з тінню","rounds":5},{"n":"Стрибки на скакалці","rounds":6},{"n":"[TEST] Віджимання","rounds":null}]}
+##### SCENARIO 9
+
+$ http://127.0.0.1:8080/completed-trainings
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"items":[{"id":"training-2907449284c9be2987940d6fecd0d990","startedAt":"2026-11-30T20:26:02.093715Z"}]}
+
+$ http://127.0.0.1:8080/completed-trainings/training-2907449284c9be2987940d6fecd0d990
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"id":"training-2907449284c9be2987940d6fecd0d990","startedAt":"2026-11-30T20:26:02.093715Z","localStartDate":"2026-11-30","executedPlan":{"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1
+
+$ http://127.0.0.1:8080/completed-trainings/training-nope
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NOT_FOUND"}
+-- no edit/delete operations for history: PUT/PATCH/DELETE on /completed-trainings/{id}
+$ curl -s -o /dev/null -w '%{http_code}' -X PUT http://127.0.0.1:8080/completed-trainings/training-2907449284c9be2987940d6fecd0d990
+404
+$ curl -s -o /dev/null -w '%{http_code}' -X PATCH http://127.0.0.1:8080/completed-trainings/training-2907449284c9be2987940d6fecd0d990
+404
+$ curl -s -o /dev/null -w '%{http_code}' -X DELETE http://127.0.0.1:8080/completed-trainings/training-2907449284c9be2987940d6fecd0d990
+404
+##### SCENARIO 10
+
+$ http://127.0.0.1:8080/analytics
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"period":{"from":"2026-11-01","to":"2026-11-30"},"completedTrainingCount":1,"dailyCounts":[{"date":"2026-11-01","count":0},{"date":"2026-11-02","count":0},{"date":"2026-11-03","count":0},{"date":"2026-11-04","count":0},{"date":"2026-11-05","count":0},{"date":"2026-11-06","count":0},{"date":"2026-11-07","count":0},{"date":"2026-11-08","count":0},{"date":"2026-11-09","count":0},{"date":"2026-11-10","count":0},{"date":"2026-11-11","count":0},{"date":"2026-11-12","count":0},{"date":"2026-11-13","count":0},{"date":"2026-11-14","count":0},{"date":"2026-11-15","count":0},{"date":"2026-11-16","count":0},{"date":"2026-11-17","count":0},{"date":"2026-11-18","count":0},{"date":"2026-11-19","count":0},{"date":"2026-11-20","count":0},{"date":"2026-11-21","count":0},{"date":"2026-11-22","count":0},{"date":"2026-11-23","count":0},{"date":"2026-11-24","count":0},{"date":"2026-11-25","count":0},{"date":"2026-11-26","count":0},{"date":"2026-11-27","count":0},{"date":"2026-11-28","count":0},{"date":"2026-11-29","count":0},{"date":"2026-11-30","count":1}],"exerciseFrequencies":[{"exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","trainingCount":1},{"exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","trainingCount":1},{"exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","trainingCount":1}]}
+{"n":30,"first":{"date":"2026-11-01","count":0},"last":{"date":"2026-11-30","count":1},"keys":["completedTrainingCount","dailyCounts","exerciseFrequencies","period"]}
+
+$ http://127.0.0.1:8080/analytics?from=2026-11-30&to=2026-11-30
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"period":{"from":"2026-11-30","to":"2026-11-30"},"completedTrainingCount":1,"dailyCounts":[{"date":"2026-11-30","count":1}],"exerciseFrequencies":[{"exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","trainingCount":1},{"exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","trainingCount":1},{"exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","trainingCount":1}]}
+-- errors
+
+$ http://127.0.0.1:8080/analytics?from=2026-11-20&to=2026-11-10
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"INVALID_PERIOD","details":[{"field":"from","constraint":"NOT_AFTER_TO"}]}
+
+$ http://127.0.0.1:8080/analytics?from=2026-11-20
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"INVALID_PERIOD","details":[{"field":"to","constraint":"REQUIRED_WITH_FROM"}]}
+
+$ http://127.0.0.1:8080/analytics?to=2026-11-20
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"INVALID_PERIOD","details":[{"field":"from","constraint":"REQUIRED"}]}
+
+$ http://127.0.0.1:8080/analytics?from=2026-11-20&to=2026-12-31
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"END_DATE_IN_FUTURE","details":[{"field":"to","constraint":"NOT_AFTER_TODAY"}]}
+
+$ http://127.0.0.1:8080/analytics?from=garbage&to=2026-11-20
+STATUS: HTTP/1.1 400 Bad Request
+HDR: content-type: application/json; charset=utf-8
+{"code":"BAD_REQUEST"}
+
+##### SCENARIO 8 (part C: EXECUTED_PLAN_EMPTY, session stays current)
+
+$ -X POST http://127.0.0.1:8080/current-session -H Content-Type: application/json -d {"openPlanId":"open-9dd644e3c5698d5923656298c831db82"} -o /dev/null
+DELETE item item-79b0a897aa08a0a689bca2bcb835e3f6 -> 200
+DELETE item item-43e394760302af3d7864b3bea0d39df1 -> 200
+DELETE item item-4c006dad017946fed45f29a2b653e5ce -> 200
+DELETE item item-f90b527569a7ac0fc2ee87c36069b076 -> 200
+
+$ -X POST http://127.0.0.1:8080/completed-trainings -H Content-Type: application/json -d {}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"EXECUTED_PLAN_EMPTY"}
+-- session still current:
+200
+-- abort an empty executed plan (allowed per contract): 204
+
+$ -X DELETE http://127.0.0.1:8080/current-session
+STATUS: HTTP/1.1 204 No Content
+HDR: content-type: text/plain; charset=utf-8
+-- bad JSON on completeTraining
+
+$ -X POST http://127.0.0.1:8080/current-session -H Content-Type: application/json -d {"openPlanId":"open-9dd644e3c5698d5923656298c831db82"} -o /dev/null
+
+$ -X POST http://127.0.0.1:8080/completed-trainings -H Content-Type: application/json -d {bad
+STATUS: HTTP/1.1 400 Bad Request
+HDR: content-type: application/json; charset=utf-8
+{"code":"BAD_REQUEST","details":[{"field":"body","constraint":"INVALID_JSON"}]}
+
+$ -X DELETE http://127.0.0.1:8080/current-session -o /dev/null
+##### 1.1 persistence: state before restart
+{"items":[{"id":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину (ред.)","modifiedAt":"2026-11-30T20:25:23.361533Z"}]}
+{"items":[{"id":"training-2907449284c9be2987940d6fecd0d990","startedAt":"2026-11-30T20:26:02.093715Z"}]}
+["ex-1","ex-2","ex-3","ex-4","ex-6","ex-7","ex-8","custom-04cfdd8198c5d19388e8d49fca79695e"]
+
+##### 1.1 / scenario 6 after server restart (same DB .data/boxing_api.sqlite)
+{"items":[{"id":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину (ред.)","modifiedAt":"2026-11-30T20:25:23.361533Z"}]}
+{"items":[{"id":"training-2907449284c9be2987940d6fecd0d990","startedAt":"2026-11-30T20:26:02.093715Z"}]}
+{"id":"custom-04cfdd8198c5d19388e8d49fca79695e","name":"Стрибки на скакалці","origin":"custom"}
+
+$ http://127.0.0.1:8080/open-plans/open-b1de50bc22ed83de4a3c8af590b8003f
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NOT_FOUND"}
+
+$ http://127.0.0.1:8080/current-session
+STATUS: HTTP/1.1 404 Not Found
+HDR: content-type: application/json; charset=utf-8
+{"code":"NO_CURRENT_SESSION"}
+
+$ -X POST http://127.0.0.1:8080/training-plans -H Content-Type: application/json -d {"openPlanId":"open-b1de50bc22ed83de4a3c8af590b8003f"}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"OPEN_PLAN_NOT_FOUND"}
+
+$ -X POST http://127.0.0.1:8080/current-session -H Content-Type: application/json -d {"openPlanId":"open-9dd644e3c5698d5923656298c831db82"}
+STATUS: HTTP/1.1 422 Status 422
+HDR: content-type: application/json; charset=utf-8
+{"code":"OPEN_PLAN_NOT_FOUND"}
+-- reopen saved plan after restart
+
+$ -X POST http://127.0.0.1:8080/open-plans -H Content-Type: application/json -d {"sourcePlanId":"plan-cb06cbf5110a956647401997622b36b0"}
+STATUS: HTTP/1.1 201 Created
+HDR: location: /open-plans/open-604bec32b7e215d3dfd055887c9cfd9d
+HDR: content-type: application/json; charset=utf-8
+{"id":"open-604bec32b7e215d3dfd055887c9cfd9d","sourcePlanId":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину (ред.)","generationParameters":{"targetDuration":{"hours":1,"minutes":0}
+
+##### extra checks: completeTraining without body (note null); deprecated ex-9
+start session -> 201
+
+$ -X POST http://127.0.0.1:8080/completed-trainings
+STATUS: HTTP/1.1 201 Created
+HDR: location: /completed-trainings/training-af22c9017ddfb523f3392b8207b5a88d
+HDR: content-type: application/json; charset=utf-8
+{"id":"training-af22c9017ddfb523f3392b8207b5a88d","startedAt":"2026-11-30T20:27:24.897972Z","localStartDate":"2026-11-30","executedPlan":{"stages":[{"stage":"warm-up","items":[{"id":"item-79b0a897aa08a0a689bca2bcb835e3f6","exerciseId":"ex-1","exerciseName":"[TEST] Бій з тінню","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":300,"recommended":180},"restSeconds":{"min":30,"max":120,"recommended":60}},"stage":"warm-up","position":0,"parameters":{"rounds":5,"intervalSeconds":300,"restSeconds":120},"estimatedDurationSeconds":1980},{"id":"item-43e394760302af3d7864b3bea0d39df1","exerciseId":"custom-04cfdd8198c5d19388e8d49fca79695e","exerciseName":"Стрибки на скакалці","variant":{"id":"var-356015a4f45cc4caaa64f81d32462a05","executionMeans":"means-apparatus","equipment":["equipment-rope"],"mode":"time","rounds":{"min":1,"max":5,"recommended":3},"intervalSeconds":{"min":60,"max":180,"recommended":120},"restSeconds":{"min":30,"max":90,"recommended":60}},"stage":"warm-up","position":1,"parameters":{"rounds":4,"intervalSeconds":120,"restSeconds":60},"estimatedDurationSeconds":660}]},{"stage":"main","items":[{"id":"item-4c006dad017946fed45f29a2b653e5ce","exerciseId":"ex-3","exerciseName":"[TEST] Віджимання","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"repetitions","sets":{"min":1,"max":5,"recommended":3},"repetitions":{"min":5,"max":20,"recommended":10},"restSeconds":{"min":0,"max":60,"recommended":30},"repetitionTimeSeconds":3},"stage":"main","position":0,"parameters":{"sets":5,"repetitions":10,"restSeconds":45,"repetitionTimeSeconds":3},"estimatedDurationSeconds":330}]},{"stage":"cool-down","items":[{"id":"item-f90b527569a7ac0fc2ee87c36069b076","exerciseId":"ex-4","exerciseName":"[TEST] Розтяжка","variant":{"id":"var-1","executionMeans":"means-no-equipment","equipment":[],"mode":"time","rounds":{"min":1,"max":4,"recommended":2},"intervalSeconds":{"min":300,"max":600,"recommended":450},"restSeconds":{"min":0,"max":60,"recommended":30}},"stage":"cool-down","position":0,"parameters":{"rounds":2,"intervalSeconds":450,"restSeconds":30},"estimatedDurationSeconds":930}]}]},"note":null}
+-- analytics now (2 trainings), dailyCounts last
+{"completedTrainingCount":2,"last":{"date":"2026-11-30","count":2},"freq":[{"exerciseName":"[TEST] Бій з тінню","trainingCount":2},{"exerciseName":"Стрибки на скакалці","trainingCount":2},{"exerciseName":"[TEST] Віджимання","trainingCount":2},{"exerciseName":"[TEST] Розтяжка","trainingCount":1}]}
+-- list order newest first
+["2026-11-30T20:27:24.897972Z","2026-11-30T20:26:02.093715Z"]
+
+$ http://127.0.0.1:8080/exercises/ex-9
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"id":"ex-9","name":"[TEST] Застаріла вправа","description":"[TEST] Опис застарілої вправи.","origin":"initial","type":"single-punch","allowedStages":["main"],"allowedLevels":["level-beginner"],"allowedIntensities":["intensity-medium"],"emphases":["emphasis-technique"],"loadCharacter":"special-physi
+
+$ -G http://127.0.0.1:8080/exercises --data-urlencode nameContains=Застарі
+STATUS: HTTP/1.1 200 OK
+HDR: content-type: application/json; charset=utf-8
+{"items":[]}
+
+-- note of the training completed without body (after restart)
+$ curl -s $B/completed-trainings/training-af22c9017ddfb523f3392b8207b5a88d | jq -c "{note,keys:keys}"
+{"note":null,"keys":["executedPlan","id","localStartDate","note","startedAt"]}
+
+##### extra: order of the saved plans list (newest first, scenario 6)
+$ POST /training-plans {"openPlanId":"<new>"} ; GET /training-plans
+201
+{"items":[{"id":"plan-aed357c901df1c009dd87c6b3f5eacd6","name":"План від 30.11.2026 22:28","modifiedAt":"2026-11-30T20:28:08.532569Z"},{"id":"plan-cb06cbf5110a956647401997622b36b0","name":"Мій план на годину (ред.)","modifiedAt":"2026-11-30T20:25:23.361533Z"}]}

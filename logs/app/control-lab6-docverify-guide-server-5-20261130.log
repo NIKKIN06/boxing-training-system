@@ -1,0 +1,12 @@
+2026-11-30T20:28:03.804804Z INFO server: starting pid=11431 logFile=../logs/app/api-guide5.log
+2026-11-30T20:28:03.824065Z INFO app: app composed operations=27 database=.data/boxing_api.sqlite catalog=assets/catalog/test-catalog.json
+2026-11-30T20:28:04.164228Z INFO catalog: catalog up to date version=test-1 placeholder=true
+2026-11-30T20:28:04.172196Z INFO server: listening host=127.0.0.1 port=8080
+2026-11-30T20:28:08.503712Z INFO plans: plan generated openPlanId=open-57f0f14408e645292d0ee2d9dd035741 targetSeconds=3600 totalSeconds=3240 items=1/1/1 checkedSelections=1
+2026-11-30T20:28:08.508420Z INFO http: request method=POST operationId=generatePlan status=201 durationMs=43
+2026-11-30T20:28:08.540107Z INFO plans: training plan saved planId=plan-aed357c901df1c009dd87c6b3f5eacd6 openPlanId=open-57f0f14408e645292d0ee2d9dd035741 items=3
+2026-11-30T20:28:08.540679Z INFO http: request method=POST operationId=saveNewTrainingPlan status=201 durationMs=8
+2026-11-30T20:28:08.560102Z INFO plans: training plans listed count=2
+2026-11-30T20:28:08.560577Z INFO http: request method=GET operationId=listTrainingPlans status=200 durationMs=2
+2026-11-30T20:28:08.595584Z INFO server: stopping signal=SIGINT
+2026-11-30T20:28:08.600542Z INFO server: stopped

@@ -82,7 +82,8 @@ final class Contract {
 
   static Contract _parse() {
     final yaml = loadYaml(File(contractPath).readAsStringSync());
-    final document = (jsonDecode(jsonEncode(yaml)) as Map).cast<String, Object?>();
+    final document = (jsonDecode(jsonEncode(yaml)) as Map)
+        .cast<String, Object?>();
     final components = document['components'].asJson;
     final definitions = _toJsonSchema(components['schemas']).asJson;
     final responses = components['responses'].asJson;
@@ -175,7 +176,13 @@ final class Contract {
 
 /// A response that passed the contract check.
 final class ApiResponse {
-  ApiResponse(this.operationId, this.status, this.headers, this.text, this.json);
+  ApiResponse(
+    this.operationId,
+    this.status,
+    this.headers,
+    this.text,
+    this.json,
+  );
 
   final String operationId;
   final int status;
@@ -220,20 +227,24 @@ final class ApiClient {
     String? rawBody,
   }) async {
     final op = contract.operation(operationId);
-    final concretePath = op.pathTemplate.replaceAllMapped(RegExp(r'\{(\w+)\}'), (
-      m,
-    ) {
-      final value = path[m[1]];
-      if (value == null) fail('$operationId: path parameter ${m[1]} is missing');
-      return Uri.encodeComponent(value);
-    });
+    final concretePath = op.pathTemplate.replaceAllMapped(
+      RegExp(r'\{(\w+)\}'),
+      (m) {
+        final value = path[m[1]];
+        if (value == null) {
+          fail('$operationId: path parameter ${m[1]} is missing');
+        }
+        return Uri.encodeComponent(value);
+      },
+    );
     final uri = Uri(
       scheme: 'http',
       host: '127.0.0.1',
       path: concretePath,
       queryParameters: query.isEmpty ? null : query,
     );
-    final String? encoded = rawBody ?? (identical(body, noBody) ? null : jsonEncode(body));
+    final String? encoded =
+        rawBody ?? (identical(body, noBody) ? null : jsonEncode(body));
     final response = await _handler(
       Request(
         op.method,

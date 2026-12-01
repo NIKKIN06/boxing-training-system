@@ -302,7 +302,11 @@ final class RequestDecoder {
       final stage = r.enumValue(o, 'stage', Stage.values);
       final (_, position) = r.optionalInteger(o, 'position');
       r.atLeast(position, _minPosition, 'position');
-      final parameters = r.field(o, 'parameters', (v, p) => _itemParameters(r, v, p));
+      final parameters = r.field(
+        o,
+        'parameters',
+        (v, p) => _itemParameters(r, v, p),
+      );
       if (exerciseId == null ||
           variantId == null ||
           stage == null ||
@@ -327,7 +331,11 @@ final class RequestDecoder {
     final item = r.object(r.root, '', (o) {
       final exerciseId = r.string(o, 'exerciseId');
       final variantId = r.string(o, 'variantId');
-      final parameters = r.field(o, 'parameters', (v, p) => _itemParameters(r, v, p));
+      final parameters = r.field(
+        o,
+        'parameters',
+        (v, p) => _itemParameters(r, v, p),
+      );
       if (exerciseId == null || variantId == null || parameters == null) {
         return null;
       }

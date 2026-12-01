@@ -18,6 +18,7 @@ import '../domain/training_json.dart';
 final class ResponseEncoder {
   const ResponseEncoder();
 
+  /// 200 `ExerciseList` (`listExercises`).
   Response exerciseList(List<ExerciseSummary> items) => jsonResponse(200, {
     'items': [
       for (final e in items)
@@ -30,18 +31,24 @@ final class ResponseEncoder {
     ],
   });
 
+  /// 201 `Exercise` with `Location: /exercises/{exerciseId}`
+  /// (`createExercise`).
   Response exerciseCreated(Exercise exercise) => jsonResponse(
     201,
     exerciseToJson(exercise),
     location: '/exercises/${Uri.encodeComponent(exercise.id)}',
   );
 
+  /// 200 `Exercise` (`getExercise`, `updateExercise`).
   Response exercise(Exercise exercise) =>
       jsonResponse(200, exerciseToJson(exercise));
 
+  /// 200 `Dictionary` (`getDictionary`).
   Response dictionary(Dictionary dictionary) =>
       jsonResponse(200, dictionaryToJson(dictionary));
 
+  /// 201 `OpenPlan` with `Location: /open-plans/{openPlanId}`
+  /// (`generatePlan`, `openSavedPlan`).
   Response openPlanCreated(OpenPlan plan) => jsonResponse(
     201,
     openPlanToJson(plan),
@@ -57,8 +64,11 @@ final class ResponseEncoder {
         '/items/${Uri.encodeComponent(itemId)}',
   );
 
+  /// 200 `OpenPlan` (`getOpenPlan`, `renameOpenPlan`, `replaceOpenPlanItem`,
+  /// `updateOpenPlanItem`, `deleteOpenPlanItem`).
   Response openPlan(OpenPlan plan) => jsonResponse(200, openPlanToJson(plan));
 
+  /// 200 `TrainingPlanList` (`listTrainingPlans`).
   Response trainingPlanList(List<SavedPlanSummary> items) => jsonResponse(200, {
     'items': [
       for (final p in items)
@@ -70,13 +80,17 @@ final class ResponseEncoder {
     ],
   });
 
+  /// 201 `SavedPlan` with `Location: /training-plans/{planId}`
+  /// (`saveNewTrainingPlan`).
   Response savedPlanCreated(SavedPlan plan) => jsonResponse(
     201,
     savedPlanToJson(plan),
     location: '/training-plans/${Uri.encodeComponent(plan.id)}',
   );
 
-  Response savedPlan(SavedPlan plan) => jsonResponse(200, savedPlanToJson(plan));
+  /// 200 `SavedPlan` (`getTrainingPlan`, `overwriteTrainingPlan`).
+  Response savedPlan(SavedPlan plan) =>
+      jsonResponse(200, savedPlanToJson(plan));
 
   /// `Location: /current-session` (stage 7, decision on question 9).
   Response currentSessionCreated(CurrentSession session) => jsonResponse(
@@ -85,18 +99,24 @@ final class ResponseEncoder {
     location: '/current-session',
   );
 
+  /// 200 `CurrentSession` (`getCurrentSession`, `updateExecutedPlanItem`,
+  /// `deleteExecutedPlanItem`).
   Response currentSession(CurrentSession session) =>
       jsonResponse(200, currentSessionToJson(session));
 
+  /// 201 `CompletedTraining` with
+  /// `Location: /completed-trainings/{trainingId}` (`completeTraining`).
   Response completedTrainingCreated(CompletedTraining training) => jsonResponse(
     201,
     completedTrainingToJson(training),
     location: '/completed-trainings/${Uri.encodeComponent(training.id)}',
   );
 
+  /// 200 `CompletedTraining` (`getCompletedTraining`).
   Response completedTraining(CompletedTraining training) =>
       jsonResponse(200, completedTrainingToJson(training));
 
+  /// 200 `CompletedTrainingList` (`listCompletedTrainings`).
   Response completedTrainingList(List<CompletedTrainingSummary> items) =>
       jsonResponse(200, {
         'items': [
@@ -105,6 +125,7 @@ final class ResponseEncoder {
         ],
       });
 
+  /// 200 `Analytics` (`getAnalytics`).
   Response analytics(Analytics a) => jsonResponse(200, {
     'period': {
       'from': localDateToJson(a.period.from),

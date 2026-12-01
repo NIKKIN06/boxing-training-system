@@ -1,0 +1,14 @@
+$ git rev-parse --short HEAD
+576a779
+$ git merge-base --is-ancestor ff26dd6 HEAD; echo $?
+0
+$ git diff --stat ff26dd6..HEAD -- src tests
+(exit 0, empty output = no changes)
+$ git diff --name-only ff26dd6..HEAD -- src tests | wc -l
+       0
+$ git status --short -- src tests
+$ git log --format="%h %ad %s" --date=format:%d.%m.%Y ff26dd6..HEAD
+576a779 01.12.2026 spec: [human] explain empty links in traceability matrix
+fb3ef50 01.12.2026 spec: [human] explain empty links in traceability matrix
+c4301b7 01.12.2026 spec: [human] fill documentation column of traceability matrix
+88e160f 01.12.2026 docs: [agent] user guide fixes after verification

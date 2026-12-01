@@ -13,6 +13,9 @@ int compareDates(LocalDate a, LocalDate b) {
   return a.day.compareTo(b.day);
 }
 
+/// The date [days] calendar days after [d] (before it when negative).
+///
+/// Computed in UTC, so a daylight-saving change does not shift the date.
 LocalDate addDays(LocalDate d, int days) {
   final t = DateTime.utc(d.year, d.month, d.day).add(Duration(days: days));
   return LocalDate(t.year, t.month, t.day);
@@ -40,7 +43,10 @@ AnalyticsPeriod resolvePeriod(LocalDate? from, LocalDate? to, LocalDate today) {
           // No identifier for a missing `from` in the contract: schema keyword.
           const ErrorDetail(field: 'from', constraint: Constraint.required)
         else
-          const ErrorDetail(field: 'to', constraint: Constraint.requiredWithFrom),
+          const ErrorDetail(
+            field: 'to',
+            constraint: Constraint.requiredWithFrom,
+          ),
       ],
     );
   }

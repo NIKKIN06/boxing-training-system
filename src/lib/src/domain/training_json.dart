@@ -14,6 +14,9 @@ String localDateToJson(LocalDate d) =>
     '${d.month.toString().padLeft(2, '0')}-'
     '${d.day.toString().padLeft(2, '0')}';
 
+/// Inverse of [localDateToJson] for stored values. Throws [FormatException]
+/// when [raw] is not three numbers separated by `-`; the calendar validity
+/// of the date is not checked.
 LocalDate localDateFromJson(String raw) {
   final parts = raw.split('-');
   if (parts.length != 3) throw FormatException('Expected YYYY-MM-DD', raw);
@@ -24,19 +27,23 @@ LocalDate localDateFromJson(String raw) {
   );
 }
 
+/// Schema `ExecutedPlan`.
 JsonMap executedPlanToJson(ExecutedPlan p) => {
   'stages': stagesToJson(p.stages),
 };
 
+/// Inverse of [executedPlanToJson].
 ExecutedPlan executedPlanFromJson(Object? raw) =>
     ExecutedPlan(stages: stagesFromJson((raw! as JsonMap)['stages']));
 
+/// Schema `CurrentSession`.
 JsonMap currentSessionToJson(CurrentSession s) => {
   'startedAt': dateTimeToJson(s.startedAt),
   'localStartDate': localDateToJson(s.localStartDate),
   'executedPlan': executedPlanToJson(s.executedPlan),
 };
 
+/// Schema `CompletedTraining`; `note` is written as `null` when absent.
 JsonMap completedTrainingToJson(CompletedTraining t) => {
   'id': t.id,
   'startedAt': dateTimeToJson(t.startedAt),

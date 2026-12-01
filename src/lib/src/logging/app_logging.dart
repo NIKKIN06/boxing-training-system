@@ -108,5 +108,7 @@ final class LogSink {
   /// Target file, `null` for stdout.
   final File? file;
 
+  /// Detaches the sink from the root logger; later records are not written.
+  /// The level of the root logger is not restored.
   Future<void> close() => _subscription.cancel();
 }

@@ -1,0 +1,403 @@
+== before (HEAD ce168ae sources)
+total 449
+field	246
+constructor	64
+enum-value	55
+method	43
+function	29
+type	12
+== after (working tree)
+total 362
+field	246
+constructor	61
+enum-value	55
+--- by file
+4	lib/src/application/catalog_service.dart
+5	lib/src/application/open_plan_service.dart
+6	lib/src/application/plan_generation_service.dart
+9	lib/src/application/plan_generator.dart
+5	lib/src/application/training_plan_service.dart
+11	lib/src/application/training_services.dart
+1	lib/src/composition_root.dart
+11	lib/src/config/app_config.dart
+16	lib/src/data/database.dart
+6	lib/src/data/drift_repositories.dart
+2	lib/src/data/json_catalog_source.dart
+2	lib/src/data/system_ports.dart
+10	lib/src/domain/catalog.dart
+25	lib/src/domain/domain_error.dart
+54	lib/src/domain/enums.dart
+61	lib/src/domain/exercise.dart
+73	lib/src/domain/plan.dart
+2	lib/src/domain/plan_rules.dart
+34	lib/src/domain/training.dart
+1	lib/src/http/body_reader.dart
+1	lib/src/http/request_decoder.dart
+1	lib/src/http/response_encoder.dart
+8	lib/src/http/routes.dart
+7	lib/src/logging/app_logging.dart
+3	lib/src/ports/repositories.dart
+4	lib/src/ports/system_ports.dart
+--- listing
+constructor	lib/src/application/catalog_service.dart:24	CatalogService({
+field	lib/src/application/catalog_service.dart:30	final ExerciseRepository exercises;
+field	lib/src/application/catalog_service.dart:31	final CatalogSource catalogSource;
+field	lib/src/application/catalog_service.dart:32	final IdGenerator ids;
+constructor	lib/src/application/open_plan_service.dart:20	OpenPlanService({
+field	lib/src/application/open_plan_service.dart:27	final ExerciseRepository exercises;
+field	lib/src/application/open_plan_service.dart:28	final TrainingPlanRepository trainingPlans;
+field	lib/src/application/open_plan_service.dart:29	final OpenPlanStore openPlans;
+field	lib/src/application/open_plan_service.dart:30	final IdGenerator ids;
+constructor	lib/src/application/plan_generation_service.dart:19	PlanGenerationService({
+field	lib/src/application/plan_generation_service.dart:27	final ExerciseRepository exercises;
+field	lib/src/application/plan_generation_service.dart:28	final OpenPlanStore openPlans;
+field	lib/src/application/plan_generation_service.dart:29	final Clock clock;
+field	lib/src/application/plan_generation_service.dart:30	final RandomSource random;
+field	lib/src/application/plan_generation_service.dart:31	final IdGenerator ids;
+constructor	lib/src/application/plan_generator.dart:39	Candidate(this.exercise, this.variant, this.stages);
+field	lib/src/application/plan_generator.dart:41	final Exercise exercise;
+field	lib/src/application/plan_generator.dart:42	final Variant variant;
+constructor	lib/src/application/plan_generator.dart:57	const GenerationResult(this.stages, this.checkedSelections);
+field	lib/src/application/plan_generator.dart:59	final Map<Stage, List<GeneratedItem>> stages;
+field	lib/src/application/plan_generator.dart:60	final int checkedSelections;
+constructor	lib/src/application/plan_generator.dart:69	PlanGenerator({required this.clock, required this.random});
+field	lib/src/application/plan_generator.dart:71	final Clock clock;
+field	lib/src/application/plan_generator.dart:72	final RandomSource random;
+constructor	lib/src/application/training_plan_service.dart:19	TrainingPlanService({
+field	lib/src/application/training_plan_service.dart:26	final TrainingPlanRepository trainingPlans;
+field	lib/src/application/training_plan_service.dart:27	final OpenPlanStore openPlans;
+field	lib/src/application/training_plan_service.dart:28	final Clock clock;
+field	lib/src/application/training_plan_service.dart:29	final IdGenerator ids;
+constructor	lib/src/application/training_services.dart:24	CurrentSessionService({
+field	lib/src/application/training_services.dart:30	final OpenPlanStore openPlans;
+field	lib/src/application/training_services.dart:31	final CurrentSessionStore session;
+field	lib/src/application/training_services.dart:32	final Clock clock;
+constructor	lib/src/application/training_services.dart:151	CompletedTrainingService({
+field	lib/src/application/training_services.dart:157	final CompletedTrainingRepository trainings;
+field	lib/src/application/training_services.dart:158	final CurrentSessionStore session;
+field	lib/src/application/training_services.dart:159	final IdGenerator ids;
+constructor	lib/src/application/training_services.dart:211	AnalyticsService({required this.trainings, required this.clock});
+field	lib/src/application/training_services.dart:213	final CompletedTrainingRepository trainings;
+field	lib/src/application/training_services.dart:214	final Clock clock;
+field	lib/src/composition_root.dart:34	final Handler handler;
+constructor	lib/src/config/app_config.dart:13	const AppConfig({
+field	lib/src/config/app_config.dart:69	static const String host = '127.0.0.1';
+field	lib/src/config/app_config.dart:70	static const int defaultPort = 8080;
+field	lib/src/config/app_config.dart:74	static const String defaultDatabasePath = '.data/boxing_api.sqlite';
+field	lib/src/config/app_config.dart:75	static const String defaultCatalogPath = 'assets/catalog/test-catalog.json';
+field	lib/src/config/app_config.dart:87	final int port;
+field	lib/src/config/app_config.dart:88	final String databasePath;
+field	lib/src/config/app_config.dart:89	final String catalogPath;
+field	lib/src/config/app_config.dart:90	final String logDirectory;
+field	lib/src/config/app_config.dart:91	final String logFileName;
+field	lib/src/config/app_config.dart:93	bool get isInMemoryDatabase => databasePath == inMemoryDatabase;
+field	lib/src/data/database.dart:16	TextColumn get id => text()();
+field	lib/src/data/database.dart:17	TextColumn get name => text()();
+field	lib/src/data/database.dart:18	TextColumn get description => text()();
+field	lib/src/data/database.dart:31	TextColumn get allowedIntensitiesJson => text()();
+field	lib/src/data/database.dart:32	TextColumn get emphasesJson => text()();
+field	lib/src/data/database.dart:39	TextColumn get videoUrl => text().nullable()();
+field	lib/src/data/database.dart:40	TextColumn get videoAuthorName => text().nullable()();
+field	lib/src/data/database.dart:41	TextColumn get authorPageUrl => text().nullable()();
+field	lib/src/data/database.dart:53	TextColumn get key => text()();
+field	lib/src/data/database.dart:54	TextColumn get value => text()();
+field	lib/src/data/database.dart:63	TextColumn get id => text()();
+field	lib/src/data/database.dart:64	TextColumn get name => text()();
+field	lib/src/data/database.dart:87	TextColumn get id => text()();
+field	lib/src/data/database.dart:88	DateTimeColumn get startedAt => dateTime()();
+field	lib/src/data/database.dart:95	TextColumn get note => text().nullable()();
+constructor	lib/src/data/database.dart:109	AppDatabase(super.executor);
+constructor	lib/src/data/drift_repositories.dart:51	DriftExerciseRepository(this.db);
+field	lib/src/data/drift_repositories.dart:53	final AppDatabase db;
+constructor	lib/src/data/drift_repositories.dart:184	DriftTrainingPlanRepository(this.db);
+field	lib/src/data/drift_repositories.dart:186	final AppDatabase db;
+constructor	lib/src/data/drift_repositories.dart:269	DriftCompletedTrainingRepository(this.db);
+field	lib/src/data/drift_repositories.dart:271	final AppDatabase db;
+constructor	lib/src/data/json_catalog_source.dart:16	JsonFileCatalogSource(this.path);
+field	lib/src/data/json_catalog_source.dart:18	final String path;
+constructor	lib/src/data/system_ports.dart:11	const SystemClock();
+field	lib/src/data/system_ports.dart:39	static const Map<EntityKind, String> prefixes = {
+constructor	lib/src/domain/catalog.dart:9	const DictionaryValue({required this.id, required this.name});
+field	lib/src/domain/catalog.dart:11	final String id;
+field	lib/src/domain/catalog.dart:12	final String name;
+constructor	lib/src/domain/catalog.dart:17	const Dictionary({required this.name, required this.values});
+field	lib/src/domain/catalog.dart:19	final DictionaryName name;
+field	lib/src/domain/catalog.dart:20	final List<DictionaryValue> values;
+constructor	lib/src/domain/catalog.dart:25	const CatalogData({
+field	lib/src/domain/catalog.dart:32	final String catalogVersion;
+field	lib/src/domain/catalog.dart:36	final List<Dictionary> dictionaries;
+field	lib/src/domain/catalog.dart:37	final List<Exercise> exercises;
+field	lib/src/domain/domain_error.dart:15	static const String minLeMax = 'MIN_LE_MAX';
+field	lib/src/domain/domain_error.dart:16	static const String minimum = 'MINIMUM';
+field	lib/src/domain/domain_error.dart:17	static const String totalGreaterThanZero = 'TOTAL_GREATER_THAN_ZERO';
+field	lib/src/domain/domain_error.dart:25	static const String notEditable = 'NOT_EDITABLE';
+field	lib/src/domain/domain_error.dart:29	static const String requiredWithFrom = 'REQUIRED_WITH_FROM';
+field	lib/src/domain/domain_error.dart:30	static const String notAfterToday = 'NOT_AFTER_TODAY';
+field	lib/src/domain/domain_error.dart:36	static const String minProperties = 'MIN_PROPERTIES';
+field	lib/src/domain/domain_error.dart:37	static const String dictionaryValue = 'DICTIONARY_VALUE';
+field	lib/src/domain/domain_error.dart:38	static const String invalidJson = 'INVALID_JSON';
+field	lib/src/domain/domain_error.dart:39	static const String required = 'REQUIRED';
+field	lib/src/domain/domain_error.dart:40	static const String minLength = 'MIN_LENGTH';
+field	lib/src/domain/domain_error.dart:41	static const String minItems = 'MIN_ITEMS';
+field	lib/src/domain/domain_error.dart:42	static const String integer = 'INTEGER';
+field	lib/src/domain/domain_error.dart:43	static const String https = 'HTTPS';
+constructor	lib/src/domain/domain_error.dart:48	const ErrorDetail({required this.field, required this.constraint});
+field	lib/src/domain/domain_error.dart:50	final String field;
+field	lib/src/domain/domain_error.dart:51	final String constraint;
+constructor	lib/src/domain/domain_error.dart:56	const ImpossibilityReason({required this.code, this.stage});
+field	lib/src/domain/domain_error.dart:58	final ImpossibilityReasonCode code;
+field	lib/src/domain/domain_error.dart:59	final Stage? stage;
+constructor	lib/src/domain/domain_error.dart:64	const DomainError(
+field	lib/src/domain/domain_error.dart:71	final ErrorCode code;
+field	lib/src/domain/domain_error.dart:72	final List<ErrorDetail> details;
+field	lib/src/domain/domain_error.dart:73	final List<ImpossibilityReason> reasons;
+field	lib/src/domain/domain_error.dart:74	final int? limitSeconds;
+field	lib/src/domain/enums.dart:7	String get wire;
+enum-value	lib/src/domain/enums.dart:20	warmUp('warm-up'),
+enum-value	lib/src/domain/enums.dart:21	main('main'),
+enum-value	lib/src/domain/enums.dart:22	coolDown('cool-down');
+enum-value	lib/src/domain/enums.dart:31	simple('simple'),
+enum-value	lib/src/domain/enums.dart:32	singlePunch('single-punch'),
+enum-value	lib/src/domain/enums.dart:33	combination('combination');
+enum-value	lib/src/domain/enums.dart:42	initial('initial'),
+enum-value	lib/src/domain/enums.dart:43	custom('custom');
+enum-value	lib/src/domain/enums.dart:52	generalPhysical('general-physical'),
+enum-value	lib/src/domain/enums.dart:53	specialPhysical('special-physical'),
+enum-value	lib/src/domain/enums.dart:54	notApplicable('not-applicable');
+enum-value	lib/src/domain/enums.dart:63	time('time'),
+enum-value	lib/src/domain/enums.dart:64	repetitions('repetitions');
+enum-value	lib/src/domain/enums.dart:73	trainingLevels('training-levels'),
+enum-value	lib/src/domain/enums.dart:74	intensities('intensities'),
+enum-value	lib/src/domain/enums.dart:75	emphases('emphases'),
+enum-value	lib/src/domain/enums.dart:76	equipment('equipment'),
+enum-value	lib/src/domain/enums.dart:77	executionMeans('execution-means');
+enum-value	lib/src/domain/enums.dart:87	badRequest('BAD_REQUEST'),
+enum-value	lib/src/domain/enums.dart:88	notFound('NOT_FOUND'),
+enum-value	lib/src/domain/enums.dart:89	validationFailed('VALIDATION_FAILED'),
+enum-value	lib/src/domain/enums.dart:90	unknownDictionaryValue('UNKNOWN_DICTIONARY_VALUE'),
+enum-value	lib/src/domain/enums.dart:91	initialExerciseReadOnly('INITIAL_EXERCISE_READ_ONLY'),
+enum-value	lib/src/domain/enums.dart:92	storageWriteFailed('STORAGE_WRITE_FAILED'),
+enum-value	lib/src/domain/enums.dart:93	planGenerationImpossible('PLAN_GENERATION_IMPOSSIBLE'),
+enum-value	lib/src/domain/enums.dart:94	generationFailed('GENERATION_FAILED'),
+enum-value	lib/src/domain/enums.dart:95	generationSearchLimitReached('GENERATION_SEARCH_LIMIT_REACHED'),
+enum-value	lib/src/domain/enums.dart:96	planNotFound('PLAN_NOT_FOUND'),
+enum-value	lib/src/domain/enums.dart:97	exerciseNotFound('EXERCISE_NOT_FOUND'),
+enum-value	lib/src/domain/enums.dart:98	variantNotFound('VARIANT_NOT_FOUND'),
+enum-value	lib/src/domain/enums.dart:99	exerciseDeprecated('EXERCISE_DEPRECATED'),
+enum-value	lib/src/domain/enums.dart:100	openPlanAlreadySaved('OPEN_PLAN_ALREADY_SAVED'),
+enum-value	lib/src/domain/enums.dart:101	openPlanNotFound('OPEN_PLAN_NOT_FOUND'),
+enum-value	lib/src/domain/enums.dart:102	planEmpty('PLAN_EMPTY'),
+enum-value	lib/src/domain/enums.dart:103	openPlanSourceMismatch('OPEN_PLAN_SOURCE_MISMATCH'),
+enum-value	lib/src/domain/enums.dart:104	sessionAlreadyActive('SESSION_ALREADY_ACTIVE'),
+enum-value	lib/src/domain/enums.dart:105	noCurrentSession('NO_CURRENT_SESSION'),
+enum-value	lib/src/domain/enums.dart:106	executedPlanEmpty('EXECUTED_PLAN_EMPTY'),
+enum-value	lib/src/domain/enums.dart:107	invalidPeriod('INVALID_PERIOD'),
+enum-value	lib/src/domain/enums.dart:108	endDateInFuture('END_DATE_IN_FUTURE');
+field	lib/src/domain/enums.dart:111	final String wire;
+enum-value	lib/src/domain/enums.dart:116	durationOutOfTolerance('DURATION_OUT_OF_TOLERANCE'),
+enum-value	lib/src/domain/enums.dart:117	stageEmpty('STAGE_EMPTY'),
+enum-value	lib/src/domain/enums.dart:118	filterMismatch('FILTER_MISMATCH'),
+enum-value	lib/src/domain/enums.dart:119	stageNotInExercise('STAGE_NOT_IN_EXERCISE');
+enum-value	lib/src/domain/enums.dart:128	level('level'),
+enum-value	lib/src/domain/enums.dart:129	intensity('intensity'),
+enum-value	lib/src/domain/enums.dart:130	availableEquipment('availableEquipment'),
+enum-value	lib/src/domain/enums.dart:131	emphasis('emphasis');
+enum-value	lib/src/domain/enums.dart:140	noCandidatesForStage('NO_CANDIDATES_FOR_STAGE'),
+enum-value	lib/src/domain/enums.dart:141	maxVolumeBelowLowerBound('MAX_VOLUME_BELOW_LOWER_BOUND'),
+enum-value	lib/src/domain/enums.dart:142	minVolumeAboveUpperBound('MIN_VOLUME_ABOVE_UPPER_BOUND');
+field	lib/src/domain/enums.dart:145	final String wire;
+constructor	lib/src/domain/exercise.dart:9	const ParameterRange({
+field	lib/src/domain/exercise.dart:15	final int min;
+field	lib/src/domain/exercise.dart:16	final int max;
+field	lib/src/domain/exercise.dart:17	final int recommended;
+field	lib/src/domain/exercise.dart:37	ExecutionMode get mode;
+constructor	lib/src/domain/exercise.dart:42	const TimeVariantFields({
+field	lib/src/domain/exercise.dart:50	final ParameterRange rounds;
+field	lib/src/domain/exercise.dart:51	final ParameterRange intervalSeconds;
+field	lib/src/domain/exercise.dart:52	final ParameterRange restSeconds;
+constructor	lib/src/domain/exercise.dart:60	const RepetitionsVariantFields({
+field	lib/src/domain/exercise.dart:69	final ParameterRange sets;
+field	lib/src/domain/exercise.dart:70	final ParameterRange repetitions;
+field	lib/src/domain/exercise.dart:71	final ParameterRange restSeconds;
+constructor	lib/src/domain/exercise.dart:82	const Variant({required this.id, required this.fields});
+field	lib/src/domain/exercise.dart:84	final String id;
+field	lib/src/domain/exercise.dart:85	final VariantFields fields;
+constructor	lib/src/domain/exercise.dart:90	const VariantInput({required this.fields, this.id});
+field	lib/src/domain/exercise.dart:92	final String? id;
+field	lib/src/domain/exercise.dart:93	final VariantFields fields;
+constructor	lib/src/domain/exercise.dart:98	const Exercise({
+field	lib/src/domain/exercise.dart:116	final String id;
+field	lib/src/domain/exercise.dart:117	final String name;
+field	lib/src/domain/exercise.dart:118	final String description;
+field	lib/src/domain/exercise.dart:119	final Origin origin;
+field	lib/src/domain/exercise.dart:120	final ExerciseType type;
+field	lib/src/domain/exercise.dart:121	final List<Stage> allowedStages;
+field	lib/src/domain/exercise.dart:122	final List<String> allowedLevels;
+field	lib/src/domain/exercise.dart:123	final List<String> allowedIntensities;
+field	lib/src/domain/exercise.dart:124	final List<String> emphases;
+field	lib/src/domain/exercise.dart:125	final LoadCharacter loadCharacter;
+field	lib/src/domain/exercise.dart:126	final List<Variant> variants;
+field	lib/src/domain/exercise.dart:127	final String? videoUrl;
+field	lib/src/domain/exercise.dart:128	final String? videoAuthorName;
+field	lib/src/domain/exercise.dart:129	final String? authorPageUrl;
+constructor	lib/src/domain/exercise.dart:137	const ExerciseInput({
+field	lib/src/domain/exercise.dart:152	final String name;
+field	lib/src/domain/exercise.dart:153	final String description;
+field	lib/src/domain/exercise.dart:154	final ExerciseType type;
+field	lib/src/domain/exercise.dart:155	final List<Stage> allowedStages;
+field	lib/src/domain/exercise.dart:156	final List<String> allowedLevels;
+field	lib/src/domain/exercise.dart:157	final List<String> allowedIntensities;
+field	lib/src/domain/exercise.dart:158	final List<String> emphases;
+field	lib/src/domain/exercise.dart:159	final LoadCharacter loadCharacter;
+field	lib/src/domain/exercise.dart:160	final List<VariantInput> variants;
+field	lib/src/domain/exercise.dart:161	final String? videoUrl;
+field	lib/src/domain/exercise.dart:162	final String? videoAuthorName;
+field	lib/src/domain/exercise.dart:163	final String? authorPageUrl;
+constructor	lib/src/domain/exercise.dart:168	const ExerciseSummary({
+field	lib/src/domain/exercise.dart:175	final String id;
+field	lib/src/domain/exercise.dart:176	final String name;
+field	lib/src/domain/exercise.dart:177	final ExerciseType type;
+field	lib/src/domain/exercise.dart:178	final Origin origin;
+constructor	lib/src/domain/exercise.dart:184	const ExerciseFilter({
+field	lib/src/domain/exercise.dart:201	final List<Stage> stages;
+field	lib/src/domain/exercise.dart:202	final List<ExerciseType> types;
+field	lib/src/domain/exercise.dart:203	final List<String> levels;
+field	lib/src/domain/exercise.dart:204	final List<String> intensities;
+field	lib/src/domain/exercise.dart:205	final List<String> emphases;
+field	lib/src/domain/exercise.dart:206	final List<LoadCharacter> loadCharacters;
+field	lib/src/domain/exercise.dart:207	final List<String> executionMeans;
+field	lib/src/domain/exercise.dart:208	final List<String> equipment;
+constructor	lib/src/domain/plan.dart:9	const TargetDuration({required this.hours, required this.minutes});
+field	lib/src/domain/plan.dart:11	final int hours;
+field	lib/src/domain/plan.dart:12	final int minutes;
+constructor	lib/src/domain/plan.dart:17	const GenerationParameters({
+field	lib/src/domain/plan.dart:25	final TargetDuration targetDuration;
+field	lib/src/domain/plan.dart:26	final String level;
+field	lib/src/domain/plan.dart:27	final String emphasis;
+field	lib/src/domain/plan.dart:28	final List<String> availableEquipment;
+field	lib/src/domain/plan.dart:29	final String intensity;
+field	lib/src/domain/plan.dart:36	final int restSeconds;
+constructor	lib/src/domain/plan.dart:41	const TimeParameters({
+field	lib/src/domain/plan.dart:47	final int rounds;
+field	lib/src/domain/plan.dart:48	final int intervalSeconds;
+constructor	lib/src/domain/plan.dart:53	const RepetitionsParameters({
+field	lib/src/domain/plan.dart:60	final int sets;
+field	lib/src/domain/plan.dart:61	final int repetitions;
+constructor	lib/src/domain/plan.dart:70	const ParametersInput({
+field	lib/src/domain/plan.dart:78	final int? rounds;
+field	lib/src/domain/plan.dart:79	final int? intervalSeconds;
+field	lib/src/domain/plan.dart:80	final int? sets;
+field	lib/src/domain/plan.dart:81	final int? repetitions;
+field	lib/src/domain/plan.dart:82	final int? restSeconds;
+constructor	lib/src/domain/plan.dart:87	const PlanItem({
+field	lib/src/domain/plan.dart:98	final String id;
+field	lib/src/domain/plan.dart:99	final String exerciseId;
+field	lib/src/domain/plan.dart:100	final String exerciseName;
+field	lib/src/domain/plan.dart:101	final Variant variant;
+field	lib/src/domain/plan.dart:102	final Stage stage;
+field	lib/src/domain/plan.dart:103	final int position;
+field	lib/src/domain/plan.dart:104	final PlanItemParameters parameters;
+field	lib/src/domain/plan.dart:105	final int estimatedDurationSeconds;
+constructor	lib/src/domain/plan.dart:128	const PlanStage({required this.stage, required this.items});
+field	lib/src/domain/plan.dart:130	final Stage stage;
+field	lib/src/domain/plan.dart:131	final List<PlanItem> items;
+constructor	lib/src/domain/plan.dart:136	const PlanWarning({
+field	lib/src/domain/plan.dart:143	final PlanWarningCode code;
+field	lib/src/domain/plan.dart:144	final Stage? stage;
+field	lib/src/domain/plan.dart:145	final String? itemId;
+field	lib/src/domain/plan.dart:146	final WarningAttribute? attribute;
+constructor	lib/src/domain/plan.dart:151	const DurationTolerance({required this.minSeconds, required this.maxSeconds});
+field	lib/src/domain/plan.dart:153	final int minSeconds;
+field	lib/src/domain/plan.dart:154	final int maxSeconds;
+constructor	lib/src/domain/plan.dart:159	const PlanContent({
+field	lib/src/domain/plan.dart:171	final GenerationParameters generationParameters;
+field	lib/src/domain/plan.dart:172	final int targetDurationSeconds;
+field	lib/src/domain/plan.dart:173	final DurationTolerance durationTolerance;
+field	lib/src/domain/plan.dart:174	final List<PlanStage> stages;
+field	lib/src/domain/plan.dart:175	final int estimatedDurationSeconds;
+field	lib/src/domain/plan.dart:176	final List<PlanWarning> warnings;
+constructor	lib/src/domain/plan.dart:199	const OpenPlan({
+field	lib/src/domain/plan.dart:205	final String id;
+field	lib/src/domain/plan.dart:209	final PlanContent content;
+constructor	lib/src/domain/plan.dart:214	const SavedPlan({
+field	lib/src/domain/plan.dart:220	final String id;
+field	lib/src/domain/plan.dart:224	final PlanContent content;
+constructor	lib/src/domain/plan.dart:229	const SavedPlanSummary({
+field	lib/src/domain/plan.dart:235	final String id;
+field	lib/src/domain/plan.dart:236	final String name;
+field	lib/src/domain/plan.dart:237	final DateTime modifiedAt;
+constructor	lib/src/domain/plan.dart:242	const PlanItemCreate({
+field	lib/src/domain/plan.dart:250	final String exerciseId;
+field	lib/src/domain/plan.dart:251	final String variantId;
+field	lib/src/domain/plan.dart:252	final Stage stage;
+field	lib/src/domain/plan.dart:253	final int? position;
+field	lib/src/domain/plan.dart:254	final ParametersInput parameters;
+constructor	lib/src/domain/plan.dart:259	const PlanItemReplace({
+field	lib/src/domain/plan.dart:265	final String exerciseId;
+field	lib/src/domain/plan.dart:266	final String variantId;
+field	lib/src/domain/plan.dart:267	final ParametersInput parameters;
+constructor	lib/src/domain/plan.dart:272	const PlanItemPatch({this.parameters, this.stage, this.position});
+field	lib/src/domain/plan.dart:274	final ParametersInput? parameters;
+field	lib/src/domain/plan.dart:275	final Stage? stage;
+field	lib/src/domain/plan.dart:276	final int? position;
+field	lib/src/domain/plan_rules.dart:25	const int secondsPerHour = 3600;
+field	lib/src/domain/plan_rules.dart:26	const int secondsPerMinute = 60;
+constructor	lib/src/domain/training.dart:8	const LocalDate(this.year, this.month, this.day);
+field	lib/src/domain/training.dart:10	final int year;
+field	lib/src/domain/training.dart:11	final int month;
+field	lib/src/domain/training.dart:12	final int day;
+constructor	lib/src/domain/training.dart:21	const ExecutedPlan({required this.stages});
+field	lib/src/domain/training.dart:23	final List<PlanStage> stages;
+constructor	lib/src/domain/training.dart:28	const CurrentSession({
+field	lib/src/domain/training.dart:34	final DateTime startedAt;
+field	lib/src/domain/training.dart:35	final LocalDate localStartDate;
+field	lib/src/domain/training.dart:36	final ExecutedPlan executedPlan;
+constructor	lib/src/domain/training.dart:41	const CompletedTraining({
+field	lib/src/domain/training.dart:49	final String id;
+field	lib/src/domain/training.dart:50	final DateTime startedAt;
+field	lib/src/domain/training.dart:51	final LocalDate localStartDate;
+field	lib/src/domain/training.dart:52	final ExecutedPlan executedPlan;
+field	lib/src/domain/training.dart:53	final String? note;
+constructor	lib/src/domain/training.dart:58	const CompletedTrainingSummary({required this.id, required this.startedAt});
+field	lib/src/domain/training.dart:60	final String id;
+field	lib/src/domain/training.dart:61	final DateTime startedAt;
+constructor	lib/src/domain/training.dart:66	const AnalyticsPeriod({required this.from, required this.to});
+field	lib/src/domain/training.dart:68	final LocalDate from;
+field	lib/src/domain/training.dart:69	final LocalDate to;
+constructor	lib/src/domain/training.dart:74	const DailyCount({required this.date, required this.count});
+field	lib/src/domain/training.dart:76	final LocalDate date;
+field	lib/src/domain/training.dart:77	final int count;
+constructor	lib/src/domain/training.dart:82	const ExerciseFrequency({
+field	lib/src/domain/training.dart:88	final String exerciseId;
+field	lib/src/domain/training.dart:89	final String exerciseName;
+field	lib/src/domain/training.dart:90	final int trainingCount;
+constructor	lib/src/domain/training.dart:95	const Analytics({
+field	lib/src/domain/training.dart:102	final AnalyticsPeriod period;
+field	lib/src/domain/training.dart:103	final int completedTrainingCount;
+field	lib/src/domain/training.dart:104	final List<DailyCount> dailyCounts;
+field	lib/src/domain/training.dart:105	final List<ExerciseFrequency> exerciseFrequencies;
+field	lib/src/http/body_reader.dart:28	final Object? root;
+constructor	lib/src/http/request_decoder.dart:21	const RequestDecoder();
+constructor	lib/src/http/response_encoder.dart:19	const ResponseEncoder();
+constructor	lib/src/http/routes.dart:19	const Services({
+field	lib/src/http/routes.dart:29	final CatalogService catalog;
+field	lib/src/http/routes.dart:30	final PlanGenerationService generation;
+field	lib/src/http/routes.dart:31	final OpenPlanService openPlans;
+field	lib/src/http/routes.dart:32	final TrainingPlanService trainingPlans;
+field	lib/src/http/routes.dart:33	final CurrentSessionService currentSession;
+field	lib/src/http/routes.dart:34	final CompletedTrainingService completedTrainings;
+field	lib/src/http/routes.dart:35	final AnalyticsService analytics;
+field	lib/src/logging/app_logging.dart:18	static const String server = 'server';
+field	lib/src/logging/app_logging.dart:19	static const String app = 'app';
+field	lib/src/logging/app_logging.dart:20	static const String http = 'http';
+field	lib/src/logging/app_logging.dart:21	static const String catalog = 'catalog';
+field	lib/src/logging/app_logging.dart:22	static const String storage = 'storage';
+field	lib/src/logging/app_logging.dart:23	static const String plans = 'plans';
+field	lib/src/logging/app_logging.dart:24	static const String trainings = 'trainings';
+constructor	lib/src/ports/repositories.dart:13	const StorageWriteException(this.operation, this.cause);
+field	lib/src/ports/repositories.dart:15	final String operation;
+field	lib/src/ports/repositories.dart:16	final Object cause;
+enum-value	lib/src/ports/system_ports.dart:25	openPlan,
+enum-value	lib/src/ports/system_ports.dart:26	planItem,
+enum-value	lib/src/ports/system_ports.dart:27	trainingPlan,
+enum-value	lib/src/ports/system_ports.dart:28	completedTraining,

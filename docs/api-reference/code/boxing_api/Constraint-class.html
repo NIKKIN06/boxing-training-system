@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the Constraint class from the boxing_api library, for the Dart programming language.">
+  <title>Constraint class - boxing_api library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">boxing_api</a></li>
+    <li><a href="../boxing_api/">boxing_api.dart</a></li>
+    <li class="self-crumb">Constraint class</li>
+  </ol>
+  <div class="self-name">Constraint</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="boxing_api&#47;boxing_api-library-sidebar.html"
+    data-below-sidebar="boxing_api&#47;Constraint-class-sidebar.html">
+    <div>
+<h1><span class="kind-class">Constraint</span> class 
+    <a href="https://dart.dev/language/class-modifiers#abstract" class="feature feature-abstract" title="This type can not be directly constructed.">abstract</a>
+    <a href="https://dart.dev/language/class-modifiers#final" class="feature feature-final" title="This class can neither be extended, implemented, nor mixed in.">final</a>
+ 
+</h1></div>
+
+    
+<section class="desc markdown">
+  <p>Values of <code>ErrorDetail.constraint</code>.</p>
+<p>From the examples of spec/openapi.yaml: <a href="../boxing_api/Constraint/minLeMax-constant.html">minLeMax</a>, <a href="../boxing_api/Constraint/minimum-constant.html">minimum</a>,
+<a href="../boxing_api/Constraint/totalGreaterThanZero-constant.html">totalGreaterThanZero</a>, <a href="../boxing_api/Constraint/dictionaryValue-constant.html">dictionaryValue</a>, <a href="../boxing_api/Constraint/invalidJson-constant.html">invalidJson</a>. For violations
+without an identifier in the contract — the name of the violated schema
+keyword (human decision 13.11.2026, lab 5 stage 10): <a href="../boxing_api/Constraint/required-constant.html">required</a>,
+<a href="../boxing_api/Constraint/minLength-constant.html">minLength</a>, <a href="../boxing_api/Constraint/minItems-constant.html">minItems</a>, <a href="../boxing_api/Constraint/integer-constant.html">integer</a>, <a href="../boxing_api/Constraint/https-constant.html">https</a>, <a href="../boxing_api/Constraint/maximum-constant.html">maximum</a>. A recommended value outside <code>[min; max]</code> is reported as
+<a href="../boxing_api/Constraint/minLeMax-constant.html">minLeMax</a> (chain <code>min ≤ recommended ≤ max</code> of <code>CountRange</code>).</p>
+</section>
+
+
+
+    
+    
+  <section
+      class="summary offset-anchor inherited"
+      id="instance-properties">
+    <h2>Properties</h2>
+    <dl class="properties">
+        <dt id="hashCode" class="property inherited">
+  <span class="name"><a href="https://api.dart.dev/stable/3.14.0/dart-core/Object/hashCode.html">hashCode</a></span>
+  <span class="signature">&#8594; <a href="https://api.dart.dev/stable/3.14.0/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  The hash code for this object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="runtimeType" class="property inherited">
+  <span class="name"><a href="https://api.dart.dev/stable/3.14.0/dart-core/Object/runtimeType.html">runtimeType</a></span>
+  <span class="signature">&#8594; <a href="https://api.dart.dev/stable/3.14.0/dart-core/Type-class.html">Type</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  A representation of the runtime type of the object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+
+    
+  <section
+      class="summary offset-anchor inherited"
+      id="instance-methods">
+    <h2>Methods</h2>
+    <dl class="callables">
+        <dt id="noSuchMethod" class="callable inherited">
+  <span class="name"><a href="https://api.dart.dev/stable/3.14.0/dart-core/Object/noSuchMethod.html">noSuchMethod</a></span><span class="signature">(<wbr><span class="parameter" id="noSuchMethod-param-invocation"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.0/dart-core/Invocation-class.html">Invocation</a></span> <span class="parameter-name">invocation</span></span>)
+    <span class="returntype parameter">&#8594; dynamic</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Invoked when a nonexistent method or property is accessed.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="toString" class="callable inherited">
+  <span class="name"><a href="https://api.dart.dev/stable/3.14.0/dart-core/Object/toString.html">toString</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  A string representation of this object.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor inherited"
+      id="operators">
+    <h2>Operators</h2>
+    <dl class="callables">
+        <dt id="operator ==" class="callable inherited">
+  <span class="name"><a href="https://api.dart.dev/stable/3.14.0/dart-core/Object/operator_equals.html">operator ==</a></span><span class="signature">(<wbr><span class="parameter" id="==-param-other"><span class="type-annotation"><a href="https://api.dart.dev/stable/3.14.0/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">other</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.dart.dev/stable/3.14.0/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  The equality operator.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+    
+    
+
+  <section class="summary offset-anchor" id="constants">
+    <h2>Constants</h2>
+    <dl class="properties">
+        <dt id="additionalProperties" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/additionalProperties-constant.html">additionalProperties</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Schema keywords (group 3): a field of the other mode of the variant
+(<code>additionalProperties: false</code> of <code>TimeParameters</code> /
+<code>RepetitionsParameters</code>); an empty <code>PlanItemPatchRequest</code> (<code>minProperties: 1</code>).
+  
+
+</dd>
+
+        <dt id="dictionaryValue" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/dictionaryValue-constant.html">dictionaryValue</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="https" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/https-constant.html">https</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="integer" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/integer-constant.html">integer</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="invalidJson" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/invalidJson-constant.html">invalidJson</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="maximum" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/maximum-constant.html">maximum</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Schema keyword <code>maximum</code> (group 2: minutes of the target duration &gt; 59;
+group 3: a position outside the stage).
+  
+
+</dd>
+
+        <dt id="minimum" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/minimum-constant.html">minimum</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="minItems" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/minItems-constant.html">minItems</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="minLeMax" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/minLeMax-constant.html">minLeMax</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="minLength" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/minLength-constant.html">minLength</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="minProperties" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/minProperties-constant.html">minProperties</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="notAfterTo" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/notAfterTo-constant.html">notAfterTo</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  From the contract examples (BDD-030, BDD-048; D-21, D-35).
+  
+
+</dd>
+
+        <dt id="notAfterToday" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/notAfterToday-constant.html">notAfterToday</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="notEditable" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/notEditable-constant.html">notEditable</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="required" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/required-constant.html">required</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="requiredWithFrom" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/requiredWithFrom-constant.html">requiredWithFrom</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="totalGreaterThanZero" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/totalGreaterThanZero-constant.html">totalGreaterThanZero</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="withinVariantRange" class="constant">
+    <span class="name "><a href="../boxing_api/Constraint/withinVariantRange-constant.html">withinVariantRange</a></span>
+  <span class="signature">&#8594; const <a href="https://api.dart.dev/stable/3.14.0/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  From the contract examples (BDD-032, D-08).
+  
+
+</dd>
+
+    </dl>
+  </section>
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">boxing_api</a></li>
+    <li><a href="../boxing_api/">boxing_api</a></li>
+    <li class="self-crumb">Constraint class</li>
+</ol>
+
+    <h5>boxing_api library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    boxing_api
+      0.1.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

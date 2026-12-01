@@ -72,25 +72,33 @@ void main() {
         parameters: repetitionParams(3, 10, 30),
       );
       expect(plan['estimatedDurationSeconds'], before + 810);
-      expect((await app.api.getOpenPlanOk(openId))['estimatedDurationSeconds'], before + 810);
+      expect(
+        (await app.api.getOpenPlanOk(openId))['estimatedDurationSeconds'],
+        before + 810,
+      );
     });
   });
 
   group('T-18 generatePlan: durations follow SRS §5.4', () {
     for (final seed in fixedSeeds) {
-      test('AC-F-007 BDD-008 BDD-009 generatePlan: seed $seed — each element and '
-          'the plan total are computed by the formulas of §5.4', () async {
-        app = await TestApp.start(seed: seed);
-        final plan = await app.api.generateOk(generationParams(hours: 1, minutes: 30));
-        for (final item in allItems(plan)) {
-          expect(
-            item['estimatedDurationSeconds'],
-            expectedItemDuration(item),
-            reason: '${item['exerciseId']} ${item['parameters']}',
+      test(
+        'AC-F-007 BDD-008 BDD-009 generatePlan: seed $seed — each element and '
+        'the plan total are computed by the formulas of §5.4',
+        () async {
+          app = await TestApp.start(seed: seed);
+          final plan = await app.api.generateOk(
+            generationParams(hours: 1, minutes: 30),
           );
-        }
-        expect(plan['estimatedDurationSeconds'], expectedPlanDuration(plan));
-      });
+          for (final item in allItems(plan)) {
+            expect(
+              item['estimatedDurationSeconds'],
+              expectedItemDuration(item),
+              reason: '${item['exerciseId']} ${item['parameters']}',
+            );
+          }
+          expect(plan['estimatedDurationSeconds'], expectedPlanDuration(plan));
+        },
+      );
     }
   });
 
@@ -99,18 +107,25 @@ void main() {
     late Map<String, String> itemOfStage;
 
     setUp(() async {
-      app = await TestApp.start(catalog: fixtureCatalog('duration-tunable.json'));
-      final open = await app.api.generateOk(generationParams(availableEquipment: const []));
+      app = await TestApp.start(
+        catalog: fixtureCatalog('duration-tunable.json'),
+      );
+      final open = await app.api.generateOk(
+        generationParams(availableEquipment: const []),
+      );
       openId = open['id'].asString;
       itemOfStage = {
-        for (final stage in stageOrder) stage: stageItems(open, stage).single['id'].asString,
+        for (final stage in stageOrder)
+          stage: stageItems(open, stage).single['id'].asString,
       };
     });
 
     /// Sets intervals of the single warm-up, main and cool-down items
     /// (1 round, no rest): the exact total is w + m + c seconds.
     Future<Json> setTotal(int w, int m, int c) async {
-      await app.api.patchItemOk(openId, itemOfStage['main']!, {'parameters': timeParams(1, m, 0)});
+      await app.api.patchItemOk(openId, itemOfStage['main']!, {
+        'parameters': timeParams(1, m, 0),
+      });
       await app.api.patchItemOk(openId, itemOfStage['cool-down']!, {
         'parameters': timeParams(1, c, 0),
       });
@@ -119,30 +134,45 @@ void main() {
       });
     }
 
-    test('BDD-022 AC-F-007 updateOpenPlanItem: total 5429 s is returned as exact '
-        'seconds, not rounded to minutes', () async {
-      final plan = await setTotal(1200, 3600, 629);
-      expect(plan['estimatedDurationSeconds'], 5429);
-    });
+    test(
+      'BDD-022 AC-F-007 updateOpenPlanItem: total 5429 s is returned as exact '
+      'seconds, not rounded to minutes',
+      () async {
+        final plan = await setTotal(1200, 3600, 629);
+        expect(plan['estimatedDurationSeconds'], 5429);
+      },
+    );
 
-    test('AC-F-007 AC-F-010 updateOpenPlanItem: tolerance uses the exact time — '
-        '3239 s gives DURATION_OUT_OF_TOLERANCE although it rounds to 54 min', () async {
-      final plan = await setTotal(239, 2400, 600);
-      expect(plan['estimatedDurationSeconds'], 3239);
-      expect(warningCodes(plan), contains('DURATION_OUT_OF_TOLERANCE'));
-    });
+    test(
+      'AC-F-007 AC-F-010 updateOpenPlanItem: tolerance uses the exact time — '
+      '3239 s gives DURATION_OUT_OF_TOLERANCE although it rounds to 54 min',
+      () async {
+        final plan = await setTotal(239, 2400, 600);
+        expect(plan['estimatedDurationSeconds'], 3239);
+        expect(warningCodes(plan), contains('DURATION_OUT_OF_TOLERANCE'));
+      },
+    );
 
-    test('AC-F-007 AC-F-010 updateOpenPlanItem: 3240 s and 3960 s are inside the '
-        'tolerance, 3961 s is outside', () async {
-      var plan = await setTotal(240, 2400, 600);
-      expect(plan['estimatedDurationSeconds'], 3240);
-      expect(warningCodes(plan), isNot(contains('DURATION_OUT_OF_TOLERANCE')));
-      plan = await setTotal(960, 2400, 600);
-      expect(plan['estimatedDurationSeconds'], 3960);
-      expect(warningCodes(plan), isNot(contains('DURATION_OUT_OF_TOLERANCE')));
-      plan = await setTotal(961, 2400, 600);
-      expect(plan['estimatedDurationSeconds'], 3961);
-      expect(warningCodes(plan), contains('DURATION_OUT_OF_TOLERANCE'));
-    });
+    test(
+      'AC-F-007 AC-F-010 updateOpenPlanItem: 3240 s and 3960 s are inside the '
+      'tolerance, 3961 s is outside',
+      () async {
+        var plan = await setTotal(240, 2400, 600);
+        expect(plan['estimatedDurationSeconds'], 3240);
+        expect(
+          warningCodes(plan),
+          isNot(contains('DURATION_OUT_OF_TOLERANCE')),
+        );
+        plan = await setTotal(960, 2400, 600);
+        expect(plan['estimatedDurationSeconds'], 3960);
+        expect(
+          warningCodes(plan),
+          isNot(contains('DURATION_OUT_OF_TOLERANCE')),
+        );
+        plan = await setTotal(961, 2400, 600);
+        expect(plan['estimatedDurationSeconds'], 3961);
+        expect(warningCodes(plan), contains('DURATION_OUT_OF_TOLERANCE'));
+      },
+    );
   });
 }

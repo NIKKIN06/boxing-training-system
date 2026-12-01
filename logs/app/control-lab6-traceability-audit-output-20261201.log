@@ -1,0 +1,120 @@
+[matrix] header (9 cols): ['Вимога', 'Критерій', 'BDD', 'API operation', 'Додатковий спосіб перевірки', 'Тікет', 'Тест', 'Код', 'Документація']
+[matrix] data rows: 30
+
+=== CATEGORY 1: empty links ===
+Truly empty cells (no '—', no text): 0
+
+'—' WITHOUT explanation (bare dash, no following text): 48
+  REQ-NF-005 / BDD: '—'
+  REQ-NF-005 / Документація: '—'
+  REQ-NF-006 / BDD: '—'
+  CON-001 / Критерій: '—'
+  CON-001 / BDD: '—'
+  CON-001 / API operation: '—'
+  CON-001 / Тест: '—'
+  CON-001 / Код: '—'
+  CON-002 / Критерій: '—'
+  CON-002 / BDD: '—'
+  CON-002 / API operation: '—'
+  CON-002 / Тест: '—'
+  CON-002 / Код: '—'
+  CON-002 / Документація: '—'
+  CON-003 / Критерій: '—'
+  CON-003 / BDD: '—'
+  CON-003 / API operation: '—'
+  CON-003 / Тест: '—'
+  CON-003 / Код: '—'
+  CON-004 / Критерій: '—'
+  CON-004 / BDD: '—'
+  CON-004 / API operation: '—'
+  CON-004 / Тест: '—'
+  CON-004 / Код: '—'
+  CON-004 / Документація: '—'
+  CON-005 / Критерій: '—'
+  CON-005 / BDD: '—'
+  CON-005 / API operation: '—'
+  CON-005 / Тест: '—'
+  CON-005 / Код: '—'
+  CON-005 / Документація: '—'
+  CON-006 / Критерій: '—'
+  CON-006 / BDD: '—'
+  CON-006 / API operation: '—'
+  CON-006 / Тест: '—'
+  CON-006 / Код: '—'
+  CON-006 / Документація: '—'
+  CON-007 / Критерій: '—'
+  CON-007 / BDD: '—'
+  CON-007 / API operation: '—'
+  CON-007 / Тест: '—'
+  CON-007 / Код: '—'
+  CON-008 / Критерій: '—'
+  CON-008 / BDD: '—'
+  CON-008 / API operation: '—'
+  CON-008 / Тест: '—'
+  CON-008 / Код: '—'
+  CON-008 / Документація: '—'
+
+'—' WITH explanation (dash + text): 5
+  REQ-NF-001 / API operation: '— (ADD-002 D-28)'
+  REQ-NF-004 / API operation: '— (ADD-002 D-28)'
+  REQ-NF-005 / API operation: '— (тексти й локалізація — у клієнті)'
+  REQ-NF-006 / API operation: '— (процесна вимога; простежуваність через `x-req-ids`, `x-trace`)'
+  CON-008 / Тікет: '— (тікета немає: обмеження не потребує реалізації, ADD-001 D-03; `docs/plan/risks.md`, ...'
+
+=== CATEGORY 2: unused identifiers ===
+REQ ids in srs.md: 22
+  not present as a matrix row (Вимога column): 0 -> []
+
+AC ids in srs.md: 22
+  not referenced anywhere in 'Критерій' column: 0 -> []
+
+BDD ids in acceptance.feature: 53
+  not referenced anywhere in 'BDD' column: 0 -> []
+
+operationId in openapi.yaml: 27
+NOTE: column 'Елемент інтерфейсу' no longer exists in spec/traceability.md
+(removed at LR-6 stage 7a step 11, decision of 30.11.2026 - its content was merged
+into the existing 'API operation' column). Checked against 'API operation' instead.
+  not referenced anywhere in 'API operation' column: 0 -> []
+
+=== CATEGORY 3: requirements without a matching test ===
+Requirements with NO literal '<REQ-ID>' string anywhere in tests/: 6
+
+  -> of those, with NO literal REQ-ID string, but their paired AC-ID IS present in tests/
+     (covered via the project's AC/BDD test-naming convention, not a real gap):
+       REQ-F-001: paired AC-F-001 appears 11x in tests/ (no literal 'REQ-F-001' anywhere)
+       REQ-F-002: paired AC-F-002 appears 30x in tests/ (no literal 'REQ-F-002' anywhere)
+       REQ-F-004: paired AC-F-004 appears 7x in tests/ (no literal 'REQ-F-004' anywhere)
+       REQ-NF-001: paired AC-NF-001 appears 2x in tests/ (no literal 'REQ-NF-001' anywhere)
+
+  -> of those, with NEITHER the literal REQ-ID NOR the paired AC-ID anywhere in tests/
+     (candidate real gap): 2
+       REQ-NF-004
+       REQ-NF-005
+
+=== CATEGORY 4: stale references (files / sections / tickets / IDs that do not exist) ===
+docs/user-guide.md headings found: 35
+README.md headings found: 9
+docs/user-guide.md: scenarios present = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+Documentation references that do not resolve: 0
+
+--- test file paths referenced in 'Тест' column ---
+distinct test paths referenced: 18; missing on disk: 0
+
+--- code file paths referenced in 'Код' column ---
+distinct code paths referenced: 35; missing on disk: 0
+
+--- asset paths ---
+  REQ-F-001: src/assets/catalog/test-catalog.json -> OK
+
+--- tickets (T-xx / #NN) vs `gh issue list --state all --limit 200 --json number,title` ---
+distinct (T-xx, #NN) pairs referenced: 62; mismatched/stale: 0
+
+--- D-xx decision ids referenced in matrix vs defined in spec/srs.md ---
+D-xx referenced in matrix: 39; defined in srs.md: 40; stale: 0 -> []
+
+--- TG-xx ids referenced in matrix vs defined in logs/ ---
+TG-xx referenced in matrix: ['TG-001', 'TG-009', 'TG-012', 'TG-015']; stale (not found in logs/): []
+
+=== DONE ===

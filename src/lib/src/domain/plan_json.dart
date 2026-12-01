@@ -1,7 +1,7 @@
 /// Wire form of plans (schemas `GenerationParameters`, `PlanItem`,
 /// `PlanStage`, `PlanWarning`, `Plan`, `OpenPlan`, `SavedPlan` of
 /// spec/openapi.yaml). Decoding is for trusted stored copies only; a
-/// malformed value throws.
+/// malformed value throws ([TypeError] or [FormatException]).
 library;
 
 import 'enums.dart';
@@ -11,12 +11,14 @@ import 'plan.dart';
 /// `date-time` with an explicit offset: the moment in UTC.
 String dateTimeToJson(DateTime t) => t.toUtc().toIso8601String();
 
+/// Schema `SavedPlan`: id, `modifiedAt` and the fields of `Plan`.
 JsonMap savedPlanToJson(SavedPlan p) => {
   'id': p.id,
   'modifiedAt': dateTimeToJson(p.modifiedAt),
   ...planContentToJson(p.content),
 };
 
+/// Inverse of [generationParametersToJson].
 GenerationParameters generationParametersFromJson(Object? raw) {
   final m = raw! as JsonMap;
   final t = m['targetDuration']! as JsonMap;
@@ -34,6 +36,8 @@ GenerationParameters generationParametersFromJson(Object? raw) {
   );
 }
 
+/// Inverse of [itemParametersToJson]. The mode is recognised by the key
+/// `rounds`: present → [TimeParameters], absent → [RepetitionsParameters].
 PlanItemParameters itemParametersFromJson(Object? raw) {
   final m = raw! as JsonMap;
   if (m.containsKey('rounds')) {
@@ -51,6 +55,7 @@ PlanItemParameters itemParametersFromJson(Object? raw) {
   );
 }
 
+/// Inverse of [planItemToJson].
 PlanItem planItemFromJson(Object? raw) {
   final m = raw! as JsonMap;
   return PlanItem(
@@ -65,14 +70,18 @@ PlanItem planItemFromJson(Object? raw) {
   );
 }
 
+/// Inverse of [stagesToJson]; the stored order of stages is kept.
 List<PlanStage> stagesFromJson(Object? raw) => [
   for (final s in (raw! as List<Object?>).cast<JsonMap>())
     PlanStage(
       stage: enumFromJson(Stage.values, s['stage']),
-      items: [for (final i in s['items']! as List<Object?>) planItemFromJson(i)],
+      items: [
+        for (final i in s['items']! as List<Object?>) planItemFromJson(i),
+      ],
     ),
 ];
 
+/// Inverse of [warningsToJson]; absent optional fields become `null`.
 List<PlanWarning> warningsFromJson(Object? raw) => [
   for (final w in (raw! as List<Object?>).cast<JsonMap>())
     PlanWarning(
@@ -85,6 +94,7 @@ List<PlanWarning> warningsFromJson(Object? raw) => [
     ),
 ];
 
+/// Schema `GenerationParameters`.
 JsonMap generationParametersToJson(GenerationParameters p) => {
   'targetDuration': {
     'hours': p.targetDuration.hours,
@@ -96,6 +106,7 @@ JsonMap generationParametersToJson(GenerationParameters p) => {
   'intensity': p.intensity,
 };
 
+/// Schema `TimeParameters` or `RepetitionsParameters` by the class of [p].
 JsonMap itemParametersToJson(PlanItemParameters p) => switch (p) {
   TimeParameters() => {
     'rounds': p.rounds,
@@ -110,6 +121,7 @@ JsonMap itemParametersToJson(PlanItemParameters p) => switch (p) {
   },
 };
 
+/// Schema `PlanItem` with the copy of its variant.
 JsonMap planItemToJson(PlanItem i) => {
   'id': i.id,
   'exerciseId': i.exerciseId,
@@ -121,6 +133,8 @@ JsonMap planItemToJson(PlanItem i) => {
   'estimatedDurationSeconds': i.estimatedDurationSeconds,
 };
 
+/// Schema `PlanWarning`; `stage`, `itemId` and `attribute` are omitted when
+/// `null`.
 JsonMap planWarningToJson(PlanWarning w) => {
   'code': w.code.wire,
   'stage': ?w.stage?.wire,
@@ -128,6 +142,7 @@ JsonMap planWarningToJson(PlanWarning w) => {
   'attribute': ?w.attribute?.wire,
 };
 
+/// Fields of schema `Plan`; `name` is written as `null` for an unnamed plan.
 JsonMap planContentToJson(PlanContent c) => {
   'name': c.name,
   'generationParameters': generationParametersToJson(c.generationParameters),
@@ -151,10 +166,12 @@ List<JsonMap> stagesToJson(List<PlanStage> stages) => [
     },
 ];
 
+/// Array of `PlanWarning`, in the order of [warnings].
 List<JsonMap> warningsToJson(List<PlanWarning> warnings) => [
   for (final w in warnings) planWarningToJson(w),
 ];
 
+/// Schema `OpenPlan`; `sourcePlanId` is `null` for a plan not yet saved.
 JsonMap openPlanToJson(OpenPlan p) => {
   'id': p.id,
   'sourcePlanId': p.sourcePlanId,

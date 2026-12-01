@@ -140,8 +140,9 @@ void _ensureLogSink() {
 final class CatalogData {
   CatalogData._(this.json);
 
-  factory CatalogData.load(String path) =>
-      CatalogData._((jsonDecode(File(path).readAsStringSync()) as Object?).asJson);
+  factory CatalogData.load(String path) => CatalogData._(
+    (jsonDecode(File(path).readAsStringSync()) as Object?).asJson,
+  );
 
   final Json json;
 

@@ -28,34 +28,47 @@ void main() {
   }
 
   group('T-13 listExercises: initial catalog after the first start', () {
-    test('BDD-001 AC-F-001 AC-NF-001 listExercises: after the first start all '
-        'non-deprecated initial exercises are available without network', () async {
-      final items = await listAll();
-      expect(items.map((e) => e['id']).toSet(), activeIds);
-      for (final item in items) {
-        final source = catalog.exercise(item['id'].asString);
-        expect(item['name'], source['name']);
-        expect(item['type'], source['type']);
-        expect(item['origin'], 'initial');
-      }
-    });
+    test(
+      'BDD-001 AC-F-001 AC-NF-001 listExercises: after the first start all '
+      'non-deprecated initial exercises are available without network',
+      () async {
+        final items = await listAll();
+        expect(items.map((e) => e['id']).toSet(), activeIds);
+        for (final item in items) {
+          final source = catalog.exercise(item['id'].asString);
+          expect(item['name'], source['name']);
+          expect(item['type'], source['type']);
+          expect(item['origin'], 'initial');
+        }
+      },
+    );
 
-    test('BDD-001 AC-F-001 D-06 listExercises: deprecated initial exercise ex-9 '
-        'is not shown in the catalog', () async {
-      final items = await listAll();
-      expect(items.map((e) => e['id']), isNot(contains('ex-9')));
-    });
+    test(
+      'BDD-001 AC-F-001 D-06 listExercises: deprecated initial exercise ex-9 '
+      'is not shown in the catalog',
+      () async {
+        final items = await listAll();
+        expect(items.map((e) => e['id']), isNot(contains('ex-9')));
+      },
+    );
 
-    test('BDD-001 AC-F-001 listExercises: a repeated start adds no duplicates', () async {
-      final first = await listAll();
-      await app.restart();
-      await app.restart();
-      final again = await listAll();
-      final ids = again.map((e) => e['id']).toList();
-      expect(ids.toSet(), hasLength(ids.length), reason: 'ids must be unique');
-      expect(again, hasLength(first.length));
-      expect(ids.toSet(), first.map((e) => e['id']).toSet());
-    });
+    test(
+      'BDD-001 AC-F-001 listExercises: a repeated start adds no duplicates',
+      () async {
+        final first = await listAll();
+        await app.restart();
+        await app.restart();
+        final again = await listAll();
+        final ids = again.map((e) => e['id']).toList();
+        expect(
+          ids.toSet(),
+          hasLength(ids.length),
+          reason: 'ids must be unique',
+        );
+        expect(again, hasLength(first.length));
+        expect(ids.toSet(), first.map((e) => e['id']).toSet());
+      },
+    );
 
     test('D-05 AC-F-001 createExercise updateExercise getExercise: a repeated '
         'start keeps custom exercises and their changes', () async {
@@ -80,21 +93,24 @@ void main() {
   });
 
   group('T-13 getExercise: cards of initial exercises', () {
-    test('POS-04 AC-F-004 D-01 getExercise: every initial exercise card equals '
-        'the supplied data and has a [TEST] name and example.com HTTPS links', () async {
-      for (final source in catalog.exercises) {
-        final id = source['id'].asString;
-        final card = await app.api.getExerciseOk(id);
-        expect(card, source, reason: id);
-        expect(card['name'].asString, startsWith('[TEST]'), reason: id);
-        for (final link in ['videoUrl', 'authorPageUrl']) {
-          final uri = Uri.parse(card[link].asString);
-          expect(uri.scheme, 'https', reason: '$id $link');
-          expect(uri.host, 'example.com', reason: '$id $link');
+    test(
+      'POS-04 AC-F-004 D-01 getExercise: every initial exercise card equals '
+      'the supplied data and has a [TEST] name and example.com HTTPS links',
+      () async {
+        for (final source in catalog.exercises) {
+          final id = source['id'].asString;
+          final card = await app.api.getExerciseOk(id);
+          expect(card, source, reason: id);
+          expect(card['name'].asString, startsWith('[TEST]'), reason: id);
+          for (final link in ['videoUrl', 'authorPageUrl']) {
+            final uri = Uri.parse(card[link].asString);
+            expect(uri.scheme, 'https', reason: '$id $link');
+            expect(uri.host, 'example.com', reason: '$id $link');
+          }
+          expect(card['videoAuthorName'], isNotNull, reason: id);
         }
-        expect(card['videoAuthorName'], isNotNull, reason: id);
-      }
-    });
+      },
+    );
 
     test('POS-06 D-06 getExercise: the card of deprecated ex-9 is available '
         'with deprecated true', () async {

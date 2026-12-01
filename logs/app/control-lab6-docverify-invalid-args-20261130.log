@@ -1,0 +1,18 @@
+$ dart run bin/server.dart --bogus=1
+Invalid arguments: Unknown option (--bogus=1)
+exit=64
+$ dart run bin/server.dart --port=abc
+Invalid arguments: Invalid port (abc)
+exit=64
+$ dart run bin/server.dart --port=70000
+Invalid arguments: Invalid port (70000)
+exit=64
+$ dart run bin/server.dart positional
+Invalid arguments: Expected --option=value (positional)
+exit=64
+$ dart run bin/server.dart --port
+Invalid arguments: Expected --option=value (--port)
+exit=64
+$ dart run bin/server.dart --port=-1
+Invalid arguments: Invalid port (-1)
+exit=64

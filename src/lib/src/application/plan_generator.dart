@@ -10,8 +10,9 @@
 ///    (MAX_VOLUME_BELOW_LOWER_BOUND).
 /// 3. Search over selections of one distinct variant per stage, in an order
 ///    shuffled by the injected random source (D-11). Before every selection
-///    the injected clock is read; when at least 3,000 s have passed since the
-///    start, the search stops with GENERATION_SEARCH_LIMIT_REACHED (D-13, D-25).
+///    the injected clock is read; when at least [searchLimit] (3 s) has passed
+///    since the start, the search stops with GENERATION_SEARCH_LIMIT_REACHED
+///    (D-13, D-25).
 /// 4. For a selection: recommended values first; if the total is outside
 ///    `[0,9 × D; 1,1 × D]`, parameters are corrected within `[min; max]` of
 ///    each variant (D-10); the remaining candidates may be added once each
@@ -59,14 +60,26 @@ final class GenerationResult {
   final int checkedSelections;
 }
 
+/// Search for a plan within the duration tolerance (algorithm — see the
+/// library comment).
+///
+/// Time and randomness come only from [clock] and [random], so with a fake
+/// clock and a seeded source the result is reproducible (D-11, D-13).
 final class PlanGenerator {
   PlanGenerator({required this.clock, required this.random});
 
   final Clock clock;
   final RandomSource random;
 
-  /// Throws [DomainError] PLAN_GENERATION_IMPOSSIBLE or
-  /// GENERATION_SEARCH_LIMIT_REACHED.
+  /// A plan from [exercises] for [params] and the target duration
+  /// [targetSeconds] (already converted from hours and minutes).
+  ///
+  /// [params] must be valid; they are not checked here. Deprecated exercises
+  /// are not selected (D-06).
+  ///
+  /// Throws [DomainError] PLAN_GENERATION_IMPOSSIBLE (with reasons for the
+  /// checks before the search) or GENERATION_SEARCH_LIMIT_REACHED (with
+  /// `limitSeconds`).
   GenerationResult generate(
     List<Exercise> exercises,
     GenerationParameters params,
@@ -130,7 +143,9 @@ final class PlanGenerator {
   ) {
     final minVolume = Stage.values.fold(
       0,
-      (sum, s) => sum + perStage[s]!.map((c) => options[c]!.minDuration).reduce(math.min),
+      (sum, s) =>
+          sum +
+          perStage[s]!.map((c) => options[c]!.minDuration).reduce(math.min),
     );
     if (minVolume > upper) {
       throw const DomainError(
@@ -295,7 +310,8 @@ List<_Range> _sum(List<_Range> a, List<_Range> b, int cap) {
   final out = <_Range>[
     for (final x in a)
       for (final y in b)
-        if (x.lo + y.lo <= cap) (lo: x.lo + y.lo, hi: math.min(x.hi + y.hi, cap)),
+        if (x.lo + y.lo <= cap)
+          (lo: x.lo + y.lo, hi: math.min(x.hi + y.hi, cap)),
   ];
   return _merge(out);
 }
@@ -406,7 +422,9 @@ final class _Options {
             for (final r in _rests(n, f.restSeconds)) {
               offer(
                 TimeParameters(rounds: n, intervalSeconds: t, restSeconds: r),
-                _gap(n, f.rounds) + _gap(t, f.intervalSeconds) + _gap(r, f.restSeconds),
+                _gap(n, f.rounds) +
+                    _gap(t, f.intervalSeconds) +
+                    _gap(r, f.restSeconds),
               );
             }
           }
@@ -422,7 +440,9 @@ final class _Options {
                   restSeconds: r,
                   repetitionTimeSeconds: f.repetitionTimeSeconds,
                 ),
-                _gap(n, f.sets) + _gap(p, f.repetitions) + _gap(r, f.restSeconds),
+                _gap(n, f.sets) +
+                    _gap(p, f.repetitions) +
+                    _gap(r, f.restSeconds),
               );
             }
           }

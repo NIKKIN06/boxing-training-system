@@ -1,0 +1,45 @@
+$ dart run bin/server.dart --catalog=nonexistent.json --db=:memory: --log-file=api-badcat.log
+2026-11-30T20:21:37.463116Z INFO server: starting pid=7929 logFile=../logs/app/api-badcat.log
+2026-11-30T20:21:37.476482Z INFO app: app composed operations=27 database=memory catalog=nonexistent.json
+2026-11-30T20:21:37.478977Z ERROR app: catalog initialization failed
+  error: PathNotFoundException
+  stack:
+#0      _checkForErrorResponse (dart:io/common.dart:58:9)
+#1      _File.open.<anonymous closure> (dart:io/file_impl.dart:438:7)
+<asynchronous suspension>
+#2      _File.readAsBytes.<anonymous closure> (dart:io/file_impl.dart:645:24)
+<asynchronous suspension>
+#3      _File.readAsString (dart:io/file_impl.dart:712:18)
+<asynchronous suspension>
+#4      JsonFileCatalogSource.load (package:boxing_api/src/data/json_catalog_source.dart:24:32)
+<asynchronous suspension>
+#5      CatalogService.initialize (package:boxing_api/src/application/catalog_service.dart:45:18)
+<asynchronous suspension>
+#6      main (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/src/bin/server.dart:58:5)
+<asynchronous suspension>
+2026-11-30T20:21:37.479386Z ERROR server: startup aborted reason=catalog-initialization-failed
+exit=1
+--- log file:
+2026-11-30T20:21:37.463116Z INFO server: starting pid=7929 logFile=../logs/app/api-badcat.log
+2026-11-30T20:21:37.476482Z INFO app: app composed operations=27 database=memory catalog=nonexistent.json
+2026-11-30T20:21:37.478977Z ERROR app: catalog initialization failed
+  error: PathNotFoundException
+  stack:
+#0      _checkForErrorResponse (dart:io/common.dart:58:9)
+#1      _File.open.<anonymous closure> (dart:io/file_impl.dart:438:7)
+<asynchronous suspension>
+#2      _File.readAsBytes.<anonymous closure> (dart:io/file_impl.dart:645:24)
+<asynchronous suspension>
+#3      _File.readAsString (dart:io/file_impl.dart:712:18)
+<asynchronous suspension>
+$ dart run bin/server.dart --port=9 ... --port=0 (repeat: last wins)
+2026-11-30T20:21:39.236483Z INFO server: listening host=127.0.0.1 port=56861
+exit=0
+--- port busy:
+2026-11-30T20:21:42.186574Z INFO server: starting pid=7987 logFile=../logs/app/api-busy.log
+2026-11-30T20:21:42.199429Z INFO app: app composed operations=27 database=memory catalog=assets/catalog/test-catalog.json
+2026-11-30T20:21:42.563693Z INFO catalog: catalog installed version=test-1 previous=- placeholder=true initial=8 markedDeprecated=[]
+2026-11-30T20:21:42.567230Z ERROR server: startup failed
+  error: SocketException
+exit=1
+--- grep config sources

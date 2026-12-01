@@ -1,0 +1,229 @@
+2026-11-30T20:24:10.672300Z INFO server: starting pid=10482 logFile=../logs/app/api-guide.log
+2026-11-30T20:24:10.691199Z INFO app: app composed operations=27 database=.data/boxing_api.sqlite catalog=assets/catalog/test-catalog.json
+2026-11-30T20:24:11.061889Z INFO catalog: catalog installed version=test-1 previous=- placeholder=true initial=8 markedDeprecated=[]
+2026-11-30T20:24:11.067969Z INFO server: listening host=127.0.0.1 port=8080
+2026-11-30T20:24:20.463246Z INFO http: request method=GET operationId=getDictionary status=200 durationMs=3
+2026-11-30T20:24:20.497874Z INFO catalog: exercises listed count=7 search=false
+2026-11-30T20:24:20.498557Z INFO http: request method=GET operationId=listExercises status=200 durationMs=5
+2026-11-30T20:24:20.523003Z INFO catalog: exercises listed count=3 search=false
+2026-11-30T20:24:20.523460Z INFO http: request method=GET operationId=listExercises status=200 durationMs=1
+2026-11-30T20:24:20.545417Z WARNING http: domain error operationId=listExercises code=UNKNOWN_DICTIONARY_VALUE status=422 details=[level:DICTIONARY_VALUE]
+2026-11-30T20:24:20.545865Z INFO http: request method=GET operationId=listExercises status=422 durationMs=1
+2026-11-30T20:24:20.569978Z INFO catalog: exercises listed count=1 search=true
+2026-11-30T20:24:20.570333Z INFO http: request method=GET operationId=listExercises status=200 durationMs=1
+2026-11-30T20:24:20.593785Z INFO catalog: exercises listed count=1 search=true
+2026-11-30T20:24:20.594177Z INFO http: request method=GET operationId=listExercises status=200 durationMs=1
+2026-11-30T20:24:20.615768Z INFO catalog: exercises listed count=1 search=true
+2026-11-30T20:24:20.616125Z INFO http: request method=GET operationId=listExercises status=200 durationMs=1
+2026-11-30T20:24:20.639128Z INFO catalog: exercises listed count=7 search=false
+2026-11-30T20:24:20.639499Z INFO http: request method=GET operationId=listExercises status=200 durationMs=1
+2026-11-30T20:24:20.672551Z INFO catalog: exercise created id=custom-04cfdd8198c5d19388e8d49fca79695e variants=1
+2026-11-30T20:24:20.673029Z INFO http: request method=POST operationId=createExercise status=201 durationMs=7
+2026-11-30T20:24:30.355019Z INFO http: request method=GET operationId=getExercise status=200 durationMs=1
+2026-11-30T20:24:30.377403Z WARNING http: domain error operationId=createExercise code=VALIDATION_FAILED status=422 details=[name:MIN_LENGTH]
+2026-11-30T20:24:30.377720Z INFO http: request method=POST operationId=createExercise status=422 durationMs=0
+2026-11-30T20:24:30.399058Z WARNING http: domain error operationId=createExercise code=BAD_REQUEST status=400 details=[body:INVALID_JSON]
+2026-11-30T20:24:30.399364Z INFO http: request method=POST operationId=createExercise status=400 durationMs=0
+2026-11-30T20:24:30.420277Z WARNING http: domain error operationId=getExercise code=NOT_FOUND status=404 details=[]
+2026-11-30T20:24:30.420580Z INFO http: request method=GET operationId=getExercise status=404 durationMs=0
+2026-11-30T20:24:30.444743Z WARNING http: domain error operationId=updateExercise code=INITIAL_EXERCISE_READ_ONLY status=403 details=[]
+2026-11-30T20:24:30.445027Z INFO http: request method=PUT operationId=updateExercise status=403 durationMs=2
+2026-11-30T20:24:30.468864Z INFO catalog: exercises listed count=1 search=true
+2026-11-30T20:24:30.469184Z INFO http: request method=GET operationId=listExercises status=200 durationMs=1
+2026-11-30T20:24:30.520100Z INFO plans: plan generated openPlanId=open-b1de50bc22ed83de4a3c8af590b8003f targetSeconds=3600 totalSeconds=3240 items=1/1/1 checkedSelections=1
+2026-11-30T20:24:30.522612Z INFO http: request method=POST operationId=generatePlan status=201 durationMs=30
+2026-11-30T20:24:40.018917Z INFO http: request method=GET operationId=getOpenPlan status=200 durationMs=0
+2026-11-30T20:24:40.040744Z WARNING http: domain error operationId=generatePlan code=VALIDATION_FAILED status=422 details=[targetDuration:TOTAL_GREATER_THAN_ZERO]
+2026-11-30T20:24:40.041063Z INFO http: request method=POST operationId=generatePlan status=422 durationMs=0
+2026-11-30T20:24:40.062045Z WARNING http: domain error operationId=generatePlan code=BAD_REQUEST status=400 details=[body:INVALID_JSON]
+2026-11-30T20:24:40.062364Z INFO http: request method=POST operationId=generatePlan status=400 durationMs=0
+2026-11-30T20:24:40.085285Z INFO plans: plan not generated targetSeconds=60 code=PLAN_GENERATION_IMPOSSIBLE reasons=[MIN_VOLUME_ABOVE_UPPER_BOUND]
+2026-11-30T20:24:40.085543Z WARNING http: domain error operationId=generatePlan code=PLAN_GENERATION_IMPOSSIBLE status=422 details=[]
+2026-11-30T20:24:40.085778Z INFO http: request method=POST operationId=generatePlan status=422 durationMs=1
+2026-11-30T20:24:40.109180Z INFO plans: open plan item added openPlanId=open-b1de50bc22ed83de4a3c8af590b8003f itemId=item-43e394760302af3d7864b3bea0d39df1 stage=warm-up position=1
+2026-11-30T20:24:40.109862Z INFO http: request method=POST operationId=addOpenPlanItem status=201 durationMs=3
+2026-11-30T20:24:49.063351Z INFO http: request method=GET operationId=getOpenPlan status=200 durationMs=0
+2026-11-30T20:24:49.487609Z INFO plans: open plan item updated openPlanId=open-b1de50bc22ed83de4a3c8af590b8003f itemId=item-43e394760302af3d7864b3bea0d39df1 parameters=true stage=warm-up position=1
+2026-11-30T20:24:49.488436Z INFO http: request method=PATCH operationId=updateOpenPlanItem status=200 durationMs=3
+2026-11-30T20:24:49.510794Z INFO http: request method=GET operationId=getOpenPlan status=200 durationMs=0
+2026-11-30T20:24:49.528803Z WARNING http: domain error operationId=updateOpenPlanItem code=VALIDATION_FAILED status=422 details=[parameters.rounds:WITHIN_VARIANT_RANGE]
+2026-11-30T20:24:49.529188Z INFO http: request method=PATCH operationId=updateOpenPlanItem status=422 durationMs=0
+2026-11-30T20:24:49.550538Z WARNING http: domain error operationId=updateOpenPlanItem code=BAD_REQUEST status=400 details=[body:INVALID_JSON]
+2026-11-30T20:24:49.550872Z INFO http: request method=PATCH operationId=updateOpenPlanItem status=400 durationMs=0
+2026-11-30T20:24:49.572843Z WARNING http: domain error operationId=getOpenPlan code=NOT_FOUND status=404 details=[]
+2026-11-30T20:24:49.573175Z INFO http: request method=GET operationId=getOpenPlan status=404 durationMs=0
+2026-11-30T20:24:49.594854Z WARNING http: domain error operationId=updateOpenPlanItem code=NOT_FOUND status=404 details=[]
+2026-11-30T20:24:49.595139Z INFO http: request method=PATCH operationId=updateOpenPlanItem status=404 durationMs=0
+2026-11-30T20:24:49.617702Z WARNING http: domain error operationId=addOpenPlanItem code=EXERCISE_NOT_FOUND status=422 details=[]
+2026-11-30T20:24:49.618027Z INFO http: request method=POST operationId=addOpenPlanItem status=422 durationMs=0
+2026-11-30T20:24:49.640749Z WARNING http: domain error operationId=addOpenPlanItem code=VARIANT_NOT_FOUND status=422 details=[]
+2026-11-30T20:24:49.641065Z INFO http: request method=POST operationId=addOpenPlanItem status=422 durationMs=0
+2026-11-30T20:24:49.663812Z WARNING http: domain error operationId=addOpenPlanItem code=EXERCISE_DEPRECATED status=422 details=[]
+2026-11-30T20:24:49.664117Z INFO http: request method=POST operationId=addOpenPlanItem status=422 durationMs=0
+2026-11-30T20:24:58.669963Z INFO plans: training plans listed count=0
+2026-11-30T20:24:58.670336Z INFO http: request method=GET operationId=listTrainingPlans status=200 durationMs=1
+2026-11-30T20:24:58.693369Z INFO plans: open plan renamed openPlanId=open-b1de50bc22ed83de4a3c8af590b8003f empty=false
+2026-11-30T20:24:58.693814Z INFO http: request method=PATCH operationId=renameOpenPlan status=200 durationMs=0
+2026-11-30T20:24:58.717488Z INFO plans: training plan saved planId=plan-cb06cbf5110a956647401997622b36b0 openPlanId=open-b1de50bc22ed83de4a3c8af590b8003f items=4
+2026-11-30T20:24:58.717987Z INFO http: request method=POST operationId=saveNewTrainingPlan status=201 durationMs=2
+2026-11-30T20:25:05.046409Z INFO plans: training plans listed count=1
+2026-11-30T20:25:05.046806Z INFO http: request method=GET operationId=listTrainingPlans status=200 durationMs=1
+2026-11-30T20:25:05.070943Z INFO http: request method=GET operationId=getTrainingPlan status=200 durationMs=1
+2026-11-30T20:25:05.093313Z INFO plans: saved plan opened openPlanId=open-9dd644e3c5698d5923656298c831db82 planId=plan-cb06cbf5110a956647401997622b36b0
+2026-11-30T20:25:05.093711Z INFO http: request method=POST operationId=openSavedPlan status=201 durationMs=1
+2026-11-30T20:25:12.796794Z INFO http: request method=GET operationId=getOpenPlan status=200 durationMs=0
+2026-11-30T20:25:12.807903Z WARNING http: domain error operationId=saveNewTrainingPlan code=OPEN_PLAN_ALREADY_SAVED status=409 details=[]
+2026-11-30T20:25:12.808169Z INFO http: request method=POST operationId=saveNewTrainingPlan status=409 durationMs=0
+2026-11-30T20:25:12.824035Z WARNING http: domain error operationId=saveNewTrainingPlan code=OPEN_PLAN_ALREADY_SAVED status=409 details=[]
+2026-11-30T20:25:12.824336Z INFO http: request method=POST operationId=saveNewTrainingPlan status=409 durationMs=0
+2026-11-30T20:25:12.839271Z WARNING http: domain error operationId=saveNewTrainingPlan code=OPEN_PLAN_NOT_FOUND status=422 details=[]
+2026-11-30T20:25:12.839543Z INFO http: request method=POST operationId=saveNewTrainingPlan status=422 durationMs=0
+2026-11-30T20:25:12.854902Z WARNING http: domain error operationId=openSavedPlan code=PLAN_NOT_FOUND status=422 details=[]
+2026-11-30T20:25:12.855158Z INFO http: request method=POST operationId=openSavedPlan status=422 durationMs=0
+2026-11-30T20:25:12.869442Z WARNING http: domain error operationId=getTrainingPlan code=NOT_FOUND status=404 details=[]
+2026-11-30T20:25:12.869720Z INFO http: request method=GET operationId=getTrainingPlan status=404 durationMs=0
+2026-11-30T20:25:12.885297Z WARNING http: domain error operationId=renameOpenPlan code=NOT_FOUND status=404 details=[]
+2026-11-30T20:25:12.885551Z INFO http: request method=PATCH operationId=renameOpenPlan status=404 durationMs=0
+2026-11-30T20:25:12.906391Z INFO plans: open plan renamed openPlanId=open-9dd644e3c5698d5923656298c831db82 empty=false
+2026-11-30T20:25:12.906755Z INFO http: request method=PATCH operationId=renameOpenPlan status=200 durationMs=0
+2026-11-30T20:25:23.363350Z INFO plans: training plan overwritten planId=plan-cb06cbf5110a956647401997622b36b0 openPlanId=open-9dd644e3c5698d5923656298c831db82 items=4
+2026-11-30T20:25:23.363768Z INFO http: request method=PUT operationId=overwriteTrainingPlan status=200 durationMs=3
+2026-11-30T20:25:23.387406Z INFO plans: training plans listed count=1
+2026-11-30T20:25:23.387744Z INFO http: request method=GET operationId=listTrainingPlans status=200 durationMs=0
+2026-11-30T20:25:23.415774Z INFO plans: plan generated openPlanId=open-195b3aff262efa32a6a32943ee04cdea targetSeconds=3600 totalSeconds=3240 items=1/1/1 checkedSelections=1
+2026-11-30T20:25:23.416299Z INFO http: request method=POST operationId=generatePlan status=201 durationMs=15
+2026-11-30T20:25:23.433331Z INFO plans: training plan saved planId=plan-d09d53c22709ebd913ecadadf668d45d openPlanId=open-195b3aff262efa32a6a32943ee04cdea items=3
+2026-11-30T20:25:23.433669Z INFO http: request method=POST operationId=saveNewTrainingPlan status=201 durationMs=1
+2026-11-30T20:25:33.826336Z WARNING http: domain error operationId=overwriteTrainingPlan code=OPEN_PLAN_SOURCE_MISMATCH status=409 details=[]
+2026-11-30T20:25:33.826637Z INFO http: request method=PUT operationId=overwriteTrainingPlan status=409 durationMs=0
+2026-11-30T20:25:33.849364Z WARNING http: domain error operationId=overwriteTrainingPlan code=NOT_FOUND status=404 details=[]
+2026-11-30T20:25:33.849648Z INFO http: request method=PUT operationId=overwriteTrainingPlan status=404 durationMs=0
+2026-11-30T20:25:33.873212Z WARNING http: domain error operationId=overwriteTrainingPlan code=OPEN_PLAN_NOT_FOUND status=422 details=[]
+2026-11-30T20:25:33.873527Z INFO http: request method=PUT operationId=overwriteTrainingPlan status=422 durationMs=0
+2026-11-30T20:25:33.896316Z INFO plans: training plan deleted planId=plan-d09d53c22709ebd913ecadadf668d45d
+2026-11-30T20:25:33.896634Z INFO http: request method=DELETE operationId=deleteTrainingPlan status=204 durationMs=2
+2026-11-30T20:25:33.920385Z WARNING http: domain error operationId=getTrainingPlan code=NOT_FOUND status=404 details=[]
+2026-11-30T20:25:33.920728Z INFO http: request method=GET operationId=getTrainingPlan status=404 durationMs=0
+2026-11-30T20:25:33.945568Z WARNING http: domain error operationId=deleteTrainingPlan code=NOT_FOUND status=404 details=[]
+2026-11-30T20:25:33.945843Z INFO http: request method=DELETE operationId=deleteTrainingPlan status=404 durationMs=0
+2026-11-30T20:25:33.967400Z INFO plans: training plans listed count=1
+2026-11-30T20:25:33.967721Z INFO http: request method=GET operationId=listTrainingPlans status=200 durationMs=0
+2026-11-30T20:25:33.982782Z INFO plans: saved plan opened openPlanId=open-96966b76ac9c145464c3cb463ca59f68 planId=plan-cb06cbf5110a956647401997622b36b0
+2026-11-30T20:25:33.983201Z INFO http: request method=POST operationId=openSavedPlan status=201 durationMs=0
+2026-11-30T20:25:33.997976Z INFO http: request method=GET operationId=getOpenPlan status=200 durationMs=0
+2026-11-30T20:25:34.009543Z INFO plans: open plan item deleted openPlanId=open-96966b76ac9c145464c3cb463ca59f68 itemId=item-79b0a897aa08a0a689bca2bcb835e3f6
+2026-11-30T20:25:34.009929Z INFO http: request method=DELETE operationId=deleteOpenPlanItem status=200 durationMs=1
+2026-11-30T20:25:34.029877Z INFO plans: open plan item deleted openPlanId=open-96966b76ac9c145464c3cb463ca59f68 itemId=item-43e394760302af3d7864b3bea0d39df1
+2026-11-30T20:25:34.030247Z INFO http: request method=DELETE operationId=deleteOpenPlanItem status=200 durationMs=1
+2026-11-30T20:25:34.051753Z INFO plans: open plan item deleted openPlanId=open-96966b76ac9c145464c3cb463ca59f68 itemId=item-4c006dad017946fed45f29a2b653e5ce
+2026-11-30T20:25:34.052123Z INFO http: request method=DELETE operationId=deleteOpenPlanItem status=200 durationMs=0
+2026-11-30T20:25:34.075674Z INFO plans: open plan item deleted openPlanId=open-96966b76ac9c145464c3cb463ca59f68 itemId=item-f90b527569a7ac0fc2ee87c36069b076
+2026-11-30T20:25:34.076006Z INFO http: request method=DELETE operationId=deleteOpenPlanItem status=200 durationMs=0
+2026-11-30T20:25:34.098476Z INFO http: request method=GET operationId=getOpenPlan status=200 durationMs=0
+2026-11-30T20:25:34.109486Z WARNING http: domain error operationId=overwriteTrainingPlan code=PLAN_EMPTY status=422 details=[]
+2026-11-30T20:25:34.109760Z INFO http: request method=PUT operationId=overwriteTrainingPlan status=422 durationMs=0
+2026-11-30T20:25:34.133217Z WARNING http: domain error operationId=startCurrentSession code=PLAN_EMPTY status=422 details=[]
+2026-11-30T20:25:34.133514Z INFO http: request method=POST operationId=startCurrentSession status=422 durationMs=0
+2026-11-30T20:25:34.155497Z WARNING http: domain error operationId=startCurrentSession code=OPEN_PLAN_NOT_FOUND status=422 details=[]
+2026-11-30T20:25:34.155792Z INFO http: request method=POST operationId=startCurrentSession status=422 durationMs=0
+2026-11-30T20:25:44.136138Z WARNING http: domain error operationId=getCurrentSession code=NO_CURRENT_SESSION status=404 details=[]
+2026-11-30T20:25:44.136445Z INFO http: request method=GET operationId=getCurrentSession status=404 durationMs=0
+2026-11-30T20:25:44.161171Z INFO trainings: session started openPlanId=open-9dd644e3c5698d5923656298c831db82 sourcePlanId=plan-cb06cbf5110a956647401997622b36b0 items=4
+2026-11-30T20:25:44.161738Z INFO http: request method=POST operationId=startCurrentSession status=201 durationMs=1
+2026-11-30T20:25:44.183130Z INFO http: request method=GET operationId=getCurrentSession status=200 durationMs=0
+2026-11-30T20:25:44.203743Z WARNING http: domain error operationId=startCurrentSession code=SESSION_ALREADY_ACTIVE status=409 details=[]
+2026-11-30T20:25:44.204034Z INFO http: request method=POST operationId=startCurrentSession status=409 durationMs=0
+2026-11-30T20:25:44.225525Z INFO http: request method=GET operationId=getCurrentSession status=200 durationMs=0
+2026-11-30T20:25:44.239718Z INFO http: request method=GET operationId=getTrainingPlan status=200 durationMs=0
+2026-11-30T20:25:52.438391Z WARNING http: domain error operationId=updateExecutedPlanItem code=VALIDATION_FAILED status=422 details=[parameters.rounds:MINIMUM]
+2026-11-30T20:25:52.438705Z INFO http: request method=PATCH operationId=updateExecutedPlanItem status=422 durationMs=0
+2026-11-30T20:25:52.459493Z WARNING http: domain error operationId=updateExecutedPlanItem code=NOT_FOUND status=404 details=[]
+2026-11-30T20:25:52.459775Z INFO http: request method=PATCH operationId=updateExecutedPlanItem status=404 durationMs=0
+2026-11-30T20:25:52.481121Z INFO trainings: executed item updated itemId=item-43e394760302af3d7864b3bea0d39df1
+2026-11-30T20:25:52.481506Z INFO http: request method=PATCH operationId=updateExecutedPlanItem status=200 durationMs=0
+2026-11-30T20:25:52.501843Z INFO http: request method=GET operationId=getTrainingPlan status=200 durationMs=0
+2026-11-30T20:25:52.513925Z INFO http: request method=GET operationId=getOpenPlan status=200 durationMs=0
+2026-11-30T20:25:52.524323Z INFO trainings: session aborted items=4
+2026-11-30T20:25:52.524569Z INFO http: request method=DELETE operationId=abortCurrentSession status=204 durationMs=0
+2026-11-30T20:25:52.542085Z WARNING http: domain error operationId=getCurrentSession code=NO_CURRENT_SESSION status=404 details=[]
+2026-11-30T20:25:52.542379Z INFO http: request method=GET operationId=getCurrentSession status=404 durationMs=0
+2026-11-30T20:25:52.559932Z WARNING http: domain error operationId=abortCurrentSession code=NO_CURRENT_SESSION status=404 details=[]
+2026-11-30T20:25:52.560211Z INFO http: request method=DELETE operationId=abortCurrentSession status=404 durationMs=0
+2026-11-30T20:25:52.579374Z INFO trainings: completed trainings listed count=0
+2026-11-30T20:25:52.579728Z INFO http: request method=GET operationId=listCompletedTrainings status=200 durationMs=1
+2026-11-30T20:25:52.601514Z INFO trainings: analytics computed from=2026-11-01 to=2026-11-30 trainings=0 exercises=0
+2026-11-30T20:25:52.602093Z INFO http: request method=GET operationId=getAnalytics status=200 durationMs=2
+2026-11-30T20:25:52.616431Z WARNING http: domain error operationId=completeTraining code=NO_CURRENT_SESSION status=409 details=[]
+2026-11-30T20:25:52.616694Z INFO http: request method=POST operationId=completeTraining status=409 durationMs=0
+2026-11-30T20:25:52.635305Z WARNING http: domain error operationId=updateExecutedPlanItem code=NO_CURRENT_SESSION status=404 details=[]
+2026-11-30T20:25:52.635585Z INFO http: request method=PATCH operationId=updateExecutedPlanItem status=404 durationMs=0
+2026-11-30T20:26:02.093737Z INFO trainings: session started openPlanId=open-9dd644e3c5698d5923656298c831db82 sourcePlanId=plan-cb06cbf5110a956647401997622b36b0 items=4
+2026-11-30T20:26:02.094101Z INFO http: request method=POST operationId=startCurrentSession status=201 durationMs=0
+2026-11-30T20:26:02.111574Z INFO trainings: executed item updated itemId=item-43e394760302af3d7864b3bea0d39df1
+2026-11-30T20:26:02.112392Z INFO http: request method=PATCH operationId=updateExecutedPlanItem status=200 durationMs=1
+2026-11-30T20:26:02.130680Z INFO http: request method=GET operationId=getCurrentSession status=200 durationMs=0
+2026-11-30T20:26:02.144686Z INFO trainings: executed item deleted itemId=item-f90b527569a7ac0fc2ee87c36069b076 left=3
+2026-11-30T20:26:02.146442Z INFO http: request method=DELETE operationId=deleteExecutedPlanItem status=200 durationMs=2
+2026-11-30T20:26:02.168899Z WARNING http: domain error operationId=deleteExecutedPlanItem code=NOT_FOUND status=404 details=[]
+2026-11-30T20:26:02.169193Z INFO http: request method=DELETE operationId=deleteExecutedPlanItem status=404 durationMs=0
+2026-11-30T20:26:02.192559Z INFO trainings: training completed trainingId=training-2907449284c9be2987940d6fecd0d990 localStartDate=2026-11-30 items=3 note=true
+2026-11-30T20:26:02.192902Z INFO http: request method=POST operationId=completeTraining status=201 durationMs=2
+2026-11-30T20:26:12.535115Z WARNING http: domain error operationId=completeTraining code=NO_CURRENT_SESSION status=409 details=[]
+2026-11-30T20:26:12.535400Z INFO http: request method=POST operationId=completeTraining status=409 durationMs=0
+2026-11-30T20:26:12.555682Z WARNING http: domain error operationId=getCurrentSession code=NO_CURRENT_SESSION status=404 details=[]
+2026-11-30T20:26:12.555966Z INFO http: request method=GET operationId=getCurrentSession status=404 durationMs=0
+2026-11-30T20:26:12.577620Z INFO http: request method=GET operationId=getCompletedTraining status=200 durationMs=1
+2026-11-30T20:26:12.591316Z INFO trainings: completed trainings listed count=1
+2026-11-30T20:26:12.591648Z INFO http: request method=GET operationId=listCompletedTrainings status=200 durationMs=0
+2026-11-30T20:26:12.611247Z INFO http: request method=GET operationId=getCompletedTraining status=200 durationMs=0
+2026-11-30T20:26:12.626357Z WARNING http: domain error operationId=getCompletedTraining code=NOT_FOUND status=404 details=[]
+2026-11-30T20:26:12.626657Z INFO http: request method=GET operationId=getCompletedTraining status=404 durationMs=0
+2026-11-30T20:26:12.647405Z INFO http: request method=PUT operationId=- status=404 durationMs=0
+2026-11-30T20:26:12.661361Z INFO http: request method=PATCH operationId=- status=404 durationMs=0
+2026-11-30T20:26:12.673853Z INFO http: request method=DELETE operationId=- status=404 durationMs=0
+2026-11-30T20:26:12.687809Z INFO trainings: analytics computed from=2026-11-01 to=2026-11-30 trainings=1 exercises=3
+2026-11-30T20:26:12.688189Z INFO http: request method=GET operationId=getAnalytics status=200 durationMs=1
+2026-11-30T20:26:12.710512Z INFO trainings: analytics computed from=2026-11-01 to=2026-11-30 trainings=1 exercises=3
+2026-11-30T20:26:12.710838Z INFO http: request method=GET operationId=getAnalytics status=200 durationMs=0
+2026-11-30T20:26:12.737048Z INFO trainings: analytics computed from=2026-11-30 to=2026-11-30 trainings=1 exercises=3
+2026-11-30T20:26:12.737362Z INFO http: request method=GET operationId=getAnalytics status=200 durationMs=0
+2026-11-30T20:26:12.760295Z WARNING http: domain error operationId=getAnalytics code=INVALID_PERIOD status=422 details=[from:NOT_AFTER_TO]
+2026-11-30T20:26:12.760614Z INFO http: request method=GET operationId=getAnalytics status=422 durationMs=0
+2026-11-30T20:26:12.781416Z WARNING http: domain error operationId=getAnalytics code=INVALID_PERIOD status=422 details=[to:REQUIRED_WITH_FROM]
+2026-11-30T20:26:12.781695Z INFO http: request method=GET operationId=getAnalytics status=422 durationMs=0
+2026-11-30T20:26:12.802312Z WARNING http: domain error operationId=getAnalytics code=INVALID_PERIOD status=422 details=[from:REQUIRED]
+2026-11-30T20:26:12.802595Z INFO http: request method=GET operationId=getAnalytics status=422 durationMs=0
+2026-11-30T20:26:12.823512Z WARNING http: domain error operationId=getAnalytics code=END_DATE_IN_FUTURE status=422 details=[to:NOT_AFTER_TODAY]
+2026-11-30T20:26:12.823794Z INFO http: request method=GET operationId=getAnalytics status=422 durationMs=0
+2026-11-30T20:26:12.845724Z WARNING http: domain error operationId=getAnalytics code=BAD_REQUEST status=400 details=[]
+2026-11-30T20:26:12.846Z INFO http: request method=GET operationId=getAnalytics status=400 durationMs=0
+2026-11-30T20:26:26.229073Z INFO trainings: session started openPlanId=open-9dd644e3c5698d5923656298c831db82 sourcePlanId=plan-cb06cbf5110a956647401997622b36b0 items=4
+2026-11-30T20:26:26.229440Z INFO http: request method=POST operationId=startCurrentSession status=201 durationMs=0
+2026-11-30T20:26:26.251872Z INFO http: request method=GET operationId=getCurrentSession status=200 durationMs=0
+2026-11-30T20:26:26.265922Z INFO trainings: executed item deleted itemId=item-79b0a897aa08a0a689bca2bcb835e3f6 left=3
+2026-11-30T20:26:26.266263Z INFO http: request method=DELETE operationId=deleteExecutedPlanItem status=200 durationMs=0
+2026-11-30T20:26:26.279704Z INFO trainings: executed item deleted itemId=item-43e394760302af3d7864b3bea0d39df1 left=2
+2026-11-30T20:26:26.280039Z INFO http: request method=DELETE operationId=deleteExecutedPlanItem status=200 durationMs=0
+2026-11-30T20:26:26.294569Z INFO trainings: executed item deleted itemId=item-4c006dad017946fed45f29a2b653e5ce left=1
+2026-11-30T20:26:26.294945Z INFO http: request method=DELETE operationId=deleteExecutedPlanItem status=200 durationMs=0
+2026-11-30T20:26:26.308180Z INFO trainings: executed item deleted itemId=item-f90b527569a7ac0fc2ee87c36069b076 left=0
+2026-11-30T20:26:26.308438Z INFO http: request method=DELETE operationId=deleteExecutedPlanItem status=200 durationMs=0
+2026-11-30T20:26:26.322378Z WARNING http: domain error operationId=completeTraining code=EXECUTED_PLAN_EMPTY status=422 details=[]
+2026-11-30T20:26:26.322653Z INFO http: request method=POST operationId=completeTraining status=422 durationMs=0
+2026-11-30T20:26:26.344703Z INFO http: request method=GET operationId=getCurrentSession status=200 durationMs=0
+2026-11-30T20:26:26.357960Z INFO trainings: session aborted items=0
+2026-11-30T20:26:26.358233Z INFO http: request method=DELETE operationId=abortCurrentSession status=204 durationMs=0
+2026-11-30T20:26:26.376932Z INFO trainings: session started openPlanId=open-9dd644e3c5698d5923656298c831db82 sourcePlanId=plan-cb06cbf5110a956647401997622b36b0 items=4
+2026-11-30T20:26:26.377246Z INFO http: request method=POST operationId=startCurrentSession status=201 durationMs=0
+2026-11-30T20:26:26.398322Z WARNING http: domain error operationId=completeTraining code=BAD_REQUEST status=400 details=[body:INVALID_JSON]
+2026-11-30T20:26:26.398603Z INFO http: request method=POST operationId=completeTraining status=400 durationMs=0
+2026-11-30T20:26:26.420907Z INFO trainings: session aborted items=4
+2026-11-30T20:26:26.421135Z INFO http: request method=DELETE operationId=abortCurrentSession status=204 durationMs=0
+2026-11-30T20:26:26.444834Z INFO plans: training plans listed count=1
+2026-11-30T20:26:26.445156Z INFO http: request method=GET operationId=listTrainingPlans status=200 durationMs=0
+2026-11-30T20:26:26.458842Z INFO trainings: completed trainings listed count=1
+2026-11-30T20:26:26.459135Z INFO http: request method=GET operationId=listCompletedTrainings status=200 durationMs=0
+2026-11-30T20:26:26.472196Z INFO catalog: exercises listed count=8 search=false
+2026-11-30T20:26:26.472515Z INFO http: request method=GET operationId=listExercises status=200 durationMs=0
+2026-11-30T20:26:36.287117Z INFO server: stopping signal=SIGINT
+2026-11-30T20:26:36.291374Z INFO server: stopped

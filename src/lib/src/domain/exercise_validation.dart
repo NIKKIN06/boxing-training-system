@@ -66,12 +66,16 @@ void _range(
   values.forEach((key, value) {
     if (value < minimum) {
       belowMinimum = true;
-      details.add(ErrorDetail(field: '$path.$key', constraint: Constraint.minimum));
+      details.add(
+        ErrorDetail(field: '$path.$key', constraint: Constraint.minimum),
+      );
     }
   });
   if (belowMinimum) return;
   if (range.min > range.max) {
-    details.add(ErrorDetail(field: '$path.min', constraint: Constraint.minLeMax));
+    details.add(
+      ErrorDetail(field: '$path.min', constraint: Constraint.minLeMax),
+    );
   } else if (range.recommended < range.min || range.recommended > range.max) {
     details.add(
       ErrorDetail(field: '$path.recommended', constraint: Constraint.minLeMax),

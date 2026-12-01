@@ -66,6 +66,13 @@ const List<String> operationIds = [
   'getAnalytics',
 ];
 
+/// The router of all operations of spec/openapi.yaml over the services [s].
+///
+/// Each handler decodes the request with [decode], calls one service method
+/// and encodes the success with [encode]. Every handler is wrapped by
+/// [operation], which maps a `DomainError` or any other exception to the
+/// contract response. A request that matches no route gets the default 404
+/// of [Router] without an `Error` body.
 Router buildRouter(
   Services s, {
   RequestDecoder decode = const RequestDecoder(),
@@ -147,19 +154,16 @@ final class _Routes {
         await s.openPlans.renameOpenPlan(p(r, 'openPlanId'), name),
       );
     });
-    route(
-      'POST',
-      '/open-plans/<openPlanId>/items',
-      'addOpenPlanItem',
-      (r) async {
-        final item = decode.planItemCreate(await r.readAsString());
-        final (plan, itemId) = await s.openPlans.addOpenPlanItem(
-          p(r, 'openPlanId'),
-          item,
-        );
-        return encode.openPlanItemCreated(plan, itemId);
-      },
-    );
+    route('POST', '/open-plans/<openPlanId>/items', 'addOpenPlanItem', (
+      r,
+    ) async {
+      final item = decode.planItemCreate(await r.readAsString());
+      final (plan, itemId) = await s.openPlans.addOpenPlanItem(
+        p(r, 'openPlanId'),
+        item,
+      );
+      return encode.openPlanItemCreated(plan, itemId);
+    });
     route(
       'PUT',
       '/open-plans/<openPlanId>/items/<itemId>',
@@ -221,29 +225,20 @@ final class _Routes {
         await s.trainingPlans.getTrainingPlan(p(r, 'planId')),
       );
     });
-    route(
-      'PUT',
-      '/training-plans/<planId>',
-      'overwriteTrainingPlan',
-      (r) async {
-        final openPlanId = decode.openPlanId(await r.readAsString());
-        return encode.savedPlan(
-          await s.trainingPlans.overwriteTrainingPlan(
-            p(r, 'planId'),
-            openPlanId,
-          ),
-        );
-      },
-    );
-    route(
-      'DELETE',
-      '/training-plans/<planId>',
-      'deleteTrainingPlan',
-      (r) async {
-        await s.trainingPlans.deleteTrainingPlan(p(r, 'planId'));
-        return encode.noContent();
-      },
-    );
+    route('PUT', '/training-plans/<planId>', 'overwriteTrainingPlan', (
+      r,
+    ) async {
+      final openPlanId = decode.openPlanId(await r.readAsString());
+      return encode.savedPlan(
+        await s.trainingPlans.overwriteTrainingPlan(p(r, 'planId'), openPlanId),
+      );
+    });
+    route('DELETE', '/training-plans/<planId>', 'deleteTrainingPlan', (
+      r,
+    ) async {
+      await s.trainingPlans.deleteTrainingPlan(p(r, 'planId'));
+      return encode.noContent();
+    });
   }
 
   /// current-session, executed-plan (REQ-F-012, REQ-F-013).
@@ -298,16 +293,13 @@ final class _Routes {
         await s.completedTrainings.listCompletedTrainings(),
       );
     });
-    route(
-      'GET',
-      '/completed-trainings/<trainingId>',
-      'getCompletedTraining',
-      (r) async {
-        return encode.completedTraining(
-          await s.completedTrainings.getCompletedTraining(p(r, 'trainingId')),
-        );
-      },
-    );
+    route('GET', '/completed-trainings/<trainingId>', 'getCompletedTraining', (
+      r,
+    ) async {
+      return encode.completedTraining(
+        await s.completedTrainings.getCompletedTraining(p(r, 'trainingId')),
+      );
+    });
     route('GET', '/analytics', 'getAnalytics', (r) async {
       final period = decode.analyticsPeriod(r.url.queryParametersAll);
       return encode.analytics(

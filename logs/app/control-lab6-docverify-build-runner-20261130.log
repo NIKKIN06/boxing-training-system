@@ -1,0 +1,12 @@
+$ dart run build_runner build
+  compiling builders/aot
+  14s compiling builders/aot
+  0s drift_dev on 148 inputs; bin/server.dart
+  1s drift_dev on 148 inputs: 37 skipped, 72 output, 39 no-op
+  0s source_gen:combining_builder on 74 inputs; bin/server.dart
+  0s source_gen:combining_builder on 74 inputs: 37 skipped, 1 output, 36 no-op
+  Built with build_runner/aot in 15s; wrote 73 outputs.
+exit=0
+$ git status --short (clone root)
+$ git diff --stat
+(end)

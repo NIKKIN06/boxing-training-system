@@ -1,0 +1,17 @@
+Changed lib/src/application/catalog_service.dart
+Changed lib/src/application/plan_generation_service.dart
+Changed lib/src/application/plan_generator.dart
+Changed lib/src/application/training_plan_service.dart
+Changed lib/src/composition_root.dart
+Changed lib/src/data/drift_repositories.dart
+Changed lib/src/data/json_catalog_source.dart
+Changed lib/src/domain/analytics_rules.dart
+Changed lib/src/domain/exercise_json.dart
+Changed lib/src/domain/exercise_validation.dart
+Changed lib/src/domain/plan_json.dart
+Changed lib/src/domain/plan_rules.dart
+Changed lib/src/http/request_decoder.dart
+Changed lib/src/http/response_encoder.dart
+Changed lib/src/http/routes.dart
+Formatted 38 files (15 changed) in 0.08 seconds.
+exit=1

@@ -21,7 +21,9 @@ Json inputFrom(Json exercise) => Map.of(exercise)
   ..remove('deprecated');
 
 Json withVariant(Json input, int index, Json Function(Json) change) {
-  final variants = input['variants'].asJsonList.map(Map<String, Object?>.of).toList();
+  final variants = input['variants'].asJsonList
+      .map(Map<String, Object?>.of)
+      .toList();
   variants[index] = change(variants[index]);
   return {...input, 'variants': variants};
 }
@@ -50,7 +52,10 @@ void main() {
         }
         final variant = created['variants'].asJsonList.single;
         expect(variant['id'], isA<String>());
-        expect(Map.of(variant)..remove('id'), input['variants'].asJsonList.single);
+        expect(
+          Map.of(variant)..remove('id'),
+          input['variants'].asJsonList.single,
+        );
 
         final id = created['id'].asString;
         expect(Uri.parse(res.location!).path, '/exercises/$id');
@@ -58,25 +63,28 @@ void main() {
       },
     );
 
-    test('BDD-002 POS-07 AC-F-002 createExercise updateExercise getExercise: '
-        'changed description is saved and returned when the card is reopened', () async {
-      final created = await app.api.createExerciseOk(ropeExerciseInput());
-      final id = created['id'].asString;
-      final input = {
-        ...inputFrom(created),
-        'description': '[TEST] Оновлений опис стрибків на скакалці.',
-      };
-      final res = await app.api.send(
-        'updateExercise',
-        path: {'exerciseId': id},
-        body: input,
-      );
-      expectStatus(res, 200);
-      expect(res.body['description'], input['description']);
-      final reopened = await app.api.getExerciseOk(id);
-      expect(reopened, res.body);
-      expect(reopened['variants'], created['variants']);
-    });
+    test(
+      'BDD-002 POS-07 AC-F-002 createExercise updateExercise getExercise: '
+      'changed description is saved and returned when the card is reopened',
+      () async {
+        final created = await app.api.createExerciseOk(ropeExerciseInput());
+        final id = created['id'].asString;
+        final input = {
+          ...inputFrom(created),
+          'description': '[TEST] Оновлений опис стрибків на скакалці.',
+        };
+        final res = await app.api.send(
+          'updateExercise',
+          path: {'exerciseId': id},
+          body: input,
+        );
+        expectStatus(res, 200);
+        expect(res.body['description'], input['description']);
+        final reopened = await app.api.getExerciseOk(id);
+        expect(reopened, res.body);
+        expect(reopened['variants'], created['variants']);
+      },
+    );
 
     test(
       'D-05 AC-F-002 createExercise: id, origin and deprecated in the body are '
@@ -236,155 +244,162 @@ void main() {
     final timeVariant = ropeExerciseInput()['variants'].asJsonList.single;
     final repsVariant = twoVariantExerciseInput()['variants'].asJsonList.first;
 
-    final cases = <({String name, Json body, String field, String? constraint})>[
-      (
-        name: 'AC-F-002 empty name',
-        body: {...ropeExerciseInput(), 'name': ''},
-        field: 'name',
-        constraint: null,
-      ),
-      (
-        name: 'AC-F-002 empty description',
-        body: {...ropeExerciseInput(), 'description': ''},
-        field: 'description',
-        constraint: null,
-      ),
-      (
-        name: 'AC-F-002 missing name',
-        body: Map.of(ropeExerciseInput())..remove('name'),
-        field: 'name',
-        constraint: null,
-      ),
-      (
-        name: 'AC-F-002 no variants',
-        body: {...ropeExerciseInput(), 'variants': <Object?>[]},
-        field: 'variants',
-        constraint: null,
-      ),
-      (
-        name: 'NEG-03 BDD-003 AC-F-002 rounds minimum 5 above maximum 3',
-        body: {
-          ...ropeExerciseInput(),
-          'variants': [
-            {
-              ...timeVariant,
-              'rounds': {'min': 5, 'max': 3, 'recommended': 3},
+    final cases =
+        <({String name, Json body, String field, String? constraint})>[
+          (
+            name: 'AC-F-002 empty name',
+            body: {...ropeExerciseInput(), 'name': ''},
+            field: 'name',
+            constraint: null,
+          ),
+          (
+            name: 'AC-F-002 empty description',
+            body: {...ropeExerciseInput(), 'description': ''},
+            field: 'description',
+            constraint: null,
+          ),
+          (
+            name: 'AC-F-002 missing name',
+            body: Map.of(ropeExerciseInput())..remove('name'),
+            field: 'name',
+            constraint: null,
+          ),
+          (
+            name: 'AC-F-002 no variants',
+            body: {...ropeExerciseInput(), 'variants': <Object?>[]},
+            field: 'variants',
+            constraint: null,
+          ),
+          (
+            name: 'NEG-03 BDD-003 AC-F-002 rounds minimum 5 above maximum 3',
+            body: {
+              ...ropeExerciseInput(),
+              'variants': [
+                {
+                  ...timeVariant,
+                  'rounds': {'min': 5, 'max': 3, 'recommended': 3},
+                },
+              ],
             },
-          ],
-        },
-        field: 'variants[0].rounds.min',
-        constraint: 'MIN_LE_MAX',
-      ),
-      (
-        name: 'D-08 AC-F-002 recommended rounds above maximum',
-        body: {
-          ...ropeExerciseInput(),
-          'variants': [
-            {
-              ...timeVariant,
-              'rounds': {'min': 1, 'max': 5, 'recommended': 6},
+            field: 'variants[0].rounds.min',
+            constraint: 'MIN_LE_MAX',
+          ),
+          (
+            name: 'D-08 AC-F-002 recommended rounds above maximum',
+            body: {
+              ...ropeExerciseInput(),
+              'variants': [
+                {
+                  ...timeVariant,
+                  'rounds': {'min': 1, 'max': 5, 'recommended': 6},
+                },
+              ],
             },
-          ],
-        },
-        field: 'variants[0].rounds.recommended',
-        constraint: null,
-      ),
-      (
-        name: 'D-08 AC-F-002 recommended interval below minimum',
-        body: {
-          ...ropeExerciseInput(),
-          'variants': [
-            {
-              ...timeVariant,
-              'intervalSeconds': {'min': 60, 'max': 180, 'recommended': 30},
+            field: 'variants[0].rounds.recommended',
+            constraint: null,
+          ),
+          (
+            name: 'D-08 AC-F-002 recommended interval below minimum',
+            body: {
+              ...ropeExerciseInput(),
+              'variants': [
+                {
+                  ...timeVariant,
+                  'intervalSeconds': {'min': 60, 'max': 180, 'recommended': 30},
+                },
+              ],
             },
-          ],
-        },
-        field: 'variants[0].intervalSeconds.recommended',
-        constraint: null,
-      ),
-      (
-        name: 'AC-F-002 SRS §5.3 zero rounds',
-        body: {
-          ...ropeExerciseInput(),
-          'variants': [
-            {
-              ...timeVariant,
-              'rounds': {'min': 0, 'max': 5, 'recommended': 3},
+            field: 'variants[0].intervalSeconds.recommended',
+            constraint: null,
+          ),
+          (
+            name: 'AC-F-002 SRS §5.3 zero rounds',
+            body: {
+              ...ropeExerciseInput(),
+              'variants': [
+                {
+                  ...timeVariant,
+                  'rounds': {'min': 0, 'max': 5, 'recommended': 3},
+                },
+              ],
             },
-          ],
-        },
-        field: 'variants[0].rounds.min',
-        constraint: 'MINIMUM',
-      ),
-      (
-        name: 'AC-F-002 SRS §5.3 negative rest',
-        body: {
-          ...ropeExerciseInput(),
-          'variants': [
-            {
-              ...timeVariant,
-              'restSeconds': {'min': -1, 'max': 90, 'recommended': 60},
+            field: 'variants[0].rounds.min',
+            constraint: 'MINIMUM',
+          ),
+          (
+            name: 'AC-F-002 SRS §5.3 negative rest',
+            body: {
+              ...ropeExerciseInput(),
+              'variants': [
+                {
+                  ...timeVariant,
+                  'restSeconds': {'min': -1, 'max': 90, 'recommended': 60},
+                },
+              ],
             },
-          ],
-        },
-        field: 'variants[0].restSeconds.min',
-        constraint: 'MINIMUM',
-      ),
-      (
-        name: 'AC-F-002 SRS §5.3 non-integer interval',
-        body: {
-          ...ropeExerciseInput(),
-          'variants': [
-            {
-              ...timeVariant,
-              'intervalSeconds': {'min': 60, 'max': 180.5, 'recommended': 120},
+            field: 'variants[0].restSeconds.min',
+            constraint: 'MINIMUM',
+          ),
+          (
+            name: 'AC-F-002 SRS §5.3 non-integer interval',
+            body: {
+              ...ropeExerciseInput(),
+              'variants': [
+                {
+                  ...timeVariant,
+                  'intervalSeconds': {
+                    'min': 60,
+                    'max': 180.5,
+                    'recommended': 120,
+                  },
+                },
+              ],
             },
-          ],
-        },
-        field: 'variants[0].intervalSeconds.max',
-        constraint: null,
-      ),
-      (
-        name: 'D-08 AC-F-002 zero repetition time',
-        body: {
-          ...twoVariantExerciseInput(),
-          'variants': [
-            {...repsVariant, 'repetitionTimeSeconds': 0},
-          ],
-        },
-        field: 'variants[0].repetitionTimeSeconds',
-        constraint: 'MINIMUM',
-      ),
-      (
-        name: 'D-08 AC-F-002 missing repetition time',
-        body: {
-          ...twoVariantExerciseInput(),
-          'variants': [Map.of(repsVariant)..remove('repetitionTimeSeconds')],
-        },
-        field: 'variants[0].repetitionTimeSeconds',
-        constraint: null,
-      ),
-      (
-        name: 'AC-F-004 video link is not HTTPS',
-        body: {
-          ...ropeExerciseInput(),
-          'videoUrl': 'http://example.com/test/rope',
-        },
-        field: 'videoUrl',
-        constraint: null,
-      ),
-      (
-        name: 'AC-F-004 author page link is not HTTPS',
-        body: {
-          ...ropeExerciseInput(),
-          'videoAuthorName': '[TEST] Автор відео',
-          'authorPageUrl': 'ftp://example.com/test/author',
-        },
-        field: 'authorPageUrl',
-        constraint: null,
-      ),
-    ];
+            field: 'variants[0].intervalSeconds.max',
+            constraint: null,
+          ),
+          (
+            name: 'D-08 AC-F-002 zero repetition time',
+            body: {
+              ...twoVariantExerciseInput(),
+              'variants': [
+                {...repsVariant, 'repetitionTimeSeconds': 0},
+              ],
+            },
+            field: 'variants[0].repetitionTimeSeconds',
+            constraint: 'MINIMUM',
+          ),
+          (
+            name: 'D-08 AC-F-002 missing repetition time',
+            body: {
+              ...twoVariantExerciseInput(),
+              'variants': [
+                Map.of(repsVariant)..remove('repetitionTimeSeconds'),
+              ],
+            },
+            field: 'variants[0].repetitionTimeSeconds',
+            constraint: null,
+          ),
+          (
+            name: 'AC-F-004 video link is not HTTPS',
+            body: {
+              ...ropeExerciseInput(),
+              'videoUrl': 'http://example.com/test/rope',
+            },
+            field: 'videoUrl',
+            constraint: null,
+          ),
+          (
+            name: 'AC-F-004 author page link is not HTTPS',
+            body: {
+              ...ropeExerciseInput(),
+              'videoAuthorName': '[TEST] Автор відео',
+              'authorPageUrl': 'ftp://example.com/test/author',
+            },
+            field: 'authorPageUrl',
+            constraint: null,
+          ),
+        ];
 
     for (final c in cases) {
       test('${c.name}: createExercise → 422 VALIDATION_FAILED', () async {
@@ -424,20 +439,27 @@ void main() {
       (video: false, author: false),
     ];
     for (final row in rows) {
-      test('BDD-036 D-07 AC-F-004 createExercise getExercise: video=${row.video ? 'yes' : 'no'} '
-          'author=${row.author ? 'yes' : 'no'} is saved; absent links are null', () async {
-        final input = {
-          ...ropeExerciseInput(),
-          'videoUrl': row.video ? 'https://example.com/test/rope-video' : null,
-          'videoAuthorName': row.author ? '[TEST] Автор відео' : null,
-          'authorPageUrl': row.author ? 'https://example.com/test/author' : null,
-        };
-        final created = await app.api.createExerciseOk(input);
-        final card = await app.api.getExerciseOk(created['id'].asString);
-        expect(card['videoUrl'], input['videoUrl']);
-        expect(card['videoAuthorName'], input['videoAuthorName']);
-        expect(card['authorPageUrl'], input['authorPageUrl']);
-      });
+      test(
+        'BDD-036 D-07 AC-F-004 createExercise getExercise: video=${row.video ? 'yes' : 'no'} '
+        'author=${row.author ? 'yes' : 'no'} is saved; absent links are null',
+        () async {
+          final input = {
+            ...ropeExerciseInput(),
+            'videoUrl': row.video
+                ? 'https://example.com/test/rope-video'
+                : null,
+            'videoAuthorName': row.author ? '[TEST] Автор відео' : null,
+            'authorPageUrl': row.author
+                ? 'https://example.com/test/author'
+                : null,
+          };
+          final created = await app.api.createExerciseOk(input);
+          final card = await app.api.getExerciseOk(created['id'].asString);
+          expect(card['videoUrl'], input['videoUrl']);
+          expect(card['videoAuthorName'], input['videoAuthorName']);
+          expect(card['authorPageUrl'], input['authorPageUrl']);
+        },
+      );
     }
   });
 
@@ -453,7 +475,8 @@ void main() {
 
     final cases = <({String name, Json variant})>[
       (
-        name: 'SRS §5.3 time mode: min = max = recommended = 1 for rounds and '
+        name:
+            'SRS §5.3 time mode: min = max = recommended = 1 for rounds and '
             'interval, 0 for rest (smallest allowed values)',
         variant: {
           ...timeVariant,
@@ -481,7 +504,8 @@ void main() {
         },
       ),
       (
-        name: 'SRS §5.3 D-08 repetitions mode: min = max = recommended = 1 for '
+        name:
+            'SRS §5.3 D-08 repetitions mode: min = max = recommended = 1 for '
             'sets and repetitions, 0 for rest, repetition time 1 s',
         variant: {
           ...repsVariant,
@@ -512,7 +536,10 @@ void main() {
         final res = await app.api.send('createExercise', body: input);
         expectStatus(res, 201);
         final created = res.body;
-        expect(Map.of(created['variants'].asJsonList.single)..remove('id'), c.variant);
+        expect(
+          Map.of(created['variants'].asJsonList.single)..remove('id'),
+          c.variant,
+        );
         expect(await app.api.getExerciseOk(created['id'].asString), created);
       });
     }

@@ -1,0 +1,16 @@
+doc line ///	833	37	lib/boxing_api.dart:1
+block doc /** */	0	0	-
+library; directive	37	37	lib/boxing_api.dart:2
+reference [Name]	160	32	lib/src/application/catalog_service.dart:20
+reference [Class.member]	4	3	lib/src/application/catalog_service.dart:42
+inline code `...`	277	34	lib/src/application/catalog_service.dart:67
+fenced code ```	0	0	-
+numbered list	5	1	lib/src/application/plan_generator.dart:5
+bullet list	12	3	lib/src/http/middleware.dart:21
+empty /// (paragraph break)	55	20	lib/src/application/catalog_service.dart:19
+markdown link [t](url)	0	0	-
+bold/italic **, _	0	0	-
+{@template}/{@macro}	0	0	-
+@nodoc	0	0	-
+heading #	0	0	-
+files total	37

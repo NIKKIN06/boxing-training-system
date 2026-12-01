@@ -74,17 +74,20 @@ void main() {
     expect(card['deprecated'], isTrue);
   });
 
-  test('BDD-035 D-06 AC-F-006 generatePlan: the generator does not propose E1', () async {
-    for (final seed in fixedSeeds) {
-      await app.restart(seed: seed);
-      final plan = await app.api.generateOk();
-      expect(
-        allItems(plan).map((i) => i['exerciseId']),
-        isNot(contains('ex-1')),
-        reason: 'seed $seed',
-      );
-    }
-  });
+  test(
+    'BDD-035 D-06 AC-F-006 generatePlan: the generator does not propose E1',
+    () async {
+      for (final seed in fixedSeeds) {
+        await app.restart(seed: seed);
+        final plan = await app.api.generateOk();
+        expect(
+          allItems(plan).map((i) => i['exerciseId']),
+          isNot(contains('ex-1')),
+          reason: 'seed $seed',
+        );
+      }
+    },
+  );
 
   test('BDD-035 D-06 NEG-16 AC-F-010 addOpenPlanItem: E1 cannot be added to a '
       'plan manually → 422 EXERCISE_DEPRECATED', () async {

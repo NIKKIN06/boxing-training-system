@@ -33,6 +33,11 @@ final class PlanGenerationService {
   /// operationId `generatePlan`: on success an open plan with `name: null`
   /// and `sourcePlanId: null` in memory (ADD-002 D-30, D-32); not saved
   /// automatically (D-17). On any failure no open plan is created.
+  ///
+  /// Throws [DomainError]: VALIDATION_FAILED (with details, checked before
+  /// the search); PLAN_GENERATION_IMPOSSIBLE (with reasons) or
+  /// GENERATION_SEARCH_LIMIT_REACHED from [PlanGenerator.generate];
+  /// GENERATION_FAILED for any other error of the generator.
   Future<OpenPlan> generatePlan(GenerationParameters parameters) async {
     // T-36, AC-F-005: parameters are checked before the search (BDD-006).
     final details = validateGenerationParameters(parameters);
@@ -120,6 +125,9 @@ final class PlanGenerationService {
 
   /// `CODE` or `CODE:stage` per reason, comma-separated.
   static String _reasonsForLog(DomainError error) => error.reasons
-      .map((r) => r.stage == null ? r.code.wire : '${r.code.wire}:${r.stage!.wire}')
+      .map(
+        (r) =>
+            r.stage == null ? r.code.wire : '${r.code.wire}:${r.stage!.wire}',
+      )
       .join(',');
 }

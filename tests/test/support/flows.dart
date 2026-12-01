@@ -241,10 +241,7 @@ extension Flows on ApiClient {
   }
 
   Future<Json> analyticsOk({String? from, String? to}) async {
-    final res = await send(
-      'getAnalytics',
-      query: {'from': ?from, 'to': ?to},
-    );
+    final res = await send('getAnalytics', query: {'from': ?from, 'to': ?to});
     expectStatus(res, 200);
     return res.body;
   }

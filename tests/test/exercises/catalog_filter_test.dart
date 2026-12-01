@@ -40,25 +40,41 @@ void main() {
         {'level': 'level-intermediate'},
         {'ex-1', 'ex-4', 'ex-6'},
       ),
-      ('intensity intensity-low', {'intensity': 'intensity-low'}, {'ex-1', 'ex-4'}),
+      (
+        'intensity intensity-low',
+        {'intensity': 'intensity-low'},
+        {'ex-1', 'ex-4'},
+      ),
       (
         'intensity intensity-high',
         {'intensity': 'intensity-high'},
         {'ex-2', 'ex-6', 'ex-7', 'ex-8'},
       ),
-      ('emphasis emphasis-endurance', {'emphasis': 'emphasis-endurance'}, {'ex-2', 'ex-7'}),
+      (
+        'emphasis emphasis-endurance',
+        {'emphasis': 'emphasis-endurance'},
+        {'ex-2', 'ex-7'},
+      ),
       (
         'loadCharacter special-physical',
         {'loadCharacter': 'special-physical'},
         {'ex-1', 'ex-2', 'ex-6', 'ex-7', 'ex-8'},
       ),
-      ('executionMeans means-pairs', {'executionMeans': 'means-pairs'}, {'ex-7'}),
+      (
+        'executionMeans means-pairs',
+        {'executionMeans': 'means-pairs'},
+        {'ex-7'},
+      ),
       (
         'executionMeans means-no-equipment',
         {'executionMeans': 'means-no-equipment'},
         {'ex-1', 'ex-3', 'ex-4', 'ex-8'},
       ),
-      ('equipment equipment-bag', {'equipment': 'equipment-bag'}, {'ex-2', 'ex-6'}),
+      (
+        'equipment equipment-bag',
+        {'equipment': 'equipment-bag'},
+        {'ex-2', 'ex-6'},
+      ),
       ('equipment equipment-pads', {'equipment': 'equipment-pads'}, {'ex-6'}),
     ];
     for (final (name, query, expected) in cases) {
@@ -69,47 +85,64 @@ void main() {
   });
 
   group('T-14 listExercises: «OR» within one attribute, «AND» across attributes', () {
-    test('AC-F-003 D-09 listExercises: two stages are combined by OR', () async {
-      expect(
-        await filter({
-          'stage': ['warm-up', 'cool-down'],
-        }),
-        {'ex-1', 'ex-3', 'ex-4', 'ex-8'},
-      );
-    });
+    test(
+      'AC-F-003 D-09 listExercises: two stages are combined by OR',
+      () async {
+        expect(
+          await filter({
+            'stage': ['warm-up', 'cool-down'],
+          }),
+          {'ex-1', 'ex-3', 'ex-4', 'ex-8'},
+        );
+      },
+    );
 
-    test('AC-F-003 D-09 listExercises: different attributes are combined by AND', () async {
-      expect(await filter({'stage': 'main', 'level': 'level-beginner'}), {'ex-2', 'ex-3'});
-      expect(
-        await filter({
-          'stage': 'main',
-          'intensity': 'intensity-high',
-          'emphasis': 'emphasis-endurance',
-        }),
-        {'ex-2', 'ex-7'},
-      );
-    });
+    test(
+      'AC-F-003 D-09 listExercises: different attributes are combined by AND',
+      () async {
+        expect(await filter({'stage': 'main', 'level': 'level-beginner'}), {
+          'ex-2',
+          'ex-3',
+        });
+        expect(
+          await filter({
+            'stage': 'main',
+            'intensity': 'intensity-high',
+            'emphasis': 'emphasis-endurance',
+          }),
+          {'ex-2', 'ex-7'},
+        );
+      },
+    );
 
-    test('BDD-037 D-09 D-34 AC-F-003 listExercises: levels «beginner» OR '
-        '«intermediate» give A, B and C; adding load character «ЗФП» leaves '
-        'only A; C with «not applicable» is not shown; no filters give all', () async {
-      // A = ex-3 (beginner, ЗФП), B = ex-6 (intermediate, СФП),
-      // C = ex-4 (beginner, not applicable) — T-57, stage 5 of lab 5.
-      final levels = ['level-beginner', 'level-intermediate'];
-      expect(await filter({'level': levels}), containsAll(['ex-3', 'ex-6', 'ex-4']));
-      expect(
-        await filter({'level': levels, 'loadCharacter': 'general-physical'}),
-        {'ex-3'},
-      );
-      expect(
-        await filter({'loadCharacter': ['general-physical', 'special-physical']}),
-        isNot(contains('ex-4')),
-      );
-      expect(
-        await filter({}),
-        catalog.activeExercises.map((e) => e['id']).toSet(),
-      );
-    });
+    test(
+      'BDD-037 D-09 D-34 AC-F-003 listExercises: levels «beginner» OR '
+      '«intermediate» give A, B and C; adding load character «ЗФП» leaves '
+      'only A; C with «not applicable» is not shown; no filters give all',
+      () async {
+        // A = ex-3 (beginner, ЗФП), B = ex-6 (intermediate, СФП),
+        // C = ex-4 (beginner, not applicable) — T-57, stage 5 of lab 5.
+        final levels = ['level-beginner', 'level-intermediate'];
+        expect(
+          await filter({'level': levels}),
+          containsAll(['ex-3', 'ex-6', 'ex-4']),
+        );
+        expect(
+          await filter({'level': levels, 'loadCharacter': 'general-physical'}),
+          {'ex-3'},
+        );
+        expect(
+          await filter({
+            'loadCharacter': ['general-physical', 'special-physical'],
+          }),
+          isNot(contains('ex-4')),
+        );
+        expect(
+          await filter({}),
+          catalog.activeExercises.map((e) => e['id']).toSet(),
+        );
+      },
+    );
 
     test('REV-004 D-09 D-34 AC-F-003 listExercises: filter loadCharacter '
         'not-applicable → 200 and an empty list', () async {
@@ -121,39 +154,48 @@ void main() {
       expect(res.body['items'], isEmpty);
     });
 
-    test('POS-02 AC-F-003 listExercises: no result → 200 and items []', () async {
-      final res = await app.api.send(
-        'listExercises',
-        query: {'stage': 'cool-down', 'type': 'combination'},
-      );
-      expectStatus(res, 200);
-      expect(res.body['items'], isEmpty);
-    });
+    test(
+      'POS-02 AC-F-003 listExercises: no result → 200 and items []',
+      () async {
+        final res = await app.api.send(
+          'listExercises',
+          query: {'stage': 'cool-down', 'type': 'combination'},
+        );
+        expectStatus(res, 200);
+        expect(res.body['items'], isEmpty);
+      },
+    );
 
-    test('POS-01 AC-F-003 listExercises: items have id, name, type and origin of '
-        'the catalog exercise', () async {
-      final res = await app.api.send(
-        'listExercises',
-        query: {'stage': 'warm-up', 'level': 'level-beginner'},
-      );
-      expectStatus(res, 200);
-      for (final item in res.body['items'].asJsonList) {
-        final source = catalog.exercise(item['id'].asString);
-        expect(item, {
-          'id': source['id'],
-          'name': source['name'],
-          'type': source['type'],
-          'origin': source['origin'],
-        });
-      }
-    });
+    test(
+      'POS-01 AC-F-003 listExercises: items have id, name, type and origin of '
+      'the catalog exercise',
+      () async {
+        final res = await app.api.send(
+          'listExercises',
+          query: {'stage': 'warm-up', 'level': 'level-beginner'},
+        );
+        expectStatus(res, 200);
+        for (final item in res.body['items'].asJsonList) {
+          final source = catalog.exercise(item['id'].asString);
+          expect(item, {
+            'id': source['id'],
+            'name': source['name'],
+            'type': source['type'],
+            'origin': source['origin'],
+          });
+        }
+      },
+    );
   });
 
   group('T-14 listExercises: execution means and equipment of one variant', () {
     test('BDD-004 AC-F-003 listExercises: ex-6 (pads without bag, bag without '
         'pads) is not found by means «pads» AND equipment «bag»', () async {
       expect(
-        await filter({'executionMeans': 'means-pads', 'equipment': 'equipment-bag'}),
+        await filter({
+          'executionMeans': 'means-pads',
+          'equipment': 'equipment-bag',
+        }),
         isNot(contains('ex-6')),
       );
     });
@@ -161,11 +203,17 @@ void main() {
     test('BDD-004 AC-F-003 listExercises: ex-6 is found when means and '
         'equipment belong to the same variant', () async {
       expect(
-        await filter({'executionMeans': 'means-pads', 'equipment': 'equipment-pads'}),
+        await filter({
+          'executionMeans': 'means-pads',
+          'equipment': 'equipment-pads',
+        }),
         {'ex-6'},
       );
       expect(
-        await filter({'executionMeans': 'means-apparatus', 'equipment': 'equipment-bag'}),
+        await filter({
+          'executionMeans': 'means-apparatus',
+          'equipment': 'equipment-bag',
+        }),
         {'ex-2', 'ex-6'},
       );
     });
@@ -209,14 +257,17 @@ void main() {
       'execution-means',
     ];
     for (final name in names) {
-      test('POS-08 getDictionary: $name has the values of the supplied data', () async {
-        final res = await app.api.send(
-          'getDictionary',
-          path: {'dictionaryName': name},
-        );
-        expectStatus(res, 200);
-        expect(res.body, catalog.dictionary(name));
-      });
+      test(
+        'POS-08 getDictionary: $name has the values of the supplied data',
+        () async {
+          final res = await app.api.send(
+            'getDictionary',
+            path: {'dictionaryName': name},
+          );
+          expectStatus(res, 200);
+          expect(res.body, catalog.dictionary(name));
+        },
+      );
     }
   });
 }

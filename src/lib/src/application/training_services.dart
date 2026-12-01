@@ -35,6 +35,9 @@ final class CurrentSessionService {
   /// saved or not, without saving it (D-17); `startedAt` and the local start
   /// date are fixed now; the executed plan is a working copy. Only one
   /// current session (AC-F-012 p. 4): its data are never overwritten.
+  ///
+  /// The session lives only in memory (D-18). Throws [DomainError]
+  /// SESSION_ALREADY_ACTIVE, OPEN_PLAN_NOT_FOUND or PLAN_EMPTY.
   Future<CurrentSession> startCurrentSession(String openPlanId) async {
     if (session.get() != null) {
       throw const DomainError(ErrorCode.sessionAlreadyActive);
@@ -60,10 +63,14 @@ final class CurrentSessionService {
   }
 
   /// operationId `getCurrentSession`; none after a restart (D-18).
+  ///
+  /// Throws [DomainError] NO_CURRENT_SESSION.
   Future<CurrentSession> getCurrentSession() async => _current();
 
   /// operationId `abortCurrentSession` (AC-F-013): the session is closed
   /// without a record; history, analytics and the saved plan do not change.
+  ///
+  /// Throws [DomainError] NO_CURRENT_SESSION.
   Future<void> abortCurrentSession() async {
     final current = _current();
     session.set(null);
@@ -73,6 +80,9 @@ final class CurrentSessionService {
   /// operationId `updateExecutedPlanItem` (T-45, D-19): actual values —
   /// integers ≥ 1 (rest ≥ 0), the variant limits do not apply; only fields of
   /// the variant mode.
+  ///
+  /// Throws [DomainError] NO_CURRENT_SESSION, NOT_FOUND (item) or
+  /// VALIDATION_FAILED (with details).
   Future<CurrentSession> updateExecutedPlanItem(
     String itemId,
     ParametersInput parameters,
@@ -101,6 +111,8 @@ final class CurrentSessionService {
 
   /// operationId `deleteExecutedPlanItem` (D-19): a full emptying is allowed
   /// (BDD-028); the open plan does not change.
+  ///
+  /// Throws [DomainError] NO_CURRENT_SESSION or NOT_FOUND (item).
   Future<CurrentSession> deleteExecutedPlanItem(String itemId) async {
     final current = _current();
     final lists = stageWorkingLists(current.executedPlan.stages);
@@ -150,6 +162,9 @@ final class CompletedTrainingService {
   /// start time, the executed plan and the note; afterwards there is no
   /// current session, so a repeated request gives 409 NO_CURRENT_SESSION and
   /// no duplicate. An empty executed plan or a failed write keeps the session.
+  ///
+  /// Throws [DomainError] NO_CURRENT_SESSION, EXECUTED_PLAN_EMPTY or
+  /// STORAGE_WRITE_FAILED.
   Future<CompletedTraining> completeTraining(String? note) async {
     final current = session.get();
     if (current == null) throw const DomainError(ErrorCode.noCurrentSession);
@@ -182,6 +197,8 @@ final class CompletedTrainingService {
 
   /// operationId `getCompletedTraining` (T-46, D-20): the stored read-only
   /// copy; catalog changes do not alter it (BDD-017).
+  ///
+  /// Throws [DomainError] NOT_FOUND for an unknown [trainingId].
   Future<CompletedTraining> getCompletedTraining(String trainingId) async {
     final record = await trainings.findById(trainingId);
     if (record == null) throw const DomainError(ErrorCode.notFound);
@@ -198,6 +215,11 @@ final class AnalyticsService {
 
   /// operationId `getAnalytics` (T-47): only completed trainings are counted
   /// (the current session is not, BDD-019); the day is the local start date.
+  ///
+  /// [from] and [to] are given together or not at all; without them the
+  /// period is today and the 29 previous days. Throws [DomainError]
+  /// INVALID_PERIOD (only one bound, or [from] after [to]) or
+  /// END_DATE_IN_FUTURE ([to] after today).
   Future<Analytics> getAnalytics({LocalDate? from, LocalDate? to}) async {
     final period = resolvePeriod(from, to, localDateOf(clock.now()));
     final records = await trainings.findByLocalStartDate(

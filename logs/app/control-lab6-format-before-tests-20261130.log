@@ -1,0 +1,25 @@
+Changed test/analytics/analytics_test.dart
+Changed test/completed_trainings/history_test.dart
+Changed test/contract/operation_coverage_test.dart
+Changed test/current_session/session_finish_test.dart
+Changed test/current_session/session_start_test.dart
+Changed test/exercises/catalog_filter_test.dart
+Changed test/exercises/catalog_initialization_test.dart
+Changed test/exercises/catalog_missing_exercise_test.dart
+Changed test/exercises/catalog_name_search_test.dart
+Changed test/exercises/catalog_version_test.dart
+Changed test/exercises/exercise_validation_test.dart
+Changed test/open_plans/manual_editing_test.dart
+Changed test/plan_generations/duration_test.dart
+Changed test/plan_generations/generation_parameters_test.dart
+Changed test/plan_generations/selection_structure_test.dart
+Changed test/plan_generations/tolerance_impossibility_test.dart
+Changed test/storage/storage_test.dart
+Changed test/support/contract.dart
+Changed test/support/flows.dart
+Changed test/support/json.dart
+Changed test/support/plan_properties.dart
+Changed test/support/test_app.dart
+Changed test/training_plans/save_reopen_test.dart
+Formatted 25 files (23 changed) in 0.08 seconds.
+exit=1

@@ -46,6 +46,7 @@ Future<T> _write<T>(String operation, Future<T> Function() body) async {
 /// Key of the installed catalog version in `catalog_meta`.
 const String catalogVersionKey = 'catalogVersion';
 
+/// [ExerciseRepository] over the `exercises` and `catalog_meta` tables.
 final class DriftExerciseRepository implements ExerciseRepository {
   DriftExerciseRepository(this.db);
 
@@ -138,24 +139,25 @@ final class DriftExerciseRepository implements ExerciseRepository {
     });
   });
 
-  static ExercisesCompanion _toCompanion(Exercise e) =>
-      ExercisesCompanion.insert(
-        id: e.id,
-        name: e.name,
-        description: e.description,
-        origin: e.origin.wire,
-        type: e.type.wire,
-        allowedStagesJson: jsonEncode([for (final s in e.allowedStages) s.wire]),
-        allowedLevelsJson: jsonEncode(e.allowedLevels),
-        allowedIntensitiesJson: jsonEncode(e.allowedIntensities),
-        emphasesJson: jsonEncode(e.emphases),
-        loadCharacter: e.loadCharacter.wire,
-        variantsJson: jsonEncode([for (final v in e.variants) variantToJson(v)]),
-        videoUrl: Value(e.videoUrl),
-        videoAuthorName: Value(e.videoAuthorName),
-        authorPageUrl: Value(e.authorPageUrl),
-        deprecated: e.deprecated,
-      );
+  static ExercisesCompanion _toCompanion(
+    Exercise e,
+  ) => ExercisesCompanion.insert(
+    id: e.id,
+    name: e.name,
+    description: e.description,
+    origin: e.origin.wire,
+    type: e.type.wire,
+    allowedStagesJson: jsonEncode([for (final s in e.allowedStages) s.wire]),
+    allowedLevelsJson: jsonEncode(e.allowedLevels),
+    allowedIntensitiesJson: jsonEncode(e.allowedIntensities),
+    emphasesJson: jsonEncode(e.emphases),
+    loadCharacter: e.loadCharacter.wire,
+    variantsJson: jsonEncode([for (final v in e.variants) variantToJson(v)]),
+    videoUrl: Value(e.videoUrl),
+    videoAuthorName: Value(e.videoAuthorName),
+    authorPageUrl: Value(e.authorPageUrl),
+    deprecated: e.deprecated,
+  );
 
   static Exercise _fromRow(ExerciseRow row) => exerciseFromJson({
     'id': row.id,
@@ -176,6 +178,8 @@ final class DriftExerciseRepository implements ExerciseRepository {
   });
 }
 
+/// [TrainingPlanRepository] over the `training_plans` table; generation
+/// parameters, stages and warnings are stored as JSON copies (SRS §4.5).
 final class DriftTrainingPlanRepository implements TrainingPlanRepository {
   DriftTrainingPlanRepository(this.db);
 
@@ -258,6 +262,8 @@ final class DriftTrainingPlanRepository implements TrainingPlanRepository {
   }
 }
 
+/// [CompletedTrainingRepository] over the `completed_trainings` table; the
+/// executed plan is stored as a JSON copy (SRS §4.5).
 final class DriftCompletedTrainingRepository
     implements CompletedTrainingRepository {
   DriftCompletedTrainingRepository(this.db);

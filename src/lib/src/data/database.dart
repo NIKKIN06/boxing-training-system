@@ -98,6 +98,10 @@ class CompletedTrainings extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Drift database of the four tables; the SQLite connection is given as the
+/// executor (a file or an in-memory database, see `AppConfig`).
+///
+/// Schema version 1; no migrations are defined yet.
 @DriftDatabase(
   tables: [Exercises, CatalogMeta, TrainingPlans, CompletedTrainings],
 )

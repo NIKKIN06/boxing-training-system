@@ -14,7 +14,11 @@ import 'test_app.dart';
 void expectSelectionRules(Json plan, CatalogData catalog, Json params) {
   expect(stagesOf(plan), stageOrder, reason: 'stage order §5.2');
   for (final stage in stageOrder) {
-    expect(stageItems(plan, stage), isNotEmpty, reason: '$stage is empty (D-12)');
+    expect(
+      stageItems(plan, stage),
+      isNotEmpty,
+      reason: '$stage is empty (D-12)',
+    );
   }
   final seen = <String>{};
   for (final stage in stageOrder) {
@@ -31,7 +35,11 @@ void expectSelectionRules(Json plan, CatalogData catalog, Json params) {
       expect(item['exerciseName'], source['name'], reason: why);
       expect(variant, sourceVariant, reason: '$why variant copy');
       expect(source['allowedStages'], contains(stage), reason: '$why rule 1');
-      expect(source['allowedLevels'], contains(params['level']), reason: '$why rule 2');
+      expect(
+        source['allowedLevels'],
+        contains(params['level']),
+        reason: '$why rule 2',
+      );
       expect(
         source['allowedIntensities'],
         contains(params['intensity']),
@@ -43,10 +51,18 @@ void expectSelectionRules(Json plan, CatalogData catalog, Json params) {
         reason: '$why rule 4',
       );
       if (stage == 'main') {
-        expect(source['emphases'], contains(params['emphasis']), reason: '$why rule 5');
+        expect(
+          source['emphases'],
+          contains(params['emphasis']),
+          reason: '$why rule 5',
+        );
       }
       expect(source['deprecated'], isFalse, reason: '$why rule 6 (D-06)');
-      expect(seen.add('$exerciseId/${variant['id']}'), isTrue, reason: '$why repeated');
+      expect(
+        seen.add('$exerciseId/${variant['id']}'),
+        isTrue,
+        reason: '$why repeated',
+      );
       expectParametersWithinVariant(item, why);
     }
   }
@@ -69,6 +85,10 @@ void expectParametersWithinVariant(Json item, String why) {
     );
   }
   if (v['mode'] == 'repetitions') {
-    expect(p['repetitionTimeSeconds'], v['repetitionTimeSeconds'], reason: '$why e');
+    expect(
+      p['repetitionTimeSeconds'],
+      v['repetitionTimeSeconds'],
+      reason: '$why e',
+    );
   }
 }

@@ -3,21 +3,27 @@
 ///
 /// Used for trusted data only: the supplied catalog resource (T-57) and
 /// stored copies. Requests are decoded with validation by the HTTP layer.
-/// A malformed value throws [FormatException].
+/// A malformed value throws [FormatException] (a non-object, a non-array or
+/// an unknown enumeration value) or [TypeError] (a missing field or a field
+/// of another type).
 library;
 
 import 'catalog.dart';
 import 'enums.dart';
 import 'exercise.dart';
 
+/// A decoded JSON object.
 typedef JsonMap = Map<String, Object?>;
 
+/// Schemas `CountRange` / `IntervalRange` / `RestRange`.
 JsonMap rangeToJson(ParameterRange range) => {
   'min': range.min,
   'max': range.max,
   'recommended': range.recommended,
 };
 
+/// Fields of schema `TimeVariantFields` or `RepetitionsVariantFields`: only
+/// the parameters of the mode of [fields].
 JsonMap variantFieldsToJson(VariantFields fields) => {
   'executionMeans': fields.executionMeans,
   'equipment': fields.equipment,
@@ -37,11 +43,13 @@ JsonMap variantFieldsToJson(VariantFields fields) => {
   },
 };
 
+/// Schema `Variant`: the id and the fields of its mode.
 JsonMap variantToJson(Variant variant) => {
   'id': variant.id,
   ...variantFieldsToJson(variant.fields),
 };
 
+/// Schema `Exercise`; absent video fields are written as `null`.
 JsonMap exerciseToJson(Exercise e) => {
   'id': e.id,
   'name': e.name,
@@ -60,6 +68,7 @@ JsonMap exerciseToJson(Exercise e) => {
   'deprecated': e.deprecated,
 };
 
+/// Schema `Dictionary`.
 JsonMap dictionaryToJson(Dictionary d) => {
   'dictionary': d.name.wire,
   'values': [
@@ -94,6 +103,7 @@ ParameterRange _range(Object? raw) {
   );
 }
 
+/// Inverse of [variantFieldsToJson]; the class is chosen by `mode`.
 VariantFields variantFieldsFromJson(JsonMap m) {
   final mode = enumFromJson(ExecutionMode.values, m['mode']);
   final means = m['executionMeans']! as String;
@@ -117,11 +127,13 @@ VariantFields variantFieldsFromJson(JsonMap m) {
   };
 }
 
+/// Inverse of [variantToJson].
 Variant variantFromJson(Object? raw) {
   final m = _map(raw);
   return Variant(id: m['id']! as String, fields: variantFieldsFromJson(m));
 }
 
+/// Inverse of [exerciseToJson]; `deprecated` is required.
 Exercise exerciseFromJson(Object? raw) {
   final m = _map(raw);
   return Exercise(
@@ -131,13 +143,16 @@ Exercise exerciseFromJson(Object? raw) {
     origin: enumFromJson(Origin.values, m['origin']),
     type: enumFromJson(ExerciseType.values, m['type']),
     allowedStages: [
-      for (final s in _strings(m['allowedStages'])) enumFromJson(Stage.values, s),
+      for (final s in _strings(m['allowedStages']))
+        enumFromJson(Stage.values, s),
     ],
     allowedLevels: _strings(m['allowedLevels']),
     allowedIntensities: _strings(m['allowedIntensities']),
     emphases: _strings(m['emphases']),
     loadCharacter: enumFromJson(LoadCharacter.values, m['loadCharacter']),
-    variants: [for (final v in m['variants']! as List<Object?>) variantFromJson(v)],
+    variants: [
+      for (final v in m['variants']! as List<Object?>) variantFromJson(v),
+    ],
     videoUrl: m['videoUrl'] as String?,
     videoAuthorName: m['videoAuthorName'] as String?,
     authorPageUrl: m['authorPageUrl'] as String?,
@@ -145,6 +160,7 @@ Exercise exerciseFromJson(Object? raw) {
   );
 }
 
+/// Inverse of [dictionaryToJson].
 Dictionary dictionaryFromJson(Object? raw) {
   final m = _map(raw);
   return Dictionary(
