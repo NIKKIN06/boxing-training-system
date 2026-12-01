@@ -1,0 +1,107 @@
+$ dart run bin/server.dart  (background)
+--- stdout of server:
+2026-11-30T20:21:16.774025Z INFO server: starting pid=7789 logFile=../logs/app/api-20261130-222116.log
+2026-11-30T20:21:16.793808Z INFO app: app composed operations=27 database=.data/boxing_api.sqlite catalog=assets/catalog/test-catalog.json
+2026-11-30T20:21:17.161067Z INFO catalog: catalog installed version=test-1 previous=- placeholder=true initial=8 markedDeprecated=[]
+2026-11-30T20:21:17.167272Z INFO server: listening host=127.0.0.1 port=8080
+$ curl -s -w "
+%{http_code}
+" http://127.0.0.1:8080/dictionaries/training-levels
+{"dictionary":"training-levels","values":[{"id":"level-beginner","name":"[TEST] Початковий"},{"id":"level-intermediate","name":"[TEST] Середній"},{"id":"level-advanced","name":"[TEST] Високий"}]}
+200
+$ lsof -iTCP:8080 -sTCP:LISTEN
+COMMAND  PID    USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+dartvm  7789 nikitan    9u  IPv4 0x6aeac25eb84eaa5e      0t0  TCP 127.0.0.1:8080 (LISTEN)
+$ kill -INT (Ctrl+C equivalent)
+dart run exit=0
+--- after stop:
+port 8080 free
+--- server stdout tail:
+2026-11-30T20:21:17.161067Z INFO catalog: catalog installed version=test-1 previous=- placeholder=true initial=8 markedDeprecated=[]
+2026-11-30T20:21:17.167272Z INFO server: listening host=127.0.0.1 port=8080
+2026-11-30T20:21:17.258539Z INFO http: request method=GET operationId=getDictionary status=200 durationMs=3
+2026-11-30T20:21:17.357789Z INFO server: stopping signal=SIGINT
+2026-11-30T20:21:17.362157Z INFO server: stopped
+--- files:
+../logs/app:
+total 23432
+drwxr-xr-x@ 74 nikitan  wheel    2368 Nov 30 22:21 .
+drwxr-xr-x@ 20 nikitan  wheel     640 Nov 30 22:20 ..
+-rw-r--r--@  1 nikitan  wheel     166 Nov 30 22:20 .gitignore
+-rw-r--r--@  1 nikitan  wheel     672 Nov 30 22:21 api-20261130-222116.log
+-rw-r--r--@  1 nikitan  wheel    7524 Nov 30 22:20 contract-prism-20261114.log
+-rw-r--r--@  1 nikitan  wheel    1637 Nov 30 22:20 control-T-10-20261113.log
+-rw-r--r--@  1 nikitan  wheel    1277 Nov 30 22:20 control-T-32-20261113.log
+-rw-r--r--@  1 nikitan  wheel  385786 Nov 30 22:20 control-green-g1-20261113.jsonl
+-rw-r--r--@  1 nikitan  wheel  197907 Nov 30 22:20 control-green-g1-20261113.log
+-rw-r--r--@  1 nikitan  wheel  355814 Nov 30 22:20 control-green-g2-20261113.jsonl
+-rw-r--r--@  1 nikitan  wheel  244315 Nov 30 22:20 control-green-g2-20261113.log
+-rw-r--r--@  1 nikitan  wheel  301315 Nov 30 22:20 control-green-g3-20261113.jsonl
+-rw-r--r--@  1 nikitan  wheel  316385 Nov 30 22:20 control-green-g3-20261113.log
+-rw-r--r--@  1 nikitan  wheel  265296 Nov 30 22:20 control-green-g4-20261113.jsonl
+-rw-r--r--@  1 nikitan  wheel  364371 Nov 30 22:20 control-green-g4-20261113.log
+-rw-r--r--@  1 nikitan  wheel  255576 Nov 30 22:20 control-green-g5-20261113.jsonl
+-rw-r--r--@  1 nikitan  wheel  369522 Nov 30 22:20 control-green-g5-20261113.log
+-rw-r--r--@  1 nikitan  wheel  256869 Nov 30 22:20 control-green-logfix-20261113.jsonl
+-rw-r--r--@  1 nikitan  wheel  370603 Nov 30 22:20 control-green-logfix-20261113.log
+-rw-r--r--@  1 nikitan  wheel  256771 Nov 30 22:20 control-green-refactor-20261114.jsonl
+-rw-r--r--@  1 nikitan  wheel  370717 Nov 30 22:20 control-green-refactor-20261114.log
+-rw-r--r--@  1 nikitan  wheel  271140 Nov 30 22:20 control-green-t69-20261114.jsonl
+-rw-r--r--@  1 nikitan  wheel  392519 Nov 30 22:20 control-green-t69-20261114.log
+-rw-r--r--@  1 nikitan  wheel  271117 Nov 30 22:20 control-green-t69-refactor-20261114.jsonl
+-rw-r--r--@  1 nikitan  wheel  392527 Nov 30 22:20 control-green-t69-refactor-20261114.log
+-rw-r--r--@  1 nikitan  wheel  256769 Nov 30 22:20 control-green-tg012-20261113.jsonl
+-rw-r--r--@  1 nikitan  wheel  370606 Nov 30 22:20 control-green-tg012-20261113.log
+-rw-r--r--@  1 nikitan  wheel  271345 Nov 30 22:20 control-lab6-after-format-20261130.jsonl
+-rw-r--r--@  1 nikitan  wheel  392534 Nov 30 22:20 control-lab6-after-format-20261130.log
+-rw-r--r--@  1 nikitan  wheel  271193 Nov 30 22:20 control-lab6-after-lints-20261130.jsonl
+-rw-r--r--@  1 nikitan  wheel  392524 Nov 30 22:20 control-lab6-after-lints-20261130.log
+-rw-r--r--@  1 nikitan  wheel      41 Nov 30 22:20 control-lab6-analyze-after-lints-src-20261130.log
+-rw-r--r--@  1 nikitan  wheel      43 Nov 30 22:20 control-lab6-analyze-after-lints-tests-20261130.log
+-rw-r--r--@  1 nikitan  wheel      41 Nov 30 22:20 control-lab6-analyze-before-src-20261130.log
+-rw-r--r--@  1 nikitan  wheel      43 Nov 30 22:20 control-lab6-analyze-before-tests-20261130.log
+-rw-r--r--@  1 nikitan  wheel  392541 Nov 30 22:20 control-lab6-baseline-20261130.log
+-rw-r--r--@  1 nikitan  wheel  271276 Nov 30 22:20 control-lab6-before-format-20261130.jsonl
+-rw-r--r--@  1 nikitan  wheel     129 Nov 30 22:20 control-lab6-compare-format-20261130.log
+-rw-r--r--@  1 nikitan  wheel     129 Nov 30 22:20 control-lab6-compare-lints-20261130.log
+-rw-r--r--@  1 nikitan  wheel     440 Nov 30 22:20 control-lab6-dartdoc-20261130.log
+-rw-r--r--@  1 nikitan  wheel      34 Nov 30 22:20 control-lab6-docs-analyze-src-20261130.log
+-rw-r--r--@  1 nikitan  wheel   56826 Nov 30 22:20 control-lab6-docs-api-docs-after-20261130.log
+-rw-r--r--@  1 nikitan  wheel   70699 Nov 30 22:20 control-lab6-docs-api-docs-before-20261130.log
+-rw-r--r--@  1 nikitan  wheel   27533 Nov 30 22:20 control-lab6-docs-api-docs-classified-20261130.log
+-rw-r--r--@  1 nikitan  wheel      64 Nov 30 22:20 control-lab6-docs-comment-only-diff-20261130.log
+-rw-r--r--@  1 nikitan  wheel     129 Nov 30 22:20 control-lab6-docs-compare-20261130.log
+-rw-r--r--@  1 nikitan  wheel     655 Nov 30 22:20 control-lab6-docs-constructs-20261130.log
+-rw-r--r--@  1 nikitan  wheel      48 Nov 30 22:20 control-lab6-docs-format-src-20261130.log
+-rw-r--r--@  1 nikitan  wheel  271205 Nov 30 22:20 control-lab6-docs-tests-20261130.jsonl
+-rw-r--r--@  1 nikitan  wheel  392528 Nov 30 22:20 control-lab6-docs-tests-20261130.log
+-rw-r--r--@  1 nikitan  wheel   85159 Nov 30 22:20 control-lab6-experiment-effective-dart-rules-src-20261130.log
+-rw-r--r--@  1 nikitan  wheel      55 Nov 30 22:20 control-lab6-format-after-lints-src-20261130.log
+-rw-r--r--@  1 nikitan  wheel      55 Nov 30 22:20 control-lab6-format-after-lints-tests-20261130.log
+-rw-r--r--@  1 nikitan  wheel     723 Nov 30 22:20 control-lab6-format-before-src-20261130.log
+-rw-r--r--@  1 nikitan  wheel    1173 Nov 30 22:20 control-lab6-format-before-tests-20261130.log
+-rw-r--r--@  1 nikitan  wheel    2476 Nov 30 22:20 control-lab6-glossary-counts-20261130.log
+-rw-r--r--@  1 nikitan  wheel   24696 Nov 30 22:20 control-lab6-glossary-ids-20261130.log
+-rw-r--r--@  1 nikitan  wheel  386592 Nov 30 22:20 control-red-20261113.jsonl
+-rw-r--r--@  1 nikitan  wheel  128111 Nov 30 22:20 control-red-20261113.log
+-rw-r--r--@  1 nikitan  wheel  431875 Nov 30 22:20 control-red-20261113b.jsonl
+-rw-r--r--@  1 nikitan  wheel  141012 Nov 30 22:20 control-red-20261113b.log
+-rw-r--r--@  1 nikitan  wheel     956 Nov 30 22:20 control-red-d06-20261113.log
+-rw-r--r--@  1 nikitan  wheel  104865 Nov 30 22:20 control-red-g1-20261113.jsonl
+-rw-r--r--@  1 nikitan  wheel   37095 Nov 30 22:20 control-red-g1-20261113.log
+-rw-r--r--@  1 nikitan  wheel  123957 Nov 30 22:20 control-red-g2-20261113.jsonl
+-rw-r--r--@  1 nikitan  wheel   45077 Nov 30 22:20 control-red-g2-20261113.log
+-rw-r--r--@  1 nikitan  wheel  116099 Nov 30 22:20 control-red-g3-20261113.jsonl
+-rw-r--r--@  1 nikitan  wheel   78188 Nov 30 22:20 control-red-g3-20261113.log
+-rw-r--r--@  1 nikitan  wheel   78638 Nov 30 22:20 control-red-g4-20261113.jsonl
+-rw-r--r--@  1 nikitan  wheel  108379 Nov 30 22:20 control-red-g4-20261113.log
+-rw-r--r--@  1 nikitan  wheel   56611 Nov 30 22:20 control-red-g5-20261113.jsonl
+-rw-r--r--@  1 nikitan  wheel   97455 Nov 30 22:20 control-red-g5-20261113.log
+-rw-r--r--@  1 nikitan  wheel  283741 Nov 30 22:20 control-red-t69-20261114.jsonl
+-rw-r--r--@  1 nikitan  wheel  390886 Nov 30 22:20 control-red-t69-20261114.log
+
+.data:
+total 88
+drwxr-xr-x@  3 nikitan  wheel     96 Nov 30 22:21 .
+drwxr-xr-x@ 13 nikitan  wheel    416 Nov 30 22:21 ..
+-rw-r--r--@  1 nikitan  wheel  45056 Nov 30 22:21 boxing_api.sqlite

@@ -1,0 +1,55 @@
+$ grep -n "sdk:" src/pubspec.yaml tests/pubspec.yaml
+tests/pubspec.yaml:10:  sdk: 3.14.0
+src/pubspec.yaml:10:  sdk: 3.14.0
+$ git ls-files | grep -E "pubspec.lock|database.g.dart"
+src/lib/src/data/database.g.dart
+src/pubspec.lock
+tests/pubspec.lock
+$ grep -n "boxing_api" -A1 tests/pubspec.yaml
+1:name: boxing_api_tests
+2-description: >-
+--
+13:  boxing_api:
+14-    path: ../src
+$ cat tests/dart_test.yaml (non-comment)
+concurrency: 1
+$ ls -d paths from README "Документація"
+exists: spec/openapi.yaml
+exists: docs/api-reference/code/index.html
+exists: docs/user-guide.md
+exists: spec/srs.md
+exists: spec/addenda
+exists: spec/acceptance.feature
+exists: spec/traceability.md
+exists: src/bin/server.dart
+exists: src/assets/catalog/test-catalog.json
+exists: src/lib/src/config/app_config.dart
+$ head spec/openapi.yaml version
+4:  version: 1.1.0
+$ ls spec/addenda
+ADD-001.md
+ADD-002.md
+ADD-003.md
+$ README directories (Структура)
+dir: spec
+dir: tests
+dir: src
+dir: docs
+dir: logs
+$ --host option (README: host not configurable)
+Invalid arguments: Unknown option (--host=0.0.0.0)
+exit=64
+$ grep AppConfig defaults
+3:/// The server listens only on 127.0.0.1; the host is not configurable. Port 4010
+10:/// The host is always [host]. With `--db=:memory:` ([inMemoryDatabase]) data
+17:    this.port = defaultPort,
+28:    var port = defaultPort;
+69:  static const String host = '127.0.0.1';
+70:  static const int defaultPort = 8080;
+74:  static const String defaultDatabasePath = '.data/boxing_api.sqlite';
+75:  static const String defaultCatalogPath = 'assets/catalog/test-catalog.json';
+78:  static const String defaultLogDirectory = '../logs/app';
+$ srs version
+8:| Версія | 1.2 |
+9:| Статус | Внесено затверджений адендум ADD-003 (SPEC-ADDENDUM-GATE GO 14.11.2026, `logs/spec-addendum-gate.md`); редакцію 1.1 затверджено людиною 12.11.2026 (SPEC-GATE v1.1 GO) |
+20:| Версія | Дата | Зміни |

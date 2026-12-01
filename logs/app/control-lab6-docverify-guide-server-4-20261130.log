@@ -1,0 +1,7 @@
+2026-11-30T20:27:35.498508Z INFO server: starting pid=11346 logFile=../logs/app/api-guide4.log
+2026-11-30T20:27:35.518055Z INFO app: app composed operations=27 database=.data/boxing_api.sqlite catalog=assets/catalog/test-catalog.json
+2026-11-30T20:27:35.862339Z INFO catalog: catalog up to date version=test-1 placeholder=true
+2026-11-30T20:27:35.870238Z INFO server: listening host=127.0.0.1 port=8080
+2026-11-30T20:27:40.194784Z INFO http: request method=GET operationId=getCompletedTraining status=200 durationMs=13
+2026-11-30T20:27:40.241435Z INFO server: stopping signal=SIGINT
+2026-11-30T20:27:40.247318Z INFO server: stopped

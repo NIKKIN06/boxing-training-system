@@ -1,0 +1,301 @@
+
+=== A. Spec vs routes: counts and equality
+[OK ] operations in spec/openapi.yaml -- 27
+[OK ] routes registered in routes.dart (route(...) calls) -- 27
+[OK ] entries of operationIds const in routes.dart -- 27
+[OK ] spec operations == routes == operationIds
+[OK ] (method, path, operationId) sets identical -- only spec: []; only code: []
+[OK ] operationIds const == set of spec operationIds
+[OK ] operationIds const order == spec order
+[OK ] ErrorCode enum (code) == Error.code enum (spec) -- only code: []; only spec: []
+ErrorCode count: 22
+
+=== B. Operations named in docs (camelCase operationId candidates)
+README.md: operationId mentions: 0 distinct -> []
+README.md: operations of spec NOT mentioned: ['abortCurrentSession', 'addOpenPlanItem', 'completeTraining', 'createExercise', 'deleteExecutedPlanItem', 'deleteOpenPlanItem', 'deleteTrainingPlan', 'generatePlan', 'getAnalytics', 'getCompletedTraining', 'getCurrentSession', 'getDictionary', 'getExercise', 'getOpenPlan', 'getTrainingPlan', 'listCompletedTrainings', 'listExercises', 'listTrainingPlans', 'openSavedPlan', 'overwriteTrainingPlan', 'renameOpenPlan', 'replaceOpenPlanItem', 'saveNewTrainingPlan', 'startCurrentSession', 'updateExecutedPlanItem', 'updateExercise', 'updateOpenPlanItem']
+docs/user-guide.md: operationId mentions: 27 distinct -> ['abortCurrentSession', 'addOpenPlanItem', 'completeTraining', 'createExercise', 'deleteExecutedPlanItem', 'deleteOpenPlanItem', 'deleteTrainingPlan', 'generatePlan', 'getAnalytics', 'getCompletedTraining', 'getCurrentSession', 'getDictionary', 'getExercise', 'getOpenPlan', 'getTrainingPlan', 'listCompletedTrainings', 'listExercises', 'listTrainingPlans', 'openSavedPlan', 'overwriteTrainingPlan', 'renameOpenPlan', 'replaceOpenPlanItem', 'saveNewTrainingPlan', 'startCurrentSession', 'updateExecutedPlanItem', 'updateExercise', 'updateOpenPlanItem']
+[OK ] docs/user-guide.md: `authorPageUrl` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `completedTrainingCount` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `dailyCounts` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `estimatedDurationSeconds` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `executedPlan` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `exerciseFrequencies` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `exerciseId` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `itemId` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `localStartDate` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `modifiedAt` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `nameContains` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `openPlanId` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `planId` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `sourcePlanId` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `startedAt` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `targetDuration` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `targetDurationSeconds` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `trainingCount` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `trainingId` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `variantId` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `videoAuthorName` (camelCase, not an operationId) exists as field/param/enum in spec
+[OK ] docs/user-guide.md: `videoUrl` (camelCase, not an operationId) exists as field/param/enum in spec
+docs/user-guide.md: operations of spec NOT mentioned: []
+
+=== C. Paths and methods in docs vs spec and routes
+[OK ] docs/user-guide.md: /analytics -> spec /analytics; in routes.dart
+[OK ] docs/user-guide.md: GET /analytics -> spec /analytics; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: /completed-trainings -> spec /completed-trainings; in routes.dart
+[OK ] docs/user-guide.md: GET /completed-trainings -> spec /completed-trainings; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: POST /completed-trainings -> spec /completed-trainings; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: GET /completed-trainings/$TRAINING_ID -> spec /completed-trainings/{trainingId}; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: /current-session -> spec /current-session; in routes.dart
+[OK ] docs/user-guide.md: DELETE /current-session -> spec /current-session; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: GET /current-session -> spec /current-session; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: POST /current-session -> spec /current-session; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: PATCH /current-session/executed-plan/items/$EXEC_ITEM_ID -> spec /current-session/executed-plan/items/{itemId}; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: GET /dictionaries/training-levels -> spec /dictionaries/{dictionaryName}; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: /exercises -> spec /exercises; in routes.dart
+[OK ] docs/user-guide.md: GET /exercises -> spec /exercises; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: POST /exercises -> spec /exercises; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: GET /exercises/$EX_ID -> spec /exercises/{exerciseId}; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: PUT /exercises/{exerciseId} -> spec /exercises/{exerciseId}; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: /open-plans -> spec /open-plans; in routes.dart
+[OK ] docs/user-guide.md: POST /open-plans -> spec /open-plans; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: GET /open-plans/$OPEN_ID -> spec /open-plans/{openPlanId}; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: PATCH /open-plans/$OPEN_ID -> spec /open-plans/{openPlanId}; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: POST /open-plans/$OPEN_ID/items -> spec /open-plans/{openPlanId}/items; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: PATCH /open-plans/$OPEN_ID/items/$ITEM_ID -> spec /open-plans/{openPlanId}/items/{itemId}; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: POST /plan-generations -> spec /plan-generations; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: /training-plans -> spec /training-plans; in routes.dart
+[OK ] docs/user-guide.md: GET /training-plans -> spec /training-plans; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: POST /training-plans -> spec /training-plans; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: GET /training-plans/$PLAN_ID -> spec /training-plans/{planId}; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: DELETE /training-plans/{planId} -> spec /training-plans/{planId}; in routes.dart -- spec=True code=True
+[OK ] docs/user-guide.md: PUT /training-plans/{planId} -> spec /training-plans/{planId}; in routes.dart -- spec=True code=True
+
+=== D. Error codes in docs (UPPER_SNAKE tokens in backticks)
+[N/A] README.md: `HHMMSS` is not an error code (placeholder / HTTP method / file name / format mask)
+[N/A] README.md: `YYYYMMDD` is not an error code (placeholder / HTTP method / file name / format mask)
+[OK ] docs/user-guide.md: `BAD_REQUEST` known -> Error.code (spec), ErrorCode (code)
+[N/A] docs/user-guide.md: `DELETE` is not an error code (placeholder / HTTP method / file name / format mask)
+[OK ] docs/user-guide.md: `END_DATE_IN_FUTURE` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `EXECUTED_PLAN_EMPTY` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `EXERCISE_DEPRECATED` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `EXERCISE_NOT_FOUND` known -> Error.code (spec), ErrorCode (code)
+[N/A] docs/user-guide.md: `EX_ID` is not an error code (placeholder / HTTP method / file name / format mask)
+[OK ] docs/user-guide.md: `FILTER_MISMATCH` known -> PlanWarning.code (spec)
+[OK ] docs/user-guide.md: `GENERATION_FAILED` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `GENERATION_SEARCH_LIMIT_REACHED` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `INITIAL_EXERCISE_READ_ONLY` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `INVALID_PERIOD` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `MINIMUM` known -> ErrorDetail.constraint (spec examples), Constraint (code)
+[OK ] docs/user-guide.md: `MIN_LENGTH` known -> Constraint (code)
+[OK ] docs/user-guide.md: `NOT_AFTER_TO` known -> ErrorDetail.constraint (spec examples), Constraint (code)
+[OK ] docs/user-guide.md: `NOT_AFTER_TODAY` known -> ErrorDetail.constraint (spec examples), Constraint (code)
+[OK ] docs/user-guide.md: `NOT_FOUND` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `NO_CURRENT_SESSION` known -> Error.code (spec), ErrorCode (code)
+[N/A] docs/user-guide.md: `OPEN_ID` is not an error code (placeholder / HTTP method / file name / format mask)
+[OK ] docs/user-guide.md: `OPEN_PLAN_ALREADY_SAVED` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `OPEN_PLAN_NOT_FOUND` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `OPEN_PLAN_SOURCE_MISMATCH` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `PLAN_EMPTY` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `PLAN_GENERATION_IMPOSSIBLE` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `PLAN_NOT_FOUND` known -> Error.code (spec), ErrorCode (code)
+[N/A] docs/user-guide.md: `README` is not an error code (placeholder / HTTP method / file name / format mask)
+[OK ] docs/user-guide.md: `REQUIRED_WITH_FROM` known -> ErrorDetail.constraint (spec examples), Constraint (code)
+[OK ] docs/user-guide.md: `SESSION_ALREADY_ACTIVE` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `STORAGE_WRITE_FAILED` known -> Error.code (spec), ErrorCode (code)
+[N/A] docs/user-guide.md: `TEST` is not an error code (placeholder / HTTP method / file name / format mask)
+[OK ] docs/user-guide.md: `TOTAL_GREATER_THAN_ZERO` known -> ErrorDetail.constraint (spec examples), Constraint (code)
+[OK ] docs/user-guide.md: `UNKNOWN_DICTIONARY_VALUE` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `VALIDATION_FAILED` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `VARIANT_NOT_FOUND` known -> Error.code (spec), ErrorCode (code)
+[OK ] docs/user-guide.md: `WITHIN_VARIANT_RANGE` known -> ErrorDetail.constraint (spec examples), Constraint (code)
+
+=== E. user-guide: (HTTP status, code) rows vs spec responses of the scenario operations
+[OK ] Сценарій 1: HTTP 422 `UNKNOWN_DICTIONARY_VALUE`  (scenario ops: ['listExercises']; anywhere in spec: 1 ops)
+[OK ] Сценарій 1: HTTP 400 `BAD_REQUEST`  (scenario ops: ['listExercises']; anywhere in spec: 15 ops)
+[OK ] Сценарій 3: HTTP 422 `VALIDATION_FAILED`  (scenario ops: ['createExercise']; anywhere in spec: 7 ops)
+[OK ] Сценарій 3: HTTP 400 `BAD_REQUEST`  (scenario ops: ['createExercise']; anywhere in spec: 15 ops)
+[OK ] Сценарій 3: HTTP 404 `NOT_FOUND`  (scenario ops: ['getExercise']; anywhere in spec: 15 ops)
+[OK ] Сценарій 3: row `NOT_FOUND` 404 attributed to `getExercise` exists in its responses
+[OK ] Сценарій 3: HTTP 500 `STORAGE_WRITE_FAILED`  (scenario ops: ['createExercise']; anywhere in spec: 6 ops)
+[OK ] Сценарій 4: HTTP 422 `VALIDATION_FAILED`  (scenario ops: ['generatePlan']; anywhere in spec: 7 ops)
+[OK ] Сценарій 4: HTTP 422 `PLAN_GENERATION_IMPOSSIBLE`  (scenario ops: ['generatePlan']; anywhere in spec: 1 ops)
+[OK ] Сценарій 4: HTTP 503 `GENERATION_SEARCH_LIMIT_REACHED`  (scenario ops: ['generatePlan']; anywhere in spec: 1 ops)
+[OK ] Сценарій 4: HTTP 500 `GENERATION_FAILED`  (scenario ops: ['generatePlan']; anywhere in spec: 1 ops)
+[OK ] Сценарій 4: HTTP 400 `BAD_REQUEST`  (scenario ops: ['generatePlan']; anywhere in spec: 15 ops)
+[OK ] Сценарій 5: HTTP 422 `VALIDATION_FAILED`  (scenario ops: ['addOpenPlanItem', 'replaceOpenPlanItem', 'updateOpenPlanItem']; anywhere in spec: 7 ops)
+[OK ] Сценарій 5: HTTP 422 `EXERCISE_NOT_FOUND`  (scenario ops: ['addOpenPlanItem', 'replaceOpenPlanItem']; anywhere in spec: 2 ops)
+[OK ] Сценарій 5: HTTP 422 `VARIANT_NOT_FOUND`  (scenario ops: ['addOpenPlanItem', 'replaceOpenPlanItem']; anywhere in spec: 2 ops)
+[OK ] Сценарій 5: HTTP 422 `EXERCISE_DEPRECATED`  (scenario ops: ['addOpenPlanItem', 'replaceOpenPlanItem']; anywhere in spec: 2 ops)
+[OK ] Сценарій 5: HTTP 404 `NOT_FOUND`  (scenario ops: ['addOpenPlanItem', 'deleteOpenPlanItem', 'getOpenPlan', 'replaceOpenPlanItem', 'updateOpenPlanItem']; anywhere in spec: 15 ops)
+[OK ] Сценарій 5: HTTP 400 `BAD_REQUEST`  (scenario ops: ['addOpenPlanItem', 'replaceOpenPlanItem', 'updateOpenPlanItem']; anywhere in spec: 15 ops)
+[OK ] Сценарій 6: HTTP 409 `OPEN_PLAN_ALREADY_SAVED`  (scenario ops: ['saveNewTrainingPlan']; anywhere in spec: 1 ops)
+[OK ] Сценарій 6: row `OPEN_PLAN_ALREADY_SAVED` 409 attributed to `saveNewTrainingPlan` exists in its responses
+[OK ] Сценарій 6: HTTP 409 `OPEN_PLAN_SOURCE_MISMATCH`  (scenario ops: ['overwriteTrainingPlan']; anywhere in spec: 1 ops)
+[OK ] Сценарій 6: row `OPEN_PLAN_SOURCE_MISMATCH` 409 attributed to `overwriteTrainingPlan` exists in its responses
+[OK ] Сценарій 6: HTTP 422 `OPEN_PLAN_NOT_FOUND`  (scenario ops: ['overwriteTrainingPlan', 'saveNewTrainingPlan']; anywhere in spec: 3 ops)
+[OK ] Сценарій 6: HTTP 422 `PLAN_EMPTY`  (scenario ops: ['overwriteTrainingPlan', 'saveNewTrainingPlan']; anywhere in spec: 3 ops)
+[OK ] Сценарій 6: HTTP 422 `PLAN_NOT_FOUND`  (scenario ops: ['openSavedPlan']; anywhere in spec: 1 ops)
+[OK ] Сценарій 6: row `PLAN_NOT_FOUND` 422 attributed to `openSavedPlan` exists in its responses
+[OK ] Сценарій 6: HTTP 404 `NOT_FOUND`  (scenario ops: ['deleteTrainingPlan', 'getTrainingPlan', 'overwriteTrainingPlan', 'renameOpenPlan']; anywhere in spec: 15 ops)
+[OK ] Сценарій 6: HTTP 500 `STORAGE_WRITE_FAILED`  (scenario ops: ['deleteTrainingPlan', 'overwriteTrainingPlan', 'saveNewTrainingPlan']; anywhere in spec: 6 ops)
+[OK ] Сценарій 6: HTTP 400 `BAD_REQUEST`  (scenario ops: ['openSavedPlan', 'overwriteTrainingPlan', 'renameOpenPlan', 'saveNewTrainingPlan']; anywhere in spec: 15 ops)
+[OK ] Сценарій 7: HTTP 409 `SESSION_ALREADY_ACTIVE`  (scenario ops: ['startCurrentSession']; anywhere in spec: 1 ops)
+[OK ] Сценарій 7: HTTP 422 `OPEN_PLAN_NOT_FOUND`  (scenario ops: ['startCurrentSession']; anywhere in spec: 3 ops)
+[OK ] Сценарій 7: HTTP 422 `PLAN_EMPTY`  (scenario ops: ['startCurrentSession']; anywhere in spec: 3 ops)
+[OK ] Сценарій 7: HTTP 404 `NO_CURRENT_SESSION`  (scenario ops: ['getCurrentSession']; anywhere in spec: 4 ops)
+[OK ] Сценарій 7: row `NO_CURRENT_SESSION` 404 attributed to `getCurrentSession` exists in its responses
+[OK ] Сценарій 7: HTTP 400 `BAD_REQUEST`  (scenario ops: ['startCurrentSession']; anywhere in spec: 15 ops)
+[OK ] Сценарій 8: HTTP 422 `VALIDATION_FAILED`  (scenario ops: ['updateExecutedPlanItem']; anywhere in spec: 7 ops)
+[OK ] Сценарій 8: row `VALIDATION_FAILED` 422 attributed to `updateExecutedPlanItem` exists in its responses
+[OK ] Сценарій 8: HTTP 404 `NO_CURRENT_SESSION`  (scenario ops: ['abortCurrentSession', 'deleteExecutedPlanItem', 'updateExecutedPlanItem']; anywhere in spec: 4 ops)
+[OK ] Сценарій 8: HTTP 404 `NOT_FOUND`  (scenario ops: ['deleteExecutedPlanItem', 'updateExecutedPlanItem']; anywhere in spec: 15 ops)
+[OK ] Сценарій 8: HTTP 409 `NO_CURRENT_SESSION`  (scenario ops: ['completeTraining']; anywhere in spec: 1 ops)
+[OK ] Сценарій 8: row `NO_CURRENT_SESSION` 409 attributed to `completeTraining` exists in its responses
+[OK ] Сценарій 8: HTTP 422 `EXECUTED_PLAN_EMPTY`  (scenario ops: ['completeTraining']; anywhere in spec: 1 ops)
+[OK ] Сценарій 8: row `EXECUTED_PLAN_EMPTY` 422 attributed to `completeTraining` exists in its responses
+[OK ] Сценарій 8: HTTP 500 `STORAGE_WRITE_FAILED`  (scenario ops: ['completeTraining']; anywhere in spec: 6 ops)
+[OK ] Сценарій 8: row `STORAGE_WRITE_FAILED` 500 attributed to `completeTraining` exists in its responses
+[OK ] Сценарій 8: HTTP 404 `NO_CURRENT_SESSION`  (scenario ops: ['abortCurrentSession', 'deleteExecutedPlanItem', 'updateExecutedPlanItem']; anywhere in spec: 4 ops)
+[OK ] Сценарій 8: row `NO_CURRENT_SESSION` 404 attributed to `abortCurrentSession` exists in its responses
+[OK ] Сценарій 8: HTTP 400 `BAD_REQUEST`  (scenario ops: ['completeTraining', 'updateExecutedPlanItem']; anywhere in spec: 15 ops)
+[OK ] Сценарій 9: HTTP 404 `NOT_FOUND`  (scenario ops: ['getCompletedTraining']; anywhere in spec: 15 ops)
+[OK ] Сценарій 10: HTTP 422 `INVALID_PERIOD`  (scenario ops: ['getAnalytics']; anywhere in spec: 1 ops)
+[OK ] Сценарій 10: HTTP 422 `END_DATE_IN_FUTURE`  (scenario ops: ['getAnalytics']; anywhere in spec: 1 ops)
+[OK ] Сценарій 10: HTTP 400 `BAD_REQUEST`  (scenario ops: ['getAnalytics']; anywhere in spec: 15 ops)
+
+=== G. Other backticked identifiers in user-guide.md (fields, parameters, enum values; lower-case and dotted)
+[REVIEW] `test-1` NOT found as key/param/enum in spec
+[REVIEW] `ex-1` NOT found as key/param/enum in spec
+[REVIEW] `ex-2` NOT found as key/param/enum in spec
+[REVIEW] `ex-3` NOT found as key/param/enum in spec
+[REVIEW] `ex-4` NOT found as key/param/enum in spec
+[REVIEW] `ex-6` NOT found as key/param/enum in spec
+[REVIEW] `ex-7` NOT found as key/param/enum in spec
+[REVIEW] `ex-8` NOT found as key/param/enum in spec
+[REVIEW] `ex-9` NOT found as key/param/enum in spec
+[REVIEW] `location` NOT found as key/param/enum in spec
+[OK ] `intensities` found in spec as key/param/enum
+[OK ] `emphases` found in spec as key/param/enum
+[OK ] `equipment` found in spec as key/param/enum
+[OK ] `execution-means` found in spec as key/param/enum
+[OK ] `warm-up` found in spec as key/param/enum
+[OK ] `main` found in spec as key/param/enum
+[OK ] `cool-down` found in spec as key/param/enum
+[OK ] `code` found in spec as key/param/enum
+[OK ] `details` found in spec as key/param/enum
+[OK ] `constraint` found in spec as key/param/enum
+[OK ] `variants` found in spec as key/param/enum
+[OK ] `variantId` found in spec as key/param/enum
+[OK ] `stage` found in spec as key/param/enum
+[OK ] `stages` found in spec as key/param/enum
+[OK ] `items` found in spec as key/param/enum
+[OK ] `itemId` found in spec as key/param/enum
+[OK ] `openPlanId` found in spec as key/param/enum
+[OK ] `planId` found in spec as key/param/enum
+[OK ] `executedPlan` found in spec as key/param/enum
+[OK ] `trainingId` found in spec as key/param/enum
+[OK ] `targetDuration` found in spec as key/param/enum
+[OK ] `estimatedDurationSeconds` found in spec as key/param/enum
+[OK ] `id` found in spec as key/param/enum
+[OK ] `name` found in spec as key/param/enum
+[OK ] `type` found in spec as key/param/enum
+[OK ] `origin` found in spec as key/param/enum
+[OK ] `nameContains` found in spec as key/param/enum
+[OK ] `parameters.rounds` found in spec as key/param/enum
+[OK ] `position` found in spec as key/param/enum
+[OK ] `modifiedAt` found in spec as key/param/enum
+[OK ] `sourcePlanId` found in spec as key/param/enum
+[OK ] `startedAt` found in spec as key/param/enum
+[OK ] `localStartDate` found in spec as key/param/enum
+[OK ] `note` found in spec as key/param/enum
+[REVIEW] `null` NOT found as key/param/enum in spec
+[OK ] `period` found in spec as key/param/enum
+[OK ] `from` found in spec as key/param/enum
+[OK ] `to` found in spec as key/param/enum
+[OK ] `completedTrainingCount` found in spec as key/param/enum
+[OK ] `dailyCounts` found in spec as key/param/enum
+[OK ] `exerciseFrequencies` found in spec as key/param/enum
+[OK ] `trainingCount` found in spec as key/param/enum
+[OK ] `videoUrl` found in spec as key/param/enum
+[OK ] `videoAuthorName` found in spec as key/param/enum
+[OK ] `authorPageUrl` found in spec as key/param/enum
+
+=== F. Doc comments 'Throws [DomainError] ...' -> ErrorCode
+  src/lib/src/application/catalog_service.dart:71: UNKNOWN_DICTIONARY_VALUE -> ErrorCode
+  src/lib/src/application/catalog_service.dart:96: VALIDATION_FAILED -> ErrorCode
+  src/lib/src/application/catalog_service.dart:96: STORAGE_WRITE_FAILED -> ErrorCode
+  src/lib/src/application/catalog_service.dart:117: NOT_FOUND -> ErrorCode
+  src/lib/src/application/catalog_service.dart:129: NOT_FOUND -> ErrorCode
+  src/lib/src/application/catalog_service.dart:129: INITIAL_EXERCISE_READ_ONLY -> ErrorCode
+  src/lib/src/application/catalog_service.dart:129: VALIDATION_FAILED -> ErrorCode
+  src/lib/src/application/catalog_service.dart:129: STORAGE_WRITE_FAILED -> ErrorCode
+  src/lib/src/application/catalog_service.dart:171: NOT_FOUND -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:37: PLAN_NOT_FOUND -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:64: NOT_FOUND -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:82: NOT_FOUND -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:82: EXERCISE_NOT_FOUND -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:82: EXERCISE_DEPRECATED -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:82: VARIANT_NOT_FOUND -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:82: VALIDATION_FAILED -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:125: NOT_FOUND -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:125: EXERCISE_NOT_FOUND -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:125: EXERCISE_DEPRECATED -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:125: VARIANT_NOT_FOUND -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:125: VALIDATION_FAILED -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:164: NOT_FOUND -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:164: VALIDATION_FAILED -> ErrorCode
+  src/lib/src/application/open_plan_service.dart:215: NOT_FOUND -> ErrorCode
+  src/lib/src/application/plan_generation_service.dart:37: VALIDATION_FAILED -> ErrorCode
+  src/lib/src/application/plan_generation_service.dart:37: PLAN_GENERATION_IMPOSSIBLE -> ErrorCode
+  src/lib/src/application/plan_generation_service.dart:37: GENERATION_SEARCH_LIMIT_REACHED -> ErrorCode
+  src/lib/src/application/plan_generation_service.dart:37: GENERATION_FAILED -> ErrorCode
+  src/lib/src/application/plan_generator.dart:80: PLAN_GENERATION_IMPOSSIBLE -> ErrorCode
+  src/lib/src/application/plan_generator.dart:80: GENERATION_SEARCH_LIMIT_REACHED -> ErrorCode
+  src/lib/src/application/training_plan_service.dart:43: OPEN_PLAN_NOT_FOUND -> ErrorCode
+  src/lib/src/application/training_plan_service.dart:43: OPEN_PLAN_ALREADY_SAVED -> ErrorCode
+  src/lib/src/application/training_plan_service.dart:43: PLAN_EMPTY -> ErrorCode
+  src/lib/src/application/training_plan_service.dart:43: STORAGE_WRITE_FAILED -> ErrorCode
+  src/lib/src/application/training_plan_service.dart:67: NOT_FOUND -> ErrorCode
+  src/lib/src/application/training_plan_service.dart:77: OPEN_PLAN_NOT_FOUND -> ErrorCode
+  src/lib/src/application/training_plan_service.dart:77: NOT_FOUND -> ErrorCode
+  src/lib/src/application/training_plan_service.dart:77: OPEN_PLAN_SOURCE_MISMATCH -> ErrorCode
+  src/lib/src/application/training_plan_service.dart:77: PLAN_EMPTY -> ErrorCode
+  src/lib/src/application/training_plan_service.dart:77: STORAGE_WRITE_FAILED -> ErrorCode
+  src/lib/src/application/training_plan_service.dart:106: NOT_FOUND -> ErrorCode
+  src/lib/src/application/training_plan_service.dart:106: STORAGE_WRITE_FAILED -> ErrorCode
+  src/lib/src/application/training_services.dart:39: SESSION_ALREADY_ACTIVE -> ErrorCode
+  src/lib/src/application/training_services.dart:39: OPEN_PLAN_NOT_FOUND -> ErrorCode
+  src/lib/src/application/training_services.dart:39: PLAN_EMPTY -> ErrorCode
+  src/lib/src/application/training_services.dart:67: NO_CURRENT_SESSION -> ErrorCode
+  src/lib/src/application/training_services.dart:73: NO_CURRENT_SESSION -> ErrorCode
+  src/lib/src/application/training_services.dart:84: NO_CURRENT_SESSION -> ErrorCode
+  src/lib/src/application/training_services.dart:84: NOT_FOUND -> ErrorCode
+  src/lib/src/application/training_services.dart:84: VALIDATION_FAILED -> ErrorCode
+  src/lib/src/application/training_services.dart:115: NO_CURRENT_SESSION -> ErrorCode
+  src/lib/src/application/training_services.dart:115: NOT_FOUND -> ErrorCode
+  src/lib/src/application/training_services.dart:166: NO_CURRENT_SESSION -> ErrorCode
+  src/lib/src/application/training_services.dart:166: EXECUTED_PLAN_EMPTY -> ErrorCode
+  src/lib/src/application/training_services.dart:166: STORAGE_WRITE_FAILED -> ErrorCode
+  src/lib/src/application/training_services.dart:201: NOT_FOUND -> ErrorCode
+  src/lib/src/application/training_services.dart:220: INVALID_PERIOD -> ErrorCode
+  src/lib/src/application/training_services.dart:220: END_DATE_IN_FUTURE -> ErrorCode
+  src/lib/src/http/body_reader.dart:24: BAD_REQUEST -> ErrorCode
+  src/lib/src/http/body_reader.dart:24: INVALID_JSON -> Constraint
+  src/lib/src/http/body_reader.dart:59: VALIDATION_FAILED -> ErrorCode
+  src/lib/src/http/body_reader.dart:69: BAD_REQUEST -> ErrorCode
+doc comments with 'Throws [DomainError]': 28
+occurrences of 'Throws [DomainError]' (text count): 28
+[OK ] all codes in 'Throws [DomainError]' comments exist in ErrorCode or Constraint -- []
+
+SUMMARY: failures = 11
+ - G: `test-1` not found in spec names
+ - G: `ex-1` not found in spec names
+ - G: `ex-2` not found in spec names
+ - G: `ex-3` not found in spec names
+ - G: `ex-4` not found in spec names
+ - G: `ex-6` not found in spec names
+ - G: `ex-7` not found in spec names
+ - G: `ex-8` not found in spec names
+ - G: `ex-9` not found in spec names
+ - G: `location` not found in spec names
+ - G: `null` not found in spec names

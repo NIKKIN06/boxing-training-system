@@ -1,0 +1,620 @@
+$ cd tests && dart test
+Running build hooks...
+00:00 +0: loading test/contract/operation_coverage_test.dart
+00:00 +0: test/contract/operation_coverage_test.dart: AC-NF-006 REQ-NF-006 all operationIds: every operation of spec/openapi.yaml is called by at least one test
+00:00 +1: test/contract/operation_coverage_test.dart: AC-NF-006 docs/api/scenarios.md: every operationId has a POS scenario
+00:00 +2: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-01 listExercises: GET /exercises → declared status, not 501
+00:00 +3: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-03 createExercise: POST /exercises → declared status, not 501
+00:00 +4: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-04 getExercise: GET /exercises/{exerciseId} → declared status, not 501
+00:00 +5: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-07 updateExercise: PUT /exercises/{exerciseId} → declared status, not 501
+00:00 +6: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-08 getDictionary: GET /dictionaries/{dictionaryName} → declared status, not 501
+00:00 +7: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-09 generatePlan: POST /plan-generations → declared status, not 501
+00:00 +8: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-10 openSavedPlan: POST /open-plans → declared status, not 501
+00:00 +9: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-11 getOpenPlan: GET /open-plans/{openPlanId} → declared status, not 501
+00:00 +10: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-13 renameOpenPlan: PATCH /open-plans/{openPlanId} → declared status, not 501
+00:00 +11: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-14 addOpenPlanItem: POST /open-plans/{openPlanId}/items → declared status, not 501
+00:00 +12: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-15 replaceOpenPlanItem: PUT /open-plans/{openPlanId}/items/{itemId} → declared status, not 501
+00:00 +13: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-16 updateOpenPlanItem: PATCH /open-plans/{openPlanId}/items/{itemId} → declared status, not 501
+00:00 +14: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-18 deleteOpenPlanItem: DELETE /open-plans/{openPlanId}/items/{itemId} → declared status, not 501
+00:00 +15: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-19 listTrainingPlans: GET /training-plans → declared status, not 501
+00:00 +16: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-21 saveNewTrainingPlan: POST /training-plans → declared status, not 501
+00:00 +17: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-22 getTrainingPlan: GET /training-plans/{planId} → declared status, not 501
+00:00 +18: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-23 overwriteTrainingPlan: PUT /training-plans/{planId} → declared status, not 501
+00:00 +19: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-24 deleteTrainingPlan: DELETE /training-plans/{planId} → declared status, not 501
+00:00 +20: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-25 startCurrentSession: POST /current-session → declared status, not 501
+00:00 +21: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-26 getCurrentSession: GET /current-session → declared status, not 501
+00:00 +22: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-29 abortCurrentSession: DELETE /current-session → declared status, not 501
+00:00 +23: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-27 updateExecutedPlanItem: PATCH /current-session/executed-plan/items/{itemId} → declared status, not 501
+00:00 +24: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-28 deleteExecutedPlanItem: DELETE /current-session/executed-plan/items/{itemId} → declared status, not 501
+00:00 +25: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-30 completeTraining: POST /completed-trainings → declared status, not 501
+00:00 +26: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-32 listCompletedTrainings: GET /completed-trainings → declared status, not 501
+00:00 +27: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-34 getCompletedTraining: GET /completed-trainings/{trainingId} → declared status, not 501
+00:00 +28: test/contract/operation_coverage_test.dart: AC-NF-006 every operation answers with a declared status, never 501 POS-35 getAnalytics: GET /analytics → declared status, not 501
+00:00 +29: loading test/completed_trainings/history_test.dart
+00:00 +29: test/completed_trainings/history_test.dart: POS-33 BDD-020 AC-F-014 listCompletedTrainings: an empty history → items []
+00:01 +30: test/completed_trainings/history_test.dart: POS-32 AC-F-014 listCompletedTrainings: records are ordered by start time from newer to older, not by the moment of completion
+00:01 +31: test/completed_trainings/history_test.dart: POS-34 BDD-016 AC-F-014 getCompletedTraining: details have the start date and time, the local date, the exercises with execution parameters and the note
+00:01 +32: test/completed_trainings/history_test.dart: BDD-017 AC-F-014 updateExercise getCompletedTraining: changing the name and parameters of a custom exercise in the catalog does not change its copy in the history
+00:01 +33: test/completed_trainings/history_test.dart: AC-F-014 getCompletedTraining: unknown record → 404 NOT_FOUND
+00:01 +34: test/completed_trainings/history_test.dart: D-20 AC-F-014 getCompletedTraining: records are read-only — the contract has no operation to change or delete a completed training
+00:01 +35: loading test/storage/storage_test.dart
+00:01 +35: test/storage/storage_test.dart: T-12 recovery after a restart (AC-NF-002) AC-NF-002 createExercise saveNewTrainingPlan completeTraining: after a confirmed save and a restart the custom exercise, the saved plan and the completed training are restored with the same values, order and note
+00:01 +36: test/storage/storage_test.dart: T-12 recovery after a restart (AC-NF-002) BDD-015 AC-F-011 AC-NF-002 updateExercise getTrainingPlan: a saved plan with a custom exercise keeps the previous name and saved parameters after the exercise is changed and the app restarted
+00:01 +37: test/storage/storage_test.dart: T-12 recovery after a restart (AC-NF-002) AC-NF-003 saveNewTrainingPlan: success is reported only after the write is complete — a restart right after 201 finds the plan
+00:01 +38: test/storage/storage_test.dart: T-12 recovery after a restart (AC-NF-002) AC-NF-003 completeTraining: success is reported only after the write is complete — a restart right after 201 finds the record
+00:01 +39: test/storage/storage_test.dart: T-12 simulated write failure (AC-NF-003) BDD-021 NEG-07 AC-NF-003 completeTraining getCurrentSession listCompletedTrainings: a storage error → 500 STORAGE_WRITE_FAILED, no partial record, the session stays current
+00:01 +40: test/storage/storage_test.dart: T-12 simulated write failure (AC-NF-003) AC-NF-003 saveNewTrainingPlan: a storage error → 500 STORAGE_WRITE_FAILED, no plan is saved and the open plan stays unsaved
+00:01 +41: test/storage/storage_test.dart: T-12 simulated write failure (AC-NF-003) AC-NF-003 overwriteTrainingPlan: a storage error → 500 STORAGE_WRITE_FAILED, the previous saved plan stays in full
+00:01 +42: test/storage/storage_test.dart: T-12 simulated write failure (AC-NF-003) AC-NF-003 deleteTrainingPlan: a storage error → 500 STORAGE_WRITE_FAILED, the plan is not deleted
+00:02 +43: loading test/open_plans/manual_editing_test.dart
+00:02 +43: test/open_plans/manual_editing_test.dart: T-22 updateOpenPlanItem: execution parameters BDD-013 AC-F-010 updateOpenPlanItem getOpenPlan: rounds of one element changed within the limits — total recalculated, other elements unchanged
+00:02 +44: test/open_plans/manual_editing_test.dart: T-22 updateOpenPlanItem: execution parameters BDD-032 NEG-17 AC-F-010 updateOpenPlanItem: 6 rounds for a variant with at most 5 → 422 VALIDATION_FAILED WITHIN_VARIANT_RANGE, plan unchanged
+00:02 +45: test/open_plans/manual_editing_test.dart: T-22 updateOpenPlanItem: execution parameters NEG-18 D-08 AC-F-010 updateOpenPlanItem: repetitionTimeSeconds → 422 VALIDATION_FAILED NOT_EDITABLE, e unchanged
+00:02 +46: test/open_plans/manual_editing_test.dart: T-22 updateOpenPlanItem: execution parameters AC-F-010 updateOpenPlanItem: zero rounds → 422 VALIDATION_FAILED, plan unchanged
+00:02 +47: test/open_plans/manual_editing_test.dart: T-22 updateOpenPlanItem: execution parameters AC-F-010 updateOpenPlanItem: negative rest → 422 VALIDATION_FAILED, plan unchanged
+00:02 +48: test/open_plans/manual_editing_test.dart: T-22 updateOpenPlanItem: execution parameters AC-F-010 updateOpenPlanItem: non-integer interval → 422 VALIDATION_FAILED, plan unchanged
+00:02 +49: test/open_plans/manual_editing_test.dart: T-22 updateOpenPlanItem: execution parameters AC-F-010 updateOpenPlanItem: field of the other mode (sets for a time variant) → 422 VALIDATION_FAILED, plan unchanged
+00:02 +50: test/open_plans/manual_editing_test.dart: T-22 updateOpenPlanItem: execution parameters AC-F-010 updateOpenPlanItem: position outside the stage → 422 VALIDATION_FAILED, plan unchanged
+00:02 +51: test/open_plans/manual_editing_test.dart: T-22 updateOpenPlanItem: execution parameters AC-F-010 updateOpenPlanItem: empty body → 422 VALIDATION_FAILED, plan unchanged
+00:02 +52: test/open_plans/manual_editing_test.dart: T-22 updateOpenPlanItem: execution parameters AC-F-010 updateOpenPlanItem: unknown element → 404 NOT_FOUND
+00:02 +53: test/open_plans/manual_editing_test.dart: T-22 updateOpenPlanItem: execution parameters D-14 AC-F-010 updateOpenPlanItem: generation parameters stay in the open plan after edits
+00:02 +54: test/open_plans/manual_editing_test.dart: T-22 updateOpenPlanItem: order and moving between stages BDD-023 AC-F-010 updateOpenPlanItem getExercise saveNewTrainingPlan: ex-2 (main only) moved to the warm-up is allowed, its catalog classification is unchanged and the plan can be saved
+00:02 +55: test/open_plans/manual_editing_test.dart: T-22 updateOpenPlanItem: order and moving between stages AC-F-010 updateOpenPlanItem: order within a stage is changed, positions stay contiguous, stage order is fixed
+00:02 +56: test/open_plans/manual_editing_test.dart: T-22 addOpenPlanItem POS-14 BDD-013 AC-F-010 addOpenPlanItem: ex-1 added to the cool-down outside its stages — appended at the end, total recalculated, Location of the new element
+00:02 +57: test/open_plans/manual_editing_test.dart: T-22 addOpenPlanItem AC-F-010 addOpenPlanItem: position 0 inserts at the beginning of the stage, positions stay contiguous
+00:02 +58: test/open_plans/manual_editing_test.dart: T-22 addOpenPlanItem BDD-041 D-15 AC-F-010 addOpenPlanItem: the same variant V of E1 added again is allowed and the plan contains V twice
+00:02 +59: test/open_plans/manual_editing_test.dart: T-22 addOpenPlanItem AC-F-010 addOpenPlanItem: an exercise that does not match the source filters gets FILTER_MISMATCH warnings
+00:02 +60: test/open_plans/manual_editing_test.dart: T-22 addOpenPlanItem NEG-14 unknown exercise: addOpenPlanItem → 422 EXERCISE_NOT_FOUND, plan unchanged
+00:02 +61: test/open_plans/manual_editing_test.dart: T-22 addOpenPlanItem NEG-15 D-33 variant not of the exercise: addOpenPlanItem → 422 VARIANT_NOT_FOUND, plan unchanged
+00:02 +62: test/open_plans/manual_editing_test.dart: T-22 addOpenPlanItem NEG-16 D-06 deprecated exercise ex-9: addOpenPlanItem → 422 EXERCISE_DEPRECATED, plan unchanged
+00:02 +63: test/open_plans/manual_editing_test.dart: T-22 addOpenPlanItem NEG-17 BDD-032 6 rounds above the variant maximum 5: addOpenPlanItem → 422 VALIDATION_FAILED, plan unchanged
+00:02 +64: test/open_plans/manual_editing_test.dart: T-22 addOpenPlanItem AC-F-010 D-08 repetitionTimeSeconds is not accepted: addOpenPlanItem → 422 VALIDATION_FAILED, plan unchanged
+00:02 +65: test/open_plans/manual_editing_test.dart: T-22 addOpenPlanItem AC-F-010 position outside the stage: addOpenPlanItem → 422 VALIDATION_FAILED, plan unchanged
+00:02 +66: test/open_plans/manual_editing_test.dart: T-22 addOpenPlanItem AC-F-010 addOpenPlanItem: unknown open plan → 404 NOT_FOUND
+00:03 +67: test/open_plans/manual_editing_test.dart: T-22 replaceOpenPlanItem POS-15 AC-F-010 replaceOpenPlanItem: a main element replaced by the custom rope exercise keeps id, stage and position; FILTER_MISMATCH for intensity, availableEquipment and emphasis
+00:03 +68: test/open_plans/manual_editing_test.dart: T-22 replaceOpenPlanItem AC-F-010 replaceOpenPlanItem: ex-7 (advanced, high, endurance, no equipment) gives FILTER_MISMATCH for level, intensity and emphasis only
+00:03 +69: test/open_plans/manual_editing_test.dart: T-22 replaceOpenPlanItem NEG-16 D-06 deprecated exercise ex-9: replaceOpenPlanItem → 422 EXERCISE_DEPRECATED, plan unchanged
+00:03 +70: test/open_plans/manual_editing_test.dart: T-22 replaceOpenPlanItem NEG-14 unknown exercise: replaceOpenPlanItem → 422 EXERCISE_NOT_FOUND, plan unchanged
+00:03 +71: test/open_plans/manual_editing_test.dart: T-22 replaceOpenPlanItem NEG-17 BDD-032 parameters outside the variant range: replaceOpenPlanItem → 422 VALIDATION_FAILED, plan unchanged
+00:03 +72: test/open_plans/manual_editing_test.dart: T-22 replaceOpenPlanItem NEG-18 D-08 repetitionTimeSeconds is not accepted: replaceOpenPlanItem → 422 VALIDATION_FAILED, plan unchanged
+00:03 +73: test/open_plans/manual_editing_test.dart: T-22 replaceOpenPlanItem AC-F-010 unknown element: replaceOpenPlanItem → 404 NOT_FOUND, plan unchanged
+00:03 +74: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 addOpenPlanItem: ex-1/var-1 every parameter = min (1 round, 60 s, rest 30 s) → 201, parameters saved, duration 60 s
+00:03 +75: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 addOpenPlanItem: ex-1/var-1 every parameter = max (5 rounds, 300 s, rest 120 s) → 201, parameters saved, duration 1980 s
+00:03 +76: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 addOpenPlanItem: ex-3/var-1 every parameter = min (1 set, 5 repetitions, rest 0 s) → 201, parameters saved, duration 15 s
+00:03 +77: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 addOpenPlanItem: ex-3/var-1 every parameter = max (5 sets, 20 repetitions, rest 60 s) → 201, parameters saved, duration 540 s
+00:03 +78: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 replaceOpenPlanItem: ex-1/var-1 every parameter = min (1 round, 60 s, rest 30 s) → 200, parameters saved, duration 60 s
+00:03 +79: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 replaceOpenPlanItem: ex-1/var-1 every parameter = max (5 rounds, 300 s, rest 120 s) → 200, parameters saved, duration 1980 s
+00:03 +80: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 replaceOpenPlanItem: ex-3/var-1 every parameter = min (1 set, 5 repetitions, rest 0 s) → 200, parameters saved, duration 15 s
+00:03 +81: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 replaceOpenPlanItem: ex-3/var-1 every parameter = max (5 sets, 20 repetitions, rest 60 s) → 200, parameters saved, duration 540 s
+00:03 +82: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 updateOpenPlanItem getOpenPlan: ex-1/var-1 every parameter = min (1 round, 60 s, rest 30 s) → 200, parameters saved, duration 60 s
+00:03 +83: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 updateOpenPlanItem getOpenPlan: ex-1/var-1 every parameter = max (5 rounds, 300 s, rest 120 s) → 200, parameters saved, duration 1980 s
+00:03 +84: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 updateOpenPlanItem getOpenPlan: ex-3/var-1 every parameter = min (1 set, 5 repetitions, rest 0 s) → 200, parameters saved, duration 15 s
+00:03 +85: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 updateOpenPlanItem getOpenPlan: ex-3/var-1 every parameter = max (5 sets, 20 repetitions, rest 60 s) → 200, parameters saved, duration 540 s
+00:03 +86: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 updateOpenPlanItem: exactly 5 rounds (the variant maximum) for ex-1/var-1 → 200, other parameters unchanged
+00:03 +87: test/open_plans/manual_editing_test.dart: T-22 parameters exactly at the variant limits are accepted (TG-002; AC-F-010 «[мін., макс.]» inclusive, BDD-032) BDD-032 AC-F-010 updateOpenPlanItem: exactly 1 round (the variant minimum) for ex-1/var-1 → 200, other parameters unchanged
+00:03 +88: test/open_plans/manual_editing_test.dart: T-22 positions on the bounds of a stage are accepted (TG-002; AC-F-010, spec/openapi.yaml «position поза межами етапу») AC-F-010 addOpenPlanItem: position of the last element (n − 1) inserts before it, positions stay contiguous
+00:03 +89: test/open_plans/manual_editing_test.dart: T-22 positions on the bounds of a stage are accepted (TG-002; AC-F-010, spec/openapi.yaml «position поза межами етапу») AC-F-010 updateOpenPlanItem: the first element moved to the last position (n − 1) of its stage, positions stay contiguous
+00:03 +90: test/open_plans/manual_editing_test.dart: T-22 deleteOpenPlanItem POS-18 BDD-033 AC-F-010 deleteOpenPlanItem: emptying the warm-up gives STAGE_EMPTY for the warm-up and recalculates the total
+00:03 +91: test/open_plans/manual_editing_test.dart: T-22 deleteOpenPlanItem AC-F-010 deleteOpenPlanItem: unknown element → 404 NOT_FOUND
+00:03 +92: loading test/exercises/catalog_version_test.dart
+00:03 +92: test/exercises/catalog_version_test.dart: BDD-035 D-06 AC-F-001 getExercise: the custom exercise is not changed by the new catalog version
+00:04 +93: test/exercises/catalog_version_test.dart: BDD-035 D-06 AC-F-001 AC-F-003 listExercises: E1 is not shown in the catalog; renamed ex-2 is shown with the new name
+00:04 +94: test/exercises/catalog_version_test.dart: BDD-035 D-06 AC-F-001 getExercise: E1 is not deleted — its card opens from the plan with deprecated true
+00:04 +95: test/exercises/catalog_version_test.dart: BDD-035 D-06 AC-F-006 generatePlan: the generator does not propose E1
+00:04 +96: test/exercises/catalog_version_test.dart: BDD-035 D-06 NEG-16 AC-F-010 addOpenPlanItem: E1 cannot be added to a plan manually → 422 EXERCISE_DEPRECATED
+00:04 +97: test/exercises/catalog_version_test.dart: BDD-035 D-06 AC-F-011 getTrainingPlan openSavedPlan: the saved plan still contains E1 and copies made before the update
+00:04 +98: test/exercises/catalog_version_test.dart: BDD-035 D-06 AC-F-014 getCompletedTraining: history contains E1 and the details are not changed by the new version
+00:04 +99: loading test/exercises/catalog_initialization_test.dart
+00:04 +99: test/exercises/catalog_initialization_test.dart: T-13 listExercises: initial catalog after the first start BDD-001 AC-F-001 AC-NF-001 listExercises: after the first start all non-deprecated initial exercises are available without network
+00:04 +100: test/exercises/catalog_initialization_test.dart: T-13 listExercises: initial catalog after the first start BDD-001 AC-F-001 D-06 listExercises: deprecated initial exercise ex-9 is not shown in the catalog
+00:04 +101: test/exercises/catalog_initialization_test.dart: T-13 listExercises: initial catalog after the first start BDD-001 AC-F-001 listExercises: a repeated start adds no duplicates
+00:04 +102: test/exercises/catalog_initialization_test.dart: T-13 listExercises: initial catalog after the first start D-05 AC-F-001 createExercise updateExercise getExercise: a repeated start keeps custom exercises and their changes
+00:04 +103: test/exercises/catalog_initialization_test.dart: T-13 getExercise: cards of initial exercises POS-04 AC-F-004 D-01 getExercise: every initial exercise card equals the supplied data and has a [TEST] name and example.com HTTPS links
+00:04 +104: test/exercises/catalog_initialization_test.dart: T-13 getExercise: cards of initial exercises POS-06 D-06 getExercise: the card of deprecated ex-9 is available with deprecated true
+00:04 +105: loading test/exercises/catalog_filter_test.dart
+00:04 +105: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by stage warm-up
+00:05 +106: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by stage main
+00:05 +107: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by stage cool-down
+00:05 +108: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by type single-punch
+00:05 +109: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by type combination
+00:05 +110: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by level level-advanced
+00:05 +111: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by level level-intermediate
+00:05 +112: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by intensity intensity-low
+00:05 +113: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by intensity intensity-high
+00:05 +114: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by emphasis emphasis-endurance
+00:05 +115: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by loadCharacter special-physical
+00:05 +116: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by executionMeans means-pairs
+00:05 +117: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by executionMeans means-no-equipment
+00:05 +118: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by equipment equipment-bag
+00:05 +119: test/exercises/catalog_filter_test.dart: T-14 listExercises: each attribute (AC-F-003, D-09) AC-F-003 listExercises: filter by equipment equipment-pads
+00:05 +120: test/exercises/catalog_filter_test.dart: T-14 listExercises: «OR» within one attribute, «AND» across attributes AC-F-003 D-09 listExercises: two stages are combined by OR
+00:05 +121: test/exercises/catalog_filter_test.dart: T-14 listExercises: «OR» within one attribute, «AND» across attributes AC-F-003 D-09 listExercises: different attributes are combined by AND
+00:05 +122: test/exercises/catalog_filter_test.dart: T-14 listExercises: «OR» within one attribute, «AND» across attributes BDD-037 D-09 D-34 AC-F-003 listExercises: levels «beginner» OR «intermediate» give A, B and C; adding load character «ЗФП» leaves only A; C with «not applicable» is not shown; no filters give all
+00:05 +123: test/exercises/catalog_filter_test.dart: T-14 listExercises: «OR» within one attribute, «AND» across attributes REV-004 D-09 D-34 AC-F-003 listExercises: filter loadCharacter not-applicable → 200 and an empty list
+00:05 +124: test/exercises/catalog_filter_test.dart: T-14 listExercises: «OR» within one attribute, «AND» across attributes POS-02 AC-F-003 listExercises: no result → 200 and items []
+00:05 +125: test/exercises/catalog_filter_test.dart: T-14 listExercises: «OR» within one attribute, «AND» across attributes POS-01 AC-F-003 listExercises: items have id, name, type and origin of the catalog exercise
+00:05 +126: test/exercises/catalog_filter_test.dart: T-14 listExercises: execution means and equipment of one variant BDD-004 AC-F-003 listExercises: ex-6 (pads without bag, bag without pads) is not found by means «pads» AND equipment «bag»
+00:05 +127: test/exercises/catalog_filter_test.dart: T-14 listExercises: execution means and equipment of one variant BDD-004 AC-F-003 listExercises: ex-6 is found when means and equipment belong to the same variant
+00:05 +128: test/exercises/catalog_filter_test.dart: T-14 listExercises: execution means and equipment of one variant AC-F-003 createExercise listExercises: custom exercises are filtered together with initial ones
+00:05 +129: test/exercises/catalog_filter_test.dart: T-14 listExercises: unknown filter values NEG-05 AC-F-003 listExercises: unknown dictionary value → 422 UNKNOWN_DICTIONARY_VALUE
+00:05 +130: test/exercises/catalog_filter_test.dart: T-14 listExercises: unknown filter values AC-F-003 listExercises: value outside the stage enumeration → 422 UNKNOWN_DICTIONARY_VALUE
+00:05 +131: test/exercises/catalog_filter_test.dart: T-14 getDictionary: shared dictionaries (SRS §4.4) POS-08 getDictionary: training-levels has the values of the supplied data
+00:05 +132: test/exercises/catalog_filter_test.dart: T-14 getDictionary: shared dictionaries (SRS §4.4) POS-08 getDictionary: intensities has the values of the supplied data
+00:05 +133: test/exercises/catalog_filter_test.dart: T-14 getDictionary: shared dictionaries (SRS §4.4) POS-08 getDictionary: emphases has the values of the supplied data
+00:05 +134: test/exercises/catalog_filter_test.dart: T-14 getDictionary: shared dictionaries (SRS §4.4) POS-08 getDictionary: equipment has the values of the supplied data
+00:05 +135: test/exercises/catalog_filter_test.dart: T-14 getDictionary: shared dictionaries (SRS §4.4) POS-08 getDictionary: execution-means has the values of the supplied data
+00:05 +136: loading test/exercises/catalog_name_search_test.dart
+00:05 +136: test/exercises/catalog_name_search_test.dart: T-69 BDD-053 listExercises nameContains: steps of the scenario BDD-053 POS-37 D-36 D-37 AC-F-003 listExercises: «удар» → only A (initial) and B (custom); C (only the description) and deprecated E are not shown
+00:05 +137: test/exercises/catalog_name_search_test.dart: T-69 BDD-053 listExercises nameContains: steps of the scenario BDD-053 POS-38 D-37 AC-F-003 listExercises: «УДАР» → the same items as «удар» (case is ignored)
+00:05 +138: test/exercises/catalog_name_search_test.dart: T-69 BDD-053 listExercises nameContains: steps of the scenario BDD-053 POS-39 D-38 AC-F-003 listExercises: «  удар  » → the same items as «удар» (leading and trailing spaces are dropped)
+00:05 +139: test/exercises/catalog_name_search_test.dart: T-69 BDD-053 listExercises nameContains: steps of the scenario BDD-053 POS-40 D-39 AC-F-003 listExercises: «удар» AND type combination → only B
+00:05 +140: test/exercises/catalog_name_search_test.dart: T-69 BDD-053 listExercises nameContains: steps of the scenario BDD-053 D-36 D-06 AC-F-003 listExercises: «застаріла» → 200 and items [] (deprecated E is not shown)
+00:05 +141: test/exercises/catalog_name_search_test.dart: T-69 BDD-053 listExercises nameContains: steps of the scenario BDD-053 POS-41 D-39 AC-F-003 listExercises: «аперкот» (no match) → 200 and items []
+00:05 +142: test/exercises/catalog_name_search_test.dart: T-69 BDD-053 listExercises nameContains: steps of the scenario BDD-053 POS-42 D-38 AC-F-003 listExercises: «   » (empty after the spaces are dropped) → all non-deprecated exercises
+00:05 +143: test/exercises/catalog_name_search_test.dart: T-69 listExercises nameContains: case of Cyrillic letters (D-37) D-37 AC-F-003 listExercises: «ВІДЖИМАННЯ» finds initial ex-3 «[TEST] Віджимання» (І / і)
+00:05 +144: test/exercises/catalog_name_search_test.dart: T-69 listExercises nameContains: case of Cyrillic letters (D-37) D-37 AC-F-003 createExercise listExercises: «ҐАНОК» and «ґанок» find the custom exercise «[TEST] Ґанок Єнот Іній Їжак»
+00:05 +145: test/exercises/catalog_name_search_test.dart: T-69 listExercises nameContains: case of Cyrillic letters (D-37) D-37 AC-F-003 createExercise listExercises: «ЄНОТ» and «єнот» find the custom exercise «[TEST] Ґанок Єнот Іній Їжак»
+00:05 +146: test/exercises/catalog_name_search_test.dart: T-69 listExercises nameContains: case of Cyrillic letters (D-37) D-37 AC-F-003 createExercise listExercises: «ІНІЙ» and «іній» find the custom exercise «[TEST] Ґанок Єнот Іній Їжак»
+00:05 +147: test/exercises/catalog_name_search_test.dart: T-69 listExercises nameContains: case of Cyrillic letters (D-37) D-37 AC-F-003 createExercise listExercises: «ЇЖАК» and «їжак» find the custom exercise «[TEST] Ґанок Єнот Іній Їжак»
+00:06 +148: test/exercises/catalog_name_search_test.dart: T-69 listExercises nameContains: name only, initial and custom (D-36) D-36 AC-F-003 listExercises: «опис виконання» (only in descriptions) → 200 and items []
+00:06 +149: test/exercises/catalog_name_search_test.dart: T-69 listExercises nameContains: name only, initial and custom (D-36) D-36 AC-F-003 createExercise listExercises: «серія» finds only the custom exercise B
+00:06 +150: test/exercises/catalog_name_search_test.dart: T-69 listExercises nameContains: spaces (D-37, D-38) D-37 AC-F-003 listExercises: «прямий удар» (one inner space) finds A
+00:06 +151: test/exercises/catalog_name_search_test.dart: T-69 listExercises nameContains: spaces (D-37, D-38) D-37 AC-F-003 listExercises: «прямий  удар» (two inner spaces) → 200 and items [] (inner spaces are not changed)
+00:06 +152: test/exercises/catalog_name_search_test.dart: T-69 listExercises nameContains: spaces (D-37, D-38) D-38 AC-F-003 listExercises: empty value «» does not restrict the selection → all non-deprecated exercises
+00:06 +153: test/exercises/catalog_name_search_test.dart: T-69 listExercises nameContains: «AND» with filters (D-39) D-39 D-09 AC-F-003 listExercises: «удар» AND stage main → only A
+00:06 +154: test/exercises/catalog_name_search_test.dart: T-69 listExercises nameContains: «AND» with filters (D-39) D-39 D-09 AC-F-003 listExercises: «прямий» AND type combination → 200 and items []
+00:06 +155: test/exercises/catalog_name_search_test.dart: T-69 listExercises nameContains: «AND» with filters (D-39) NEG-35 D-39 AC-F-003 listExercises: «удар» with level level-unknown → 422 UNKNOWN_DICTIONARY_VALUE (the search does not cancel the check of other filters)
+00:06 +156: loading test/exercises/exercise_validation_test.dart
+00:06 +156: test/exercises/exercise_validation_test.dart: T-11 createExercise / getExercise: correct custom exercise POS-03 POS-05 BDD-024 AC-F-002 AC-F-004 createExercise getExercise: custom exercise without video data is saved with the entered values
+00:06 +157: test/exercises/exercise_validation_test.dart: T-11 createExercise / getExercise: correct custom exercise BDD-002 POS-07 AC-F-002 createExercise updateExercise getExercise: changed description is saved and returned when the card is reopened
+00:06 +158: test/exercises/exercise_validation_test.dart: T-11 createExercise / getExercise: correct custom exercise D-05 AC-F-002 createExercise: id, origin and deprecated in the body are set by the system (origin custom, deprecated false)
+00:06 +159: test/exercises/exercise_validation_test.dart: T-11 updateExercise: stable variant ids (D-33) BDD-052 D-33 AC-F-002 updateExercise: after changing variant V1 the variants V1 and V2 keep their ids
+00:06 +160: test/exercises/exercise_validation_test.dart: T-11 updateExercise: stable variant ids (D-33) AC-F-002 D-33 updateExercise: a variant without id is added with a new id, a variant missing from the body is removed
+00:06 +161: test/exercises/exercise_validation_test.dart: T-11 updateExercise: rejected changes are not saved (AC-F-002) BDD-003 AC-F-002 updateExercise: minimum 5 sets above maximum 3 → 422 VALIDATION_FAILED, saved data unchanged
+00:06 +162: test/exercises/exercise_validation_test.dart: T-11 updateExercise: rejected changes are not saved (AC-F-002) AC-F-002 updateExercise: empty name of a custom exercise → 422 VALIDATION_FAILED, no partial save of other changed fields
+00:06 +163: test/exercises/exercise_validation_test.dart: T-11 updateExercise: rejected changes are not saved (AC-F-002) BDD-034 D-05 NEG-06 AC-F-002 updateExercise: initial exercise ex-1 → 403 INITIAL_EXERCISE_READ_ONLY, data unchanged
+00:06 +164: test/exercises/exercise_validation_test.dart: T-11 updateExercise: rejected changes are not saved (AC-F-002) BDD-034 D-05 D-06 updateExercise: deprecated initial exercise ex-9 → 403 INITIAL_EXERCISE_READ_ONLY
+00:06 +165: test/exercises/exercise_validation_test.dart: T-11 updateExercise: rejected changes are not saved (AC-F-002) AC-F-002 updateExercise: unknown exercise → 404 NOT_FOUND
+00:06 +166: test/exercises/exercise_validation_test.dart: T-11 updateExercise: rejected changes are not saved (AC-F-002) NEG-02 getExercise: unknown exercise → 404 NOT_FOUND
+00:06 +167: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) AC-F-002 empty name: createExercise → 422 VALIDATION_FAILED
+00:06 +168: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) AC-F-002 empty description: createExercise → 422 VALIDATION_FAILED
+00:06 +169: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) AC-F-002 missing name: createExercise → 422 VALIDATION_FAILED
+00:06 +170: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) AC-F-002 no variants: createExercise → 422 VALIDATION_FAILED
+00:06 +171: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) NEG-03 BDD-003 AC-F-002 rounds minimum 5 above maximum 3: createExercise → 422 VALIDATION_FAILED
+00:06 +172: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) D-08 AC-F-002 recommended rounds above maximum: createExercise → 422 VALIDATION_FAILED
+00:06 +173: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) D-08 AC-F-002 recommended interval below minimum: createExercise → 422 VALIDATION_FAILED
+00:06 +174: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) AC-F-002 SRS §5.3 zero rounds: createExercise → 422 VALIDATION_FAILED
+00:06 +175: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) AC-F-002 SRS §5.3 negative rest: createExercise → 422 VALIDATION_FAILED
+00:06 +176: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) AC-F-002 SRS §5.3 non-integer interval: createExercise → 422 VALIDATION_FAILED
+00:06 +177: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) D-08 AC-F-002 zero repetition time: createExercise → 422 VALIDATION_FAILED
+00:06 +178: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) D-08 AC-F-002 missing repetition time: createExercise → 422 VALIDATION_FAILED
+00:06 +179: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) AC-F-004 video link is not HTTPS: createExercise → 422 VALIDATION_FAILED
+00:06 +180: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) AC-F-004 author page link is not HTTPS: createExercise → 422 VALIDATION_FAILED
+00:06 +181: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) AC-F-002 createExercise: wrong JSON type of a field → 400 BAD_REQUEST
+00:06 +182: test/exercises/exercise_validation_test.dart: T-11 createExercise: incorrect exercise → 422 VALIDATION_FAILED, nothing saved (AC-F-002, SRS §5.3, D-08) AC-F-002 createExercise: malformed JSON → 400 BAD_REQUEST
+00:06 +183: test/exercises/exercise_validation_test.dart: T-11 createExercise: video data in any combination (D-07) BDD-036 D-07 AC-F-004 createExercise getExercise: video=yes author=no is saved; absent links are null
+00:06 +184: test/exercises/exercise_validation_test.dart: T-11 createExercise: video data in any combination (D-07) BDD-036 D-07 AC-F-004 createExercise getExercise: video=no author=yes is saved; absent links are null
+00:06 +185: test/exercises/exercise_validation_test.dart: T-11 createExercise: video data in any combination (D-07) BDD-036 D-07 AC-F-004 createExercise getExercise: video=yes author=yes is saved; absent links are null
+00:06 +186: test/exercises/exercise_validation_test.dart: T-11 createExercise: video data in any combination (D-07) BDD-036 D-07 AC-F-004 createExercise getExercise: video=no author=no is saved; absent links are null
+00:06 +187: test/exercises/exercise_validation_test.dart: T-11 createExercise / updateExercise: values equal to the bounds are accepted (TG-002; AC-F-002, SRS §5.3, D-08) AC-F-002 SRS §5.3 time mode: min = max = recommended = 1 for rounds and interval, 0 for rest (smallest allowed values): createExercise getExercise → 201, saved as entered
+00:06 +188: test/exercises/exercise_validation_test.dart: T-11 createExercise / updateExercise: values equal to the bounds are accepted (TG-002; AC-F-002, SRS §5.3, D-08) AC-F-002 D-08 time mode: recommended = min for every parameter: createExercise getExercise → 201, saved as entered
+00:06 +189: test/exercises/exercise_validation_test.dart: T-11 createExercise / updateExercise: values equal to the bounds are accepted (TG-002; AC-F-002, SRS §5.3, D-08) AC-F-002 D-08 time mode: recommended = max for every parameter: createExercise getExercise → 201, saved as entered
+00:06 +190: test/exercises/exercise_validation_test.dart: T-11 createExercise / updateExercise: values equal to the bounds are accepted (TG-002; AC-F-002, SRS §5.3, D-08) AC-F-002 SRS §5.3 D-08 repetitions mode: min = max = recommended = 1 for sets and repetitions, 0 for rest, repetition time 1 s: createExercise getExercise → 201, saved as entered
+00:06 +191: test/exercises/exercise_validation_test.dart: T-11 createExercise / updateExercise: values equal to the bounds are accepted (TG-002; AC-F-002, SRS §5.3, D-08) AC-F-002 D-08 repetitions mode: recommended = min and = max: createExercise getExercise → 201, saved as entered
+00:06 +192: test/exercises/exercise_validation_test.dart: T-11 createExercise / updateExercise: values equal to the bounds are accepted (TG-002; AC-F-002, SRS §5.3, D-08) AC-F-002 SRS §5.3 time mode: min = max = recommended = 1 for rounds and interval, 0 for rest (smallest allowed values): updateExercise getExercise → 200, saved and returned on reopening
+00:06 +193: test/exercises/exercise_validation_test.dart: T-11 createExercise / updateExercise: values equal to the bounds are accepted (TG-002; AC-F-002, SRS §5.3, D-08) AC-F-002 D-08 time mode: recommended = min for every parameter: updateExercise getExercise → 200, saved and returned on reopening
+00:06 +194: test/exercises/exercise_validation_test.dart: T-11 createExercise / updateExercise: values equal to the bounds are accepted (TG-002; AC-F-002, SRS §5.3, D-08) AC-F-002 D-08 time mode: recommended = max for every parameter: updateExercise getExercise → 200, saved and returned on reopening
+00:06 +195: test/exercises/exercise_validation_test.dart: T-11 createExercise / updateExercise: values equal to the bounds are accepted (TG-002; AC-F-002, SRS §5.3, D-08) AC-F-002 SRS §5.3 D-08 repetitions mode: min = max = recommended = 1 for sets and repetitions, 0 for rest, repetition time 1 s: updateExercise getExercise → 200, saved and returned on reopening
+00:07 +196: test/exercises/exercise_validation_test.dart: T-11 createExercise / updateExercise: values equal to the bounds are accepted (TG-002; AC-F-002, SRS §5.3, D-08) AC-F-002 D-08 repetitions mode: recommended = min and = max: updateExercise getExercise → 200, saved and returned on reopening
+00:07 +197: loading test/exercises/catalog_missing_exercise_test.dart
+00:07 +197: test/exercises/catalog_missing_exercise_test.dart: BDD-035 D-06 AC-F-001 getExercise listExercises: ex-1 absent from the new catalog version is kept with deprecated true and is not shown in the catalog
+00:07 +198: loading test/training_plans/save_reopen_test.dart
+00:07 +198: test/training_plans/save_reopen_test.dart: T-23 saveNewTrainingPlan / getTrainingPlan POS-21 POS-22 AC-F-011 D-14 D-31 saveNewTrainingPlan getTrainingPlan getOpenPlan: the saved plan has the same stages, order, variants, parameters and five generation parameters; Location; the open plan is linked to it
+00:07 +199: test/training_plans/save_reopen_test.dart: T-23 saveNewTrainingPlan / getTrainingPlan BDD-042 D-16 D-32 AC-F-011 saveNewTrainingPlan renameOpenPlan overwriteTrainingPlan: unsaved plan has no name; saved on 12.11.2026 at 18:05 it is «План від 12.11.2026 18:05»; renamed «Спаринговий день»; with a cleared name it gets the default name of that save
+00:07 +200: test/training_plans/save_reopen_test.dart: T-23 saveNewTrainingPlan / getTrainingPlan REV-009 D-16 AC-F-011 saveNewTrainingPlan renameOpenPlan overwriteTrainingPlan: modifiedAt is the moment of a successful save or overwrite; renaming the open plan does not change it
+00:07 +201: test/training_plans/save_reopen_test.dart: T-23 saveNewTrainingPlan / getTrainingPlan POS-13 D-32 renameOpenPlan saveNewTrainingPlan: a generated unsaved plan gets a name before the first save; sourcePlanId stays null; the name is saved
+00:07 +202: test/training_plans/save_reopen_test.dart: T-23 saveNewTrainingPlan / getTrainingPlan D-16 AC-F-011 saveNewTrainingPlan: names of saved plans need not be unique
+00:07 +203: test/training_plans/save_reopen_test.dart: T-23 listTrainingPlans / deleteTrainingPlan POS-20 D-16 listTrainingPlans: no saved plans → items []
+00:07 +204: test/training_plans/save_reopen_test.dart: T-23 listTrainingPlans / deleteTrainingPlan BDD-043 POS-19 POS-24 D-16 AC-F-011 listTrainingPlans deleteTrainingPlan getTrainingPlan: P2 changed later is above P1; after deletion P1 is absent
+00:07 +205: test/training_plans/save_reopen_test.dart: T-23 listTrainingPlans / deleteTrainingPlan REV-009 D-16 AC-F-011 listTrainingPlans overwriteTrainingPlan: an overwrite moves P1 above P2
+00:07 +206: test/training_plans/save_reopen_test.dart: T-23 listTrainingPlans / deleteTrainingPlan AC-F-011 D-16 SRS §4.5 deleteTrainingPlan: the history and the current session keep their own copies
+00:08 +207: test/training_plans/save_reopen_test.dart: T-23 listTrainingPlans / deleteTrainingPlan AC-F-011 D-16 getTrainingPlan deleteTrainingPlan: unknown plan → 404 NOT_FOUND
+00:08 +208: test/training_plans/save_reopen_test.dart: T-23 openSavedPlan / overwriteTrainingPlan POS-10 POS-12 BDD-015 AC-F-011 openSavedPlan getOpenPlan: the opened copy has the saved name, sourcePlanId and the same stages; Location
+00:08 +209: test/training_plans/save_reopen_test.dart: T-23 openSavedPlan / overwriteTrainingPlan BDD-044 D-16 AC-F-011 openSavedPlan updateOpenPlanItem overwriteTrainingPlan listTrainingPlans: saving the opened plan P1 overwrites it — one plan P1 with the changed rounds
+00:08 +210: test/training_plans/save_reopen_test.dart: T-23 openSavedPlan / overwriteTrainingPlan NEG-13 AC-F-011 openSavedPlan: unknown saved plan → 422 PLAN_NOT_FOUND
+00:08 +211: test/training_plans/save_reopen_test.dart: T-23 openSavedPlan / overwriteTrainingPlan NEG-19 D-16 AC-F-011 saveNewTrainingPlan: an open plan linked to a saved plan → 409 OPEN_PLAN_ALREADY_SAVED, no new plan
+00:08 +212: test/training_plans/save_reopen_test.dart: T-23 openSavedPlan / overwriteTrainingPlan NEG-20 AC-F-011 saveNewTrainingPlan overwriteTrainingPlan: unknown open plan → 422 OPEN_PLAN_NOT_FOUND
+00:08 +213: test/training_plans/save_reopen_test.dart: T-23 openSavedPlan / overwriteTrainingPlan NEG-22 AC-F-011 overwriteTrainingPlan: the open plan of P1 saved to P2 → 409 OPEN_PLAN_SOURCE_MISMATCH, P2 unchanged
+00:08 +214: test/training_plans/save_reopen_test.dart: T-23 openSavedPlan / overwriteTrainingPlan AC-F-011 overwriteTrainingPlan: an unsaved generated plan (sourcePlanId null) → 409 OPEN_PLAN_SOURCE_MISMATCH
+00:08 +215: test/training_plans/save_reopen_test.dart: T-23 openSavedPlan / overwriteTrainingPlan D-16 AC-F-011 overwriteTrainingPlan: the saved plan was deleted after opening → 404 NOT_FOUND
+00:08 +216: test/training_plans/save_reopen_test.dart: T-23 empty plan and warnings on save BDD-033 NEG-21 AC-F-010 AC-F-011 deleteOpenPlanItem saveNewTrainingPlan overwriteTrainingPlan: without the warm-up the plan is saved with STAGE_EMPTY; after deleting the rest it is not saved (422 PLAN_EMPTY)
+00:08 +217: test/training_plans/save_reopen_test.dart: T-23 empty plan and warnings on save NEG-21 BDD-033 AC-F-011 saveNewTrainingPlan: a completely empty generated plan → 422 PLAN_EMPTY, nothing saved
+00:08 +218: test/training_plans/save_reopen_test.dart: T-23 empty plan and warnings on save BDD-014 POS-23 AC-F-010 AC-F-011 saveNewTrainingPlan overwriteTrainingPlan: a manually changed plan outside ±10 % is saved with DURATION_OUT_OF_TOLERANCE
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:boxing_api/src/data/database.g.dart:1964:36)
+#4      new AppDatabase (package:boxing_api/src/data/database.dart)
+#5      buildApp (package:boxing_api/src/composition_root.dart:78:20)
+#6      TestApp._compose (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:69:12)
+#7      TestApp.start (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:63:9)
+<asynchronous suspension>
+#8      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/training_plans/save_reopen_test.dart:477:13)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#10     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#11     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:08 +219: test/training_plans/save_reopen_test.dart: T-23 open plans and restart (ADD-002 D-30) BDD-051 D-30 AC-F-011 getOpenPlan listTrainingPlans: an unsaved open plan is absent after a restart; saved P1 is in the list
+00:08 +220: test/training_plans/save_reopen_test.dart: T-23 open plans and restart (ADD-002 D-30) AC-F-011 D-30 getOpenPlan renameOpenPlan: unknown open plan → 404 NOT_FOUND
+00:08 +221: test/training_plans/save_reopen_test.dart: T-23 open plans and restart (ADD-002 D-30) AC-F-011 D-16 renameOpenPlan: name of a wrong JSON type → 400 BAD_REQUEST
+00:08 +222: loading test/plan_generations/selection_structure_test.dart
+00:08 +222: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: control catalog with one variant per stage (BDD-007) BDD-007 AC-F-006 AC-F-008 generatePlan getOpenPlan: stages in order, each non-empty, rules satisfied, no repeats, total 3600 s, parameters within limits
+00:08 +223: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: selection rules with decoys (SRS §5.1, fixed seeds) AC-F-006 D-06 D-11 generatePlan: seed 1 — every variant satisfies the rules; no decoy, no ineligible variant var-1 of sel-two-variants; emphasis is not required for warm-up and cool-down
+00:08 +224: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: selection rules with decoys (SRS §5.1, fixed seeds) AC-F-006 D-06 D-11 generatePlan: seed 7 — every variant satisfies the rules; no decoy, no ineligible variant var-1 of sel-two-variants; emphasis is not required for warm-up and cool-down
+00:08 +225: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: selection rules with decoys (SRS §5.1, fixed seeds) AC-F-006 D-06 D-11 generatePlan: seed 42 — every variant satisfies the rules; no decoy, no ineligible variant var-1 of sel-two-variants; emphasis is not required for warm-up and cool-down
+00:08 +226: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: selection rules with decoys (SRS §5.1, fixed seeds) AC-F-006 D-06 D-11 generatePlan: seed 2026 — every variant satisfies the rules; no decoy, no ineligible variant var-1 of sel-two-variants; emphasis is not required for warm-up and cool-down
+00:08 +227: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: selection rules with decoys (SRS §5.1, fixed seeds) AC-F-006 D-06 D-11 generatePlan: seed 31337 — every variant satisfies the rules; no decoy, no ineligible variant var-1 of sel-two-variants; emphasis is not required for warm-up and cool-down
+00:08 +228: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: supplied catalog (properties, fixed seeds) AC-F-006 AC-F-008 D-11 generatePlan: seed 1, 1 h 0 min — rules, structure and parameter limits hold
+00:08 +229: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: supplied catalog (properties, fixed seeds) AC-F-006 AC-F-008 D-11 generatePlan: seed 1, 1 h 30 min — rules, structure and parameter limits hold
+00:08 +230: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: supplied catalog (properties, fixed seeds) AC-F-006 AC-F-008 D-11 generatePlan: seed 7, 1 h 0 min — rules, structure and parameter limits hold
+00:08 +231: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: supplied catalog (properties, fixed seeds) AC-F-006 AC-F-008 D-11 generatePlan: seed 7, 1 h 30 min — rules, structure and parameter limits hold
+00:09 +232: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: supplied catalog (properties, fixed seeds) AC-F-006 AC-F-008 D-11 generatePlan: seed 42, 1 h 0 min — rules, structure and parameter limits hold
+00:09 +233: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: supplied catalog (properties, fixed seeds) AC-F-006 AC-F-008 D-11 generatePlan: seed 42, 1 h 30 min — rules, structure and parameter limits hold
+00:09 +234: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: supplied catalog (properties, fixed seeds) AC-F-006 AC-F-008 D-11 generatePlan: seed 2026, 1 h 0 min — rules, structure and parameter limits hold
+00:09 +235: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: supplied catalog (properties, fixed seeds) AC-F-006 AC-F-008 D-11 generatePlan: seed 2026, 1 h 30 min — rules, structure and parameter limits hold
+00:09 +236: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: supplied catalog (properties, fixed seeds) AC-F-006 AC-F-008 D-11 generatePlan: seed 31337, 1 h 0 min — rules, structure and parameter limits hold
+00:09 +237: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: supplied catalog (properties, fixed seeds) AC-F-006 AC-F-008 D-11 generatePlan: seed 31337, 1 h 30 min — rules, structure and parameter limits hold
+00:09 +238: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: reproducibility with a fixed seed (D-11, AC-NF-006) AC-NF-006 D-11 generatePlan: seed 1 gives the same composition in two fresh applications
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:boxing_api/src/data/database.g.dart:1964:36)
+#4      new AppDatabase (package:boxing_api/src/data/database.dart)
+#5      buildApp (package:boxing_api/src/composition_root.dart:78:20)
+#6      TestApp._compose (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:69:12)
+#7      TestApp.start (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:63:9)
+<asynchronous suspension>
+#8      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/plan_generations/selection_structure_test.dart:123:28)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#10     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#11     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:09 +239: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: reproducibility with a fixed seed (D-11, AC-NF-006) AC-NF-006 D-11 generatePlan: seed 7 gives the same composition in two fresh applications
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:boxing_api/src/data/database.g.dart:1964:36)
+#4      new AppDatabase (package:boxing_api/src/data/database.dart)
+#5      buildApp (package:boxing_api/src/composition_root.dart:78:20)
+#6      TestApp._compose (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:69:12)
+#7      TestApp.start (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:63:9)
+<asynchronous suspension>
+#8      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/plan_generations/selection_structure_test.dart:123:28)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#10     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#11     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:09 +240: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: reproducibility with a fixed seed (D-11, AC-NF-006) AC-NF-006 D-11 generatePlan: seed 42 gives the same composition in two fresh applications
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:boxing_api/src/data/database.g.dart:1964:36)
+#4      new AppDatabase (package:boxing_api/src/data/database.dart)
+#5      buildApp (package:boxing_api/src/composition_root.dart:78:20)
+#6      TestApp._compose (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:69:12)
+#7      TestApp.start (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:63:9)
+<asynchronous suspension>
+#8      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/plan_generations/selection_structure_test.dart:123:28)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#10     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#11     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:09 +241: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: reproducibility with a fixed seed (D-11, AC-NF-006) AC-NF-006 D-11 generatePlan: seed 2026 gives the same composition in two fresh applications
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:boxing_api/src/data/database.g.dart:1964:36)
+#4      new AppDatabase (package:boxing_api/src/data/database.dart)
+#5      buildApp (package:boxing_api/src/composition_root.dart:78:20)
+#6      TestApp._compose (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:69:12)
+#7      TestApp.start (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:63:9)
+<asynchronous suspension>
+#8      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/plan_generations/selection_structure_test.dart:123:28)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#10     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#11     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:09 +242: test/plan_generations/selection_structure_test.dart: T-19 generatePlan: reproducibility with a fixed seed (D-11, AC-NF-006) AC-NF-006 D-11 generatePlan: seed 31337 gives the same composition in two fresh applications
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:boxing_api/src/data/database.g.dart:1964:36)
+#4      new AppDatabase (package:boxing_api/src/data/database.dart)
+#5      buildApp (package:boxing_api/src/composition_root.dart:78:20)
+#6      TestApp._compose (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:69:12)
+#7      TestApp.start (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:63:9)
+<asynchronous suspension>
+#8      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/plan_generations/selection_structure_test.dart:123:28)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#10     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#11     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:09 +243: loading test/plan_generations/tolerance_impossibility_test.dart
+00:09 +243: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: inclusive bounds of the tolerance (BDD-010) BDD-010 AC-F-008 generatePlan: the only candidate of 3239 s for 1 h 0 min is rejected
+00:09 +244: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: inclusive bounds of the tolerance (BDD-010) BDD-010 AC-F-008 generatePlan: the only candidate of 3240 s for 1 h 0 min is accepted
+00:09 +245: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: inclusive bounds of the tolerance (BDD-010) BDD-010 AC-F-008 generatePlan: the only candidate of 3960 s for 1 h 0 min is accepted
+00:09 +246: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: inclusive bounds of the tolerance (BDD-010) BDD-010 AC-F-008 generatePlan: the only candidate of 3961 s for 1 h 0 min is rejected
+00:09 +247: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 1, 0 h 45 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:09 +248: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 1, 1 h 0 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:09 +249: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 1, 1 h 30 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:09 +250: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 7, 0 h 45 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:09 +251: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 7, 1 h 0 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:09 +252: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 7, 1 h 30 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:09 +253: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 42, 0 h 45 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:09 +254: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 42, 1 h 0 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:09 +255: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 42, 1 h 30 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:09 +256: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 2026, 0 h 45 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:09 +257: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 2026, 1 h 0 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:10 +258: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 2026, 1 h 30 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:10 +259: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 31337, 0 h 45 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:10 +260: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 31337, 1 h 0 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:10 +261: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: tolerance and parameter limits hold (AC-F-008) AC-F-008 D-11 generatePlan: seed 31337, 1 h 30 min — 0.9·D ≤ total ≤ 1.1·D by exact seconds, parameters within [min; max]
+00:10 +262: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: volume correction within [min; max] (D-10) BDD-038 D-10 AC-F-008 generatePlan: recommended values exceed 3960 s, the plan is reduced into 3240–3960 s and no parameter is below the minimum of its variant
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:boxing_api/src/data/database.g.dart:1964:36)
+#4      new AppDatabase (package:boxing_api/src/data/database.dart)
+#5      buildApp (package:boxing_api/src/composition_root.dart:78:20)
+#6      TestApp._compose (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:69:12)
+#7      TestApp.start (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:63:9)
+<asynchronous suspension>
+#8      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/plan_generations/tolerance_impossibility_test.dart:138:23)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#10     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#11     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:boxing_api/src/data/database.g.dart:1964:36)
+#4      new AppDatabase (package:boxing_api/src/data/database.dart)
+#5      buildApp (package:boxing_api/src/composition_root.dart:78:20)
+#6      TestApp._compose (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:69:12)
+#7      TestApp.start (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:63:9)
+<asynchronous suspension>
+#8      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/plan_generations/tolerance_impossibility_test.dart:138:23)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#10     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#11     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:boxing_api/src/data/database.g.dart:1964:36)
+#4      new AppDatabase (package:boxing_api/src/data/database.dart)
+#5      buildApp (package:boxing_api/src/composition_root.dart:78:20)
+#6      TestApp._compose (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:69:12)
+#7      TestApp.start (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:63:9)
+<asynchronous suspension>
+#8      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/plan_generations/tolerance_impossibility_test.dart:138:23)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#10     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#11     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:boxing_api/src/data/database.g.dart:1964:36)
+#4      new AppDatabase (package:boxing_api/src/data/database.dart)
+#5      buildApp (package:boxing_api/src/composition_root.dart:78:20)
+#6      TestApp._compose (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:69:12)
+#7      TestApp.start (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:63:9)
+<asynchronous suspension>
+#8      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/plan_generations/tolerance_impossibility_test.dart:138:23)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#10     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#11     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:10 +263: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: volume correction within [min; max] (D-10) BDD-039 D-10 NEG-10 AC-F-009 generatePlan: even the minimum volume exceeds 3960 s → 422 PLAN_GENERATION_IMPOSSIBLE, no plan
+00:10 +264: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: volume correction within [min; max] (D-10) BDD-012 NEG-09 AC-F-009 generatePlan: maximum volume of all eligible variants is 80 min for 2 h 0 min → 422 PLAN_GENERATION_IMPOSSIBLE without exceeding limits or duplicating variants
+00:10 +265: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: volume correction within [min; max] (D-10) BDD-011 NEG-08 AC-F-009 generatePlan: no exercises for the cool-down → 422 PLAN_GENERATION_IMPOSSIBLE, no incomplete plan
+00:10 +266: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: technical search limit with the substituted clock (BDD-040, D-13, D-25) BDD-040 D-25 AC-F-009 generatePlan: 2.999 s after the start the search goes on — the limit is not reported before 3.000 s
+00:10 +267: test/plan_generations/tolerance_impossibility_test.dart: T-20 generatePlan: technical search limit with the substituted clock (BDD-040, D-13, D-25) BDD-040 D-13 D-25 NEG-12 AC-F-009 generatePlan: at 3.000 s the search stops → 503 GENERATION_SEARCH_LIMIT_REACHED with limitSeconds 3, different from proven impossibility; no open plan
+00:10 +268: loading test/plan_generations/duration_test.dart
+00:10 +268: test/plan_generations/duration_test.dart: T-18 addOpenPlanItem: durations of AC-F-007 (supplied catalog) BDD-008 AC-F-007 addOpenPlanItem: 3 rounds × 180 s with 60 s rest → 660 s
+00:10 +269: test/plan_generations/duration_test.dart: T-18 addOpenPlanItem: durations of AC-F-007 (supplied catalog) BDD-009 AC-F-007 addOpenPlanItem: 3 sets × 10 repetitions × 3 s with 30 s rest → 150 s
+00:10 +270: test/plan_generations/duration_test.dart: T-18 addOpenPlanItem: durations of AC-F-007 (supplied catalog) AC-F-007 addOpenPlanItem getOpenPlan: the two elements together add 810 s to the plan
+00:10 +271: test/plan_generations/duration_test.dart: T-18 generatePlan: durations follow SRS §5.4 AC-F-007 BDD-008 BDD-009 generatePlan: seed 1 — each element and the plan total are computed by the formulas of §5.4
+00:10 +272: test/plan_generations/duration_test.dart: T-18 generatePlan: durations follow SRS §5.4 AC-F-007 BDD-008 BDD-009 generatePlan: seed 7 — each element and the plan total are computed by the formulas of §5.4
+00:10 +273: test/plan_generations/duration_test.dart: T-18 generatePlan: durations follow SRS §5.4 AC-F-007 BDD-008 BDD-009 generatePlan: seed 42 — each element and the plan total are computed by the formulas of §5.4
+00:10 +274: test/plan_generations/duration_test.dart: T-18 generatePlan: durations follow SRS §5.4 AC-F-007 BDD-008 BDD-009 generatePlan: seed 2026 — each element and the plan total are computed by the formulas of §5.4
+00:10 +275: test/plan_generations/duration_test.dart: T-18 generatePlan: durations follow SRS §5.4 AC-F-007 BDD-008 BDD-009 generatePlan: seed 31337 — each element and the plan total are computed by the formulas of §5.4
+00:10 +276: test/plan_generations/duration_test.dart: T-18 updateOpenPlanItem: exact seconds, no rounding (tunable fixture) BDD-022 AC-F-007 updateOpenPlanItem: total 5429 s is returned as exact seconds, not rounded to minutes
+00:10 +277: test/plan_generations/duration_test.dart: T-18 updateOpenPlanItem: exact seconds, no rounding (tunable fixture) AC-F-007 AC-F-010 updateOpenPlanItem: tolerance uses the exact time — 3239 s gives DURATION_OUT_OF_TOLERANCE although it rounds to 54 min
+00:10 +278: test/plan_generations/duration_test.dart: T-18 updateOpenPlanItem: exact seconds, no rounding (tunable fixture) AC-F-007 AC-F-010 updateOpenPlanItem: 3240 s and 3960 s are inside the tolerance, 3961 s is outside
+00:10 +279: loading test/plan_generations/generation_parameters_test.dart
+00:11 +279: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: incorrect target duration is rejected before generation (BDD-006) BDD-006 NEG-04 AC-F-005 generatePlan: 0 h 0 min → 422 VALIDATION_FAILED, no open plan
+00:11 +280: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: incorrect target duration is rejected before generation (BDD-006) BDD-006 NEG-32 AC-F-005 generatePlan: -1 h 30 min → 422 VALIDATION_FAILED, no open plan
+00:11 +281: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: incorrect target duration is rejected before generation (BDD-006) BDD-006 AC-F-005 generatePlan: 1 h -10 min → 422 VALIDATION_FAILED, no open plan
+00:11 +282: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: incorrect target duration is rejected before generation (BDD-006) BDD-006 AC-F-005 generatePlan: 0 h 60 min → 422 VALIDATION_FAILED, no open plan
+00:11 +283: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: missing or malformed parameters (AC-F-005 p. 5) AC-F-005 generatePlan: missing targetDuration → 422 VALIDATION_FAILED
+00:11 +284: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: missing or malformed parameters (AC-F-005 p. 5) NEG-33 AC-F-005 generatePlan: missing level → 422 VALIDATION_FAILED
+00:11 +285: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: missing or malformed parameters (AC-F-005 p. 5) AC-F-005 generatePlan: missing emphasis → 422 VALIDATION_FAILED
+00:11 +286: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: missing or malformed parameters (AC-F-005 p. 5) AC-F-005 generatePlan: missing availableEquipment → 422 VALIDATION_FAILED
+00:11 +287: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: missing or malformed parameters (AC-F-005 p. 5) AC-F-005 generatePlan: missing intensity → 422 VALIDATION_FAILED
+00:11 +288: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: missing or malformed parameters (AC-F-005 p. 5) AC-F-005 generatePlan: non-integer hours → 422 VALIDATION_FAILED
+00:11 +289: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: missing or malformed parameters (AC-F-005 p. 5) NEG-01 AC-F-005 generatePlan: hours as a JSON string → 400 BAD_REQUEST
+00:11 +290: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: missing or malformed parameters (AC-F-005 p. 5) NEG-01 AC-F-005 generatePlan: malformed JSON → 400 BAD_REQUEST
+00:11 +291: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: accepted parameters POS-09 AC-F-005 generatePlan getOpenPlan: 1 h 30 min is converted to 5400 s with tolerance 4860–5940 s; the open plan keeps the five parameters, has no name and no source plan
+00:11 +292: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: accepted parameters AC-F-005 generatePlan: 0 h 45 min is converted to 2700 s (tolerance 2430–2970 s)
+00:11 +293: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: accepted parameters AC-F-005 generatePlan: empty list of equipment is accepted and only variants without equipment are selected
+00:11 +294: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: target durations on the bounds are accepted and converted to seconds (TG-002; AC-F-005, SRS §5.5, §5.6) AC-F-005 generatePlan getOpenPlan: 0 h 1 min (the smallest total above zero) is accepted and converted to 60 s (tolerance 54–66 s)
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:boxing_api/src/data/database.g.dart:1964:36)
+#4      new AppDatabase (package:boxing_api/src/data/database.dart)
+#5      buildApp (package:boxing_api/src/composition_root.dart:78:20)
+#6      TestApp._compose (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:69:12)
+#7      TestApp.start (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:63:9)
+<asynchronous suspension>
+#8      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/plan_generations/generation_parameters_test.dart:227:17)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#10     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#11     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:11 +295: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: target durations on the bounds are accepted and converted to seconds (TG-002; AC-F-005, SRS §5.5, §5.6) AC-F-005 generatePlan getOpenPlan: 0 h 59 min (minutes at the upper bound 59) is accepted and converted to 3540 s (tolerance 3186–3894 s)
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:boxing_api/src/data/database.g.dart:1964:36)
+#4      new AppDatabase (package:boxing_api/src/data/database.dart)
+#5      buildApp (package:boxing_api/src/composition_root.dart:78:20)
+#6      TestApp._compose (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:69:12)
+#7      TestApp.start (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/support/test_app.dart:63:9)
+<asynchronous suspension>
+#8      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/claude-501/-Users-nikitan-Downloads-University-----code-boxing-training-system/ceea5e17-2105-4c6b-a385-1b597ca23c21/scratchpad/clone/tests/test/plan_generations/generation_parameters_test.dart:227:17)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#10     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#11     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:11 +296: test/plan_generations/generation_parameters_test.dart: T-17 generatePlan: target durations on the bounds are accepted and converted to seconds (TG-002; AC-F-005, SRS §5.5, §5.6) AC-F-005 generatePlan: 1 h 0 min (minutes at the lower bound 0) is accepted and converted to 3600 s (tolerance 3240–3960 s)
+00:11 +297: loading test/current_session/session_finish_test.dart
+00:11 +297: test/current_session/session_finish_test.dart: T-25 completeTraining BDD-016 POS-27 POS-30 NEG-25 AC-F-013 updateExecutedPlanItem completeTraining listCompletedTrainings getCurrentSession startCurrentSession: started at 18:00, refined sets and a note → one record with 18:00, the refined plan and the note; the session is no longer current; a repeated completion creates no second record; another training can be started
+00:12 +298: test/current_session/session_finish_test.dart: T-25 completeTraining POS-31 AC-F-013 completeTraining: without a note (body {}) → the record has note null
+00:12 +299: test/current_session/session_finish_test.dart: T-25 completeTraining POS-31 AC-F-013 completeTraining: without a note (note null) → the record has note null
+00:12 +300: test/current_session/session_finish_test.dart: T-25 completeTraining POS-31 AC-F-013 completeTraining: without a note (no body (requestBody is optional)) → the record has note null
+00:12 +301: test/current_session/session_finish_test.dart: T-25 completeTraining BDD-029 AC-F-013 completeTraining: 90 minutes after the start of a 1 h plan the result is saved
+00:12 +302: test/current_session/session_finish_test.dart: T-25 completeTraining NEG-25 AC-F-013 completeTraining: no current session → 409 NO_CURRENT_SESSION
+00:12 +303: test/current_session/session_finish_test.dart: T-25 completeTraining AC-F-013 completeTraining: note of a wrong JSON type → 400 BAD_REQUEST, the session stays current
+00:12 +304: test/current_session/session_finish_test.dart: T-25 updateExecutedPlanItem / deleteExecutedPlanItem (D-19) BDD-047 D-19 AC-F-013 updateExecutedPlanItem: 7 rounds above the variant maximum 5 are accepted; 0 rounds are rejected; there is no operation to add exercises to the executed plan
+00:12 +305: test/current_session/session_finish_test.dart: T-25 updateExecutedPlanItem / deleteExecutedPlanItem (D-19) NEG-34 zero sets: updateExecutedPlanItem → 422 VALIDATION_FAILED, session unchanged
+00:12 +306: test/current_session/session_finish_test.dart: T-25 updateExecutedPlanItem / deleteExecutedPlanItem (D-19) AC-F-013 D-19 zero repetitions: updateExecutedPlanItem → 422 VALIDATION_FAILED, session unchanged
+00:12 +307: test/current_session/session_finish_test.dart: T-25 updateExecutedPlanItem / deleteExecutedPlanItem (D-19) AC-F-013 D-19 zero interval: updateExecutedPlanItem → 422 VALIDATION_FAILED, session unchanged
+00:12 +308: test/current_session/session_finish_test.dart: T-25 updateExecutedPlanItem / deleteExecutedPlanItem (D-19) AC-F-013 D-19 negative rest: updateExecutedPlanItem → 422 VALIDATION_FAILED, session unchanged
+00:12 +309: test/current_session/session_finish_test.dart: T-25 updateExecutedPlanItem / deleteExecutedPlanItem (D-19) AC-F-013 D-19 non-integer rounds: updateExecutedPlanItem → 422 VALIDATION_FAILED, session unchanged
+00:12 +310: test/current_session/session_finish_test.dart: T-25 updateExecutedPlanItem / deleteExecutedPlanItem (D-19) AC-F-013 D-19 field of the other mode (rounds for repetitions): updateExecutedPlanItem → 422 VALIDATION_FAILED, session unchanged
+00:12 +311: test/current_session/session_finish_test.dart: T-25 updateExecutedPlanItem / deleteExecutedPlanItem (D-19) AC-F-013 D-08 D-19 repetitionTimeSeconds: updateExecutedPlanItem → 422 VALIDATION_FAILED, session unchanged
+00:12 +312: test/current_session/session_finish_test.dart: T-25 updateExecutedPlanItem / deleteExecutedPlanItem (D-19) AC-F-013 D-19 stage outside the allowed fields: updateExecutedPlanItem → 422 VALIDATION_FAILED, session unchanged
+00:12 +313: test/current_session/session_finish_test.dart: T-25 updateExecutedPlanItem / deleteExecutedPlanItem (D-19) AC-F-013 D-19 position outside the allowed fields: updateExecutedPlanItem → 422 VALIDATION_FAILED, session unchanged
+00:12 +314: test/current_session/session_finish_test.dart: T-25 updateExecutedPlanItem / deleteExecutedPlanItem (D-19) POS-28 D-19 AC-F-013 deleteExecutedPlanItem: the exercise is removed from the executed plan; the open plan is unchanged
+00:12 +315: test/current_session/session_finish_test.dart: T-25 updateExecutedPlanItem / deleteExecutedPlanItem (D-19) NEG-30 AC-F-013 deleteExecutedPlanItem updateExecutedPlanItem: unknown element → 404 NOT_FOUND
+00:12 +316: test/current_session/session_finish_test.dart: T-25 updateExecutedPlanItem / deleteExecutedPlanItem (D-19) AC-F-013 deleteExecutedPlanItem updateExecutedPlanItem: no current session → 404 NO_CURRENT_SESSION
+00:12 +317: test/current_session/session_finish_test.dart: T-25 abortCurrentSession BDD-026 POS-29 AC-F-013 abortCurrentSession: a session from a saved plan with changed parameters and a deleted exercise is closed; changes are discarded; history, analytics for the period and the saved plan are unchanged; another training can be started
+00:12 +318: test/current_session/session_finish_test.dart: T-25 abortCurrentSession D-17 AC-F-012 AC-F-013 abortCurrentSession: a plan started unsaved is not saved automatically
+00:12 +319: test/current_session/session_finish_test.dart: T-25 abortCurrentSession BDD-028 NEG-26 AC-F-013 deleteExecutedPlanItem completeTraining abortCurrentSession: with all executed exercises deleted the completion is rejected (422 EXECUTED_PLAN_EMPTY) and the session stays; the abort closes it without a record; another training can be started
+00:12 +320: test/current_session/session_finish_test.dart: T-25 abortCurrentSession NEG-31 AC-F-013 abortCurrentSession: no current session → 404 NO_CURRENT_SESSION
+00:12 +321: loading test/current_session/session_start_test.dart
+00:12 +321: test/current_session/session_start_test.dart: POS-25 POS-26 BDD-045 D-17 AC-F-012 startCurrentSession getCurrentSession: start from an unsaved generated plan at 18:00 — start time, local start date, executed plan is a working copy; Location; the plan is not saved automatically
+00:13 +322: test/current_session/session_start_test.dart: D-17 AC-F-012 openSavedPlan startCurrentSession: a training starts from an opened saved plan
+00:13 +323: test/current_session/session_start_test.dart: BDD-025 NEG-23 AC-F-012 startCurrentSession getCurrentSession: a repeated start of another plan B → 409 SESSION_ALREADY_ACTIVE; session A and its data are not overwritten
+00:13 +324: test/current_session/session_start_test.dart: REQ-F-012 AC-F-012 startCurrentSession: an empty open plan → 422 PLAN_EMPTY, no session
+00:13 +325: test/current_session/session_start_test.dart: AC-F-012 startCurrentSession: unknown open plan → 422 OPEN_PLAN_NOT_FOUND
+00:13 +326: test/current_session/session_start_test.dart: NEG-24 D-18 getCurrentSession: no current session → 404 NO_CURRENT_SESSION
+00:13 +327: test/current_session/session_start_test.dart: BDD-046 D-18 CON-007 AC-F-012 getCurrentSession listCompletedTrainings getAnalytics: after a restart there is no current session; history and analytics are unchanged
+00:13 +328: test/current_session/session_start_test.dart: BDD-019 AC-F-012 listCompletedTrainings: until completion the current session is not in the history
+00:13 +329: test/current_session/session_start_test.dart: AC-F-012 startCurrentSession updateOpenPlanItem updateExecutedPlanItem: the executed plan is a copy independent of the open plan
+00:13 +330: test/current_session/session_start_test.dart: AC-F-012 generatePlan openSavedPlan: a current session does not block generation or opening a plan
+00:13 +331: loading test/analytics/analytics_test.dart
+00:13 +331: test/analytics/analytics_test.dart: BDD-018 POS-35 AC-F-015 AC-F-016 getAnalytics: T1 on 1 June, T2 on 30 June, T3 on 1 July; E1 twice in T1 and once in T2; period 1–30 June → 2 trainings, sum of days 2, frequency of E1 = 2, T3 not counted
+00:13 +332: test/analytics/analytics_test.dart: AC-F-016 getAnalytics getCompletedTraining: the frequency of each exercise equals the number of trainings of the period that contain its id
+00:13 +333: test/analytics/analytics_test.dart: AC-F-016 getAnalytics: several inclusions and different variants of one exercise in one training are counted once
+00:13 +334: test/analytics/analytics_test.dart: BDD-049 D-22 AC-F-016 getAnalytics: a day without trainings is shown with 0; E1 renamed between T1 and T2 is counted twice under the name from the newest training of the period
+00:13 +335: test/analytics/analytics_test.dart: AC-F-015 getAnalytics: the day is the local start date fixed at the start, not the completion date
+00:13 +336: test/analytics/analytics_test.dart: BDD-019 AC-F-016 startCurrentSession getAnalytics: a current unfinished session is not included in the indicators of its period
+00:13 +337: test/analytics/analytics_test.dart: BDD-020 POS-36 AC-F-016 getAnalytics: no completed trainings → count 0, every day with 0, empty frequencies
+00:13 +338: test/analytics/analytics_test.dart: BDD-026 AC-F-013 AC-F-016 abortCurrentSession getAnalytics: an aborted session does not change the indicators
+00:13 +339: test/analytics/analytics_test.dart: T-27 getAnalytics: period (AC-F-015, D-21, D-35) BDD-030 AC-F-015 getAnalytics: without a range on 30 June 2026 the period is 1–30 June inclusive (today and 29 previous days)
+00:13 +340: test/analytics/analytics_test.dart: T-27 getAnalytics: period (AC-F-015, D-21, D-35) BDD-030 NEG-27 AC-F-015 getAnalytics: start after the end → 422 INVALID_PERIOD
+00:13 +341: test/analytics/analytics_test.dart: T-27 getAnalytics: period (AC-F-015, D-21, D-35) BDD-030 NEG-28 D-35 AC-F-015 getAnalytics: only the start → 422 INVALID_PERIOD
+00:13 +342: test/analytics/analytics_test.dart: T-27 getAnalytics: period (AC-F-015, D-21, D-35) BDD-030 D-35 AC-F-015 getAnalytics: only the end → 422 INVALID_PERIOD
+00:13 +343: test/analytics/analytics_test.dart: T-27 getAnalytics: period (AC-F-015, D-21, D-35) BDD-048 NEG-29 D-21 AC-F-015 getAnalytics: on 30 June 2026 the period 1 June – 1 July → 422 END_DATE_IN_FUTURE
+00:14 +344: test/analytics/analytics_test.dart: T-27 getAnalytics: period (AC-F-015, D-21, D-35) D-21 AC-F-015 getAnalytics: the end date equal to today is accepted; bounds are inclusive
+00:14 +345: test/analytics/analytics_test.dart: T-27 getAnalytics: period (AC-F-015, D-21, D-35) D-21 AC-F-015 getAnalytics: the length of the range is not limited
+00:14 +346: All tests passed!
+exit=0

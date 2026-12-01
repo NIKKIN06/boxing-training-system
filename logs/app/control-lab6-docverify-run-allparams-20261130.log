@@ -1,0 +1,25 @@
+$ dart run bin/server.dart --port=8080 --db=.data/boxing_api.sqlite --catalog=assets/catalog/test-catalog.json --log-dir=../logs/app --log-file=api-manual.log
+--- stdout:
+2026-11-30T20:21:26.113294Z INFO server: starting pid=7844 logFile=../logs/app/api-manual.log
+2026-11-30T20:21:26.132894Z INFO app: app composed operations=27 database=.data/boxing_api.sqlite catalog=assets/catalog/test-catalog.json
+2026-11-30T20:21:26.470072Z INFO catalog: catalog up to date version=test-1 placeholder=true
+2026-11-30T20:21:26.477929Z INFO server: listening host=127.0.0.1 port=8080
+{"items":[{"id":"ex-1","name":"[TEST] Бій з тінню","type":"simple","origin":"initial"},{"id":"ex-2","name":"[TEST] Комбінації на мішку","type":"combination","origin":"initial"},{"id":"ex-3","name":"[T
+200
+dart run exit (SIGTERM)=0
+port 8080 free
+--- ../logs/app/api-manual.log:
+2026-11-30T20:21:26.113294Z INFO server: starting pid=7844 logFile=../logs/app/api-manual.log
+2026-11-30T20:21:26.132894Z INFO app: app composed operations=27 database=.data/boxing_api.sqlite catalog=assets/catalog/test-catalog.json
+2026-11-30T20:21:26.470072Z INFO catalog: catalog up to date version=test-1 placeholder=true
+2026-11-30T20:21:26.477929Z INFO server: listening host=127.0.0.1 port=8080
+2026-11-30T20:21:26.923892Z INFO catalog: exercises listed count=7 search=false
+2026-11-30T20:21:26.928038Z INFO http: request method=GET operationId=listExercises status=200 durationMs=11
+2026-11-30T20:21:26.957166Z INFO server: stopping signal=SIGTERM
+2026-11-30T20:21:26.962731Z INFO server: stopped
+--- --db=:memory: , --port=0
+2026-11-30T20:21:28.424991Z INFO server: starting pid=7883 logFile=../logs/app/api-mem.log
+2026-11-30T20:21:28.438334Z INFO app: app composed operations=27 database=memory catalog=assets/catalog/test-catalog.json
+2026-11-30T20:21:28.809471Z INFO catalog: catalog installed version=test-1 previous=- placeholder=true initial=8 markedDeprecated=[]
+2026-11-30T20:21:28.817128Z INFO server: listening host=127.0.0.1 port=56852
+exit=0
